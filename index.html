@@ -3,74 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immolermo | Kaufen, mieten, verkaufen</title>
+<title>Immolermo | Immobilienmakler</title>
 <style>
 :root{--blau:#1b0f9b;--schwarz:#111;--weiss:#fff;--grau:#f3f3f7;--text:#222}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--weiss);color:var(--text);line-height:1.6}
-h1,h2,h3{color:var(--blau);line-height:1.25}
-nav{border-bottom:3px solid var(--schwarz);padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center}
-nav a{color:var(--blau);text-decoration:none;font-weight:600}
-header,section{max-width:960px;margin:auto;padding:3rem 1.25rem}
-header h1{font-size:clamp(2.4rem,9vw,4rem);margin:0;letter-spacing:2px;text-transform:uppercase}
-.raster{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-article{background:var(--grau);padding:1.25rem;border-top:4px solid var(--schwarz)}
-.preis{font-weight:700;color:var(--blau)}
-.btn{display:inline-block;background:var(--blau);color:var(--weiss);padding:.8rem 1.5rem;text-decoration:none;border-radius:4px}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);line-height:1.6;background:var(--weiss)}
+h1,h2,h3{line-height:1.25;margin:0 0 .6rem}
+h2{color:var(--blau);font-size:1.8rem}
+a{color:var(--blau)}
+.wrap{max-width:1000px;margin:auto;padding:3.5rem 1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;align-items:center;padding:.8rem 1rem;border-bottom:3px solid var(--schwarz)}
+nav a{text-decoration:none;font-weight:600}
+nav img{height:34px}
+.hero{background:var(--blau);color:var(--weiss);position:relative;overflow:hidden}
+.hero .wrap{padding-block:5rem;position:relative}
+.hero h1{font-size:clamp(2.6rem,10vw,5rem);letter-spacing:3px;text-transform:uppercase}
+.hero p{max-width:34rem;font-size:1.15rem}
+.hero svg.dach{position:absolute;right:-40px;top:10px;width:70%;max-width:560px;opacity:.35}
+.btn{display:inline-block;background:var(--weiss);color:var(--blau);padding:.8rem 1.6rem;text-decoration:none;font-weight:700;border-radius:4px;margin-top:1rem}
+.btn.dunkel{background:var(--blau);color:var(--weiss)}
 .btn:focus,nav a:focus{outline:3px solid var(--schwarz);outline-offset:2px}
+.raster{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.karte{background:var(--grau);padding:1.4rem;border-top:4px solid var(--schwarz)}
+.karte svg{width:44px;height:44px;fill:none;stroke:var(--blau);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.6rem}
+.karte h3{color:var(--blau)}
+.neubau{background:var(--grau)}
+.neubau .raster{align-items:center}
+.skyline{width:100%;height:auto}
+.objekt .bild{background:var(--blau);height:130px;display:flex;align-items:flex-end;justify-content:center}
+.objekt .bild svg{width:80%;height:100px}
+.objekt{background:var(--weiss);border:1px solid #d9d9e6}
+.objekt .text{padding:1rem 1.2rem}
+.preis{font-weight:700;color:var(--blau)}
+.band{background:var(--schwarz);color:var(--weiss)}
+.band h2{color:var(--weiss)}
+.band .btn{background:var(--weiss)}
 footer{background:var(--blau);color:var(--weiss)}
-footer section{padding-block:2rem}
+footer .wrap{padding-block:2.2rem}
 footer h2{color:var(--weiss);font-size:1.2rem}
+footer a{color:var(--weiss)}
 </style>
 </head>
 <body>
-<nav><a href="#angebote">Angebote</a><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#kontakt">Kontakt</a></nav>
+<nav>
+<img src="logo.png" alt="Immolermo" onerror="this.style.display='none'">
+<a href="#leistungen">Leistungen</a><a href="#neubau">Neubau</a><a href="#angebote">Angebote</a><a href="#bewertung">Bewertung</a><a href="#kontakt">Kontakt</a>
+</nav>
 
-<header>
+<header class="hero">
+<svg class="dach" viewBox="0 0 520 160" aria-hidden="true"><path d="M0 150 260 10 520 150" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></svg>
+<div class="wrap">
 <h1>Immolermo</h1>
-<p>Wir begleiten Sie beim Kaufen, Mieten und Verkaufen, vom ersten Gespräch bis zur Schlüsselübergabe.</p>
-<a class="btn" href="#angebote">Angebote ansehen</a>
+<p>Ihr Immobilienmakler für Kauf, Verkauf und Vermietung. Persönlich, klar und mit Blick fürs Detail.</p>
+<a class="btn" href="#leistungen">Unsere Leistungen</a>
+</div>
 </header>
 
-<section id="angebote">
-<h2>Immobilienangebote</h2>
-<p><strong>Beispielobjekte zur Veranschaulichung, keine echten Angebote.</strong></p>
-<div class="raster">
-<article><h3>Helle 3-Zimmer-Wohnung</h3><p>82 m², Balkon, Einbauküche</p><p class="preis">Beispiel: 1.150 € Kaltmiete</p></article>
-<article><h3>Familienhaus mit Garten</h3><p>5 Zimmer, 140 m², Garage</p><p class="preis">Beispiel: 495.000 €</p></article>
-<article><h3>Dachgeschoss-Loft</h3><p>2 Zimmer, 95 m², Dachterrasse</p><p class="preis">Beispiel: 369.000 €</p></article>
-</div>
-</section>
-
-<section id="leistungen">
+<section id="leistungen" class="wrap">
 <h2>Leistungen</h2>
 <div class="raster">
-<article><h3>Verkauf</h3><p>Exposé, Besichtigungen und Verhandlung bis zum Notartermin.</p></article>
-<article><h3>Vermietung</h3><p>Inserat, Auswahl der Interessenten und Unterstützung beim Mietvertrag.</p></article>
-<article><h3>Bewertung</h3><p>Einschätzung des Marktwerts anhand von Lage, Zustand und Vergleichsobjekten.</p></article>
+<div class="karte"><svg viewBox="0 0 48 48"><circle cx="14" cy="24" r="8"/><path d="M22 24h20M36 24v8M42 24v6"/></svg><h3>Vermietung</h3><p>Wir vermarkten Ihre Immobilie und finden verlässliche Mieter.</p></div>
+<div class="karte"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><text x="24" y="31" text-anchor="middle" font-size="22" fill="#1b0f9b" stroke="none">€</text></svg><h3>Verkauf</h3><p>Vom Exposé bis zum Notartermin zum bestmöglichen Preis.</p></div>
+<div class="karte"><svg viewBox="0 0 48 48"><path d="M6 24 24 8l18 16M12 20v20h24V20M18 30l5 5 8-9"/></svg><h3>Kauf</h3><p>Wir suchen mit Ihnen das passende Haus oder die passende Wohnung.</p></div>
+<div class="karte"><svg viewBox="0 0 48 48"><rect x="14" y="8" width="20" height="32"/><circle cx="29" cy="24" r="1.5"/></svg><h3>Miete</h3><p>Finden Sie Ihr neues Zuhause, mit Besichtigung und Vertragsbegleitung.</p></div>
+<div class="karte"><svg viewBox="0 0 48 48"><rect x="10" y="18" width="18" height="22"/><path d="M6 40h36M34 6v34M34 6H20M20 6v6"/></svg><h3>Neubauprojekte</h3><p>Moderne Wohnungen und Häuser direkt vom Bauträger.</p></div>
+<div class="karte"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11M16 24l4-5 4 3 3-5"/></svg><h3>Immobilienbewertung</h3><p>Eine fundierte Einschätzung des Marktwerts Ihrer Immobilie.</p></div>
 </div>
 </section>
 
-<section id="ueber">
-<h2>Über uns</h2>
-<p>Immolermo steht für persönliche Beratung und klare Absprachen. Wir nehmen uns Zeit, Ihre Wünsche zu verstehen, und halten Sie bei jedem Schritt auf dem Laufenden.</p>
+<section id="neubau" class="neubau">
+<div class="wrap">
+<div class="raster">
+<div>
+<h2>Neubauprojekte</h2>
+<p>Wir begleiten Neubauprojekte von der ersten Planung bis zur Schlüsselübergabe und beraten Sie zu Lage, Ausstattung und Finanzierung.</p>
+<a class="btn dunkel" href="mailto:kontakt@immolermo.de?subject=Neubauprojekte">Projekte anfragen</a>
+</div>
+<svg class="skyline" viewBox="0 0 400 220" role="img" aria-label="Skizze von Neubau-Gebäuden"><rect x="0" y="200" width="400" height="6" fill="#111"/><rect x="30" y="90" width="70" height="110" fill="#1b0f9b"/><rect x="110" y="40" width="80" height="160" fill="#111"/><rect x="200" y="110" width="60" height="90" fill="#1b0f9b"/><rect x="270" y="70" width="90" height="130" fill="#111"/><g fill="#fff"><rect x="45" y="105" width="12" height="12"/><rect x="72" y="105" width="12" height="12"/><rect x="45" y="135" width="12" height="12"/><rect x="72" y="135" width="12" height="12"/><rect x="125" y="60" width="12" height="12"/><rect x="155" y="60" width="12" height="12"/><rect x="125" y="95" width="12" height="12"/><rect x="155" y="95" width="12" height="12"/><rect x="125" y="130" width="12" height="12"/><rect x="155" y="130" width="12" height="12"/><rect x="215" y="125" width="12" height="12"/><rect x="285" y="90" width="12" height="12"/><rect x="320" y="90" width="12" height="12"/><rect x="285" y="125" width="12" height="12"/><rect x="320" y="125" width="12" height="12"/></g></svg>
+</div>
+</div>
 </section>
 
-<section id="kontakt">
-<h2>Kontakt</h2>
-<p>Erzählen Sie uns, was Sie suchen oder verkaufen möchten.</p>
-<a class="btn" href="mailto:kontakt@lermo-immobilien.de">E-Mail schreiben</a>
-</section>
-
-<footer>
-<section id="impressum">
-<h2>Impressum</h2>
-<p>[Vollständiger Name / Firma, Rechtsform]<br>[Straße, Hausnummer, PLZ, Ort]<br>Vertreten durch: [Name]<br>Telefon: [Nummer], E-Mail: [Adresse]<br>Register und USt-IdNr.: [falls vorhanden]<br>Erlaubnis nach § 34c GewO, Aufsichtsbehörde: [Behörde]</p>
-<h2 id="datenschutz">Datenschutz</h2>
-<p>Verantwortlich: [Name und Anschrift]. Diese Seite wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt; dabei werden technische Daten wie die IP-Adresse verarbeitet. Wenn Sie uns eine E-Mail schreiben, nutzen wir Ihre Angaben zur Bearbeitung der Anfrage. Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei einer Aufsichtsbehörde. [Rechtsgrundlagen, Speicherdauer und weitere Angaben prüfen und ergänzen]</p>
-<p>© 2026 Immolermo</p>
-</section>
-</footer>
-</body>
-</html>
+<section id="angebote" class="wrap">
+<h2>Beispielangebote</h2>
+<p><strong>Beispielobjekte zur Veranschaulichung, keine echten Angebote.</strong></p>
+<div class="raster">
+<div class="objekt"><div class="bild"><svg viewBox="0 0 120 80"><path d="M10 75V35l50-25 50 25v40z" fill="#fff"/><rect x="50" y="48" width="20" height="27" fill="#1b0f9b"/></svg></div><div class="text"><h3>Helle 3-Zimmer-Wohnung</h3><p>82 m², Balkon, Einbauküche</p><p class="preis">Beispiel: 1.150 € Kaltmiete</p></div></div>
