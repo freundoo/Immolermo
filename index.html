@@ -20,7 +20,24 @@ nav img{height:34px}
 .hero .wrap{padding-block:5rem;position:relative}
 .hero h1{font-size:clamp(2.6rem,10vw,5rem);letter-spacing:3px;text-transform:uppercase}
 .hero p{max-width:34rem;font-size:1.15rem}
-.hero svg.dach{position:absolute;right:-40px;top:10px;width:70%;max-width:560px;opacity:.35}
+
+.szene{position:absolute;right:5%;top:50%;width:0;height:0;perspective:900px;pointer-events:none;z-index:0}
+.welt{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:dreh 28s linear infinite}
+@keyframes dreh{from{transform:translateX(-150px) rotateX(-24deg) rotateY(0)}to{transform:translateX(-150px) rotateX(-24deg) rotateY(360deg)}}
+.welt *{position:absolute;transform-style:preserve-3d}
+.boden{left:-170px;top:-170px;width:340px;height:340px;transform:translateY(95px) rotateX(90deg);background:rgba(255,255,255,.1);border:3px solid #fff;background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:34px 34px}
+.obj{left:0;top:0;width:0;height:0}
+.obj .f{background-color:var(--f1);background-image:linear-gradient(var(--fe),var(--fe));background-size:8px 8px;background-repeat:space;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.obj .s{background-color:var(--f2)}
+.obj .t{background-color:var(--f3);background-image:none}
+.dach{background:#111;box-shadow:inset 0 0 0 2px #fff}
+.giebel{background:#fff;clip-path:polygon(50% 0,0 100%,100% 100%)}
+.weiss{--f1:#fff;--f2:#dcdcf0;--f3:#c4c4e4;--fe:#1b0f9b}
+.schwarz{--f1:#111;--f2:#000;--f3:#2a2a2a;--fe:#fff}
+.schweben{animation:schweben 4s ease-in-out infinite alternate}
+@keyframes schweben{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@media (max-width:760px){.szene{right:-30px;opacity:.5;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){.welt{animation:none;transform:translateX(-150px) rotateX(-24deg) rotateY(-30deg)}.schweben{animation:none}}
 .btn{display:inline-block;background:var(--weiss);color:var(--blau);padding:.8rem 1.6rem;text-decoration:none;font-weight:700;border-radius:4px;margin-top:1rem}
 .btn.dunkel{background:var(--blau);color:var(--weiss)}
 .btn:focus,nav a:focus{outline:3px solid var(--schwarz);outline-offset:2px}
@@ -28,6 +45,12 @@ nav img{height:34px}
 .karte{background:var(--grau);padding:1.4rem;border-top:4px solid var(--schwarz)}
 .karte svg{width:44px;height:44px;fill:none;stroke:var(--blau);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.6rem}
 .karte h3{color:var(--blau)}
+.schritte{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));list-style:none;padding:0;margin:0}
+.nummer{display:flex;width:44px;height:44px;align-items:center;justify-content:center;background:var(--blau);color:var(--weiss);border-radius:50%;font-weight:700;margin-bottom:.6rem}
+.faq details{background:var(--grau);border-top:4px solid var(--schwarz);padding:1rem 1.4rem;margin-bottom:1rem}
+.faq summary{color:var(--blau);font-weight:700;cursor:pointer}
+.faq summary:focus-visible{outline:3px solid var(--schwarz);outline-offset:2px}
+.faq details p{margin:.6rem 0 0}
 .neubau{background:var(--grau)}
 .neubau .raster{align-items:center}
 .skyline{width:100%;height:auto}
@@ -48,11 +71,50 @@ footer a{color:var(--weiss)}
 <body>
 <nav>
 <img src="logo.png" alt="Immolermo" onerror="this.style.display='none'">
-<a href="#leistungen">Leistungen</a><a href="#neubau">Neubau</a><a href="#angebote">Angebote</a><a href="#bewertung">Bewertung</a><a href="#kontakt">Kontakt</a>
+<a href="#leistungen">Leistungen</a><a href="#neubau">Neubau</a><a href="#angebote">Angebote</a><a href="#ablauf">Ablauf</a><a href="#bewertung">Bewertung</a><a href="#faq">FAQ</a><a href="#kontakt">Kontakt</a>
 </nav>
 
 <header class="hero">
-<svg class="dach" viewBox="0 0 520 160" aria-hidden="true"><path d="M0 150 260 10 520 150" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/></svg>
+<div class="szene" aria-hidden="true"><div class="welt"><div class="boden"></div>
+<div class="obj weiss" style="transform:translate3d(-30px,95px,25px)">
+<div class="f" style="width:90px;height:50px;left:-45.0px;top:-50px;transform:translateZ(35.0px)"></div>
+<div class="f" style="width:90px;height:50px;left:-45.0px;top:-50px;transform:rotateY(180deg) translateZ(35.0px)"></div>
+<div class="f s" style="width:70px;height:50px;left:-35.0px;top:-50px;transform:rotateY(90deg) translateZ(45.0px)"></div>
+<div class="f s" style="width:70px;height:50px;left:-35.0px;top:-50px;transform:rotateY(-90deg) translateZ(45.0px)"></div>
+<div class="t f" style="width:90px;height:70px;left:-45.0px;top:-85.0px;transform:rotateX(90deg)"></div>
+<div class="dach" style="width:58px;height:70px;left:-29px;top:-35px;transform:translate3d(-22.5px,-68px,0) rotateZ(-38.66deg) rotateX(90deg)"></div>
+<div class="dach" style="width:58px;height:70px;left:-29px;top:-35px;transform:translate3d(22.5px,-68px,0) rotateZ(38.66deg) rotateX(90deg)"></div>
+<div class="giebel" style="width:90px;height:36px;left:-45px;top:-86px;transform:translateZ(35px)"></div>
+<div class="giebel" style="width:90px;height:36px;left:-45px;top:-86px;transform:rotateY(180deg) translateZ(35px)"></div></div>
+<div class="obj schwarz" style="transform:translate3d(65px,95px,-45px)">
+<div class="f" style="width:50px;height:125px;left:-25.0px;top:-125px;transform:translateZ(25.0px)"></div>
+<div class="f" style="width:50px;height:125px;left:-25.0px;top:-125px;transform:rotateY(180deg) translateZ(25.0px)"></div>
+<div class="f s" style="width:50px;height:125px;left:-25.0px;top:-125px;transform:rotateY(90deg) translateZ(25.0px)"></div>
+<div class="f s" style="width:50px;height:125px;left:-25.0px;top:-125px;transform:rotateY(-90deg) translateZ(25.0px)"></div>
+<div class="t f" style="width:50px;height:50px;left:-25.0px;top:-150.0px;transform:rotateX(90deg)"></div>
+</div>
+<div class="obj weiss" style="transform:translate3d(-85px,95px,-50px)">
+<div class="f" style="width:40px;height:85px;left:-20.0px;top:-85px;transform:translateZ(20.0px)"></div>
+<div class="f" style="width:40px;height:85px;left:-20.0px;top:-85px;transform:rotateY(180deg) translateZ(20.0px)"></div>
+<div class="f s" style="width:40px;height:85px;left:-20.0px;top:-85px;transform:rotateY(90deg) translateZ(20.0px)"></div>
+<div class="f s" style="width:40px;height:85px;left:-20.0px;top:-85px;transform:rotateY(-90deg) translateZ(20.0px)"></div>
+<div class="t f" style="width:40px;height:40px;left:-20.0px;top:-105.0px;transform:rotateX(90deg)"></div>
+</div>
+<div class="obj weiss" style="transform:translate3d(75px,95px,62px)">
+<div class="f" style="width:62px;height:42px;left:-31.0px;top:-42px;transform:translateZ(21.0px)"></div>
+<div class="f" style="width:62px;height:42px;left:-31.0px;top:-42px;transform:rotateY(180deg) translateZ(21.0px)"></div>
+<div class="f s" style="width:42px;height:42px;left:-21.0px;top:-42px;transform:rotateY(90deg) translateZ(31.0px)"></div>
+<div class="f s" style="width:42px;height:42px;left:-21.0px;top:-42px;transform:rotateY(-90deg) translateZ(31.0px)"></div>
+<div class="t f" style="width:62px;height:42px;left:-31.0px;top:-63.0px;transform:rotateX(90deg)"></div>
+</div>
+<div class="obj schwarz" style="transform:translate3d(-92px,95px,72px)">
+<div class="f" style="width:36px;height:65px;left:-18.0px;top:-65px;transform:translateZ(18.0px)"></div>
+<div class="f" style="width:36px;height:65px;left:-18.0px;top:-65px;transform:rotateY(180deg) translateZ(18.0px)"></div>
+<div class="f s" style="width:36px;height:65px;left:-18.0px;top:-65px;transform:rotateY(90deg) translateZ(18.0px)"></div>
+<div class="f s" style="width:36px;height:65px;left:-18.0px;top:-65px;transform:rotateY(-90deg) translateZ(18.0px)"></div>
+<div class="t f" style="width:36px;height:36px;left:-18.0px;top:-83.0px;transform:rotateX(90deg)"></div>
+</div>
+</div></div>
 <div class="wrap">
 <h1>Immolermo</h1>
 <p>Ihr Immobilienmakler für Kauf, Verkauf und Vermietung. Persönlich, klar und mit Blick fürs Detail.</p>
@@ -95,12 +157,31 @@ footer a{color:var(--weiss)}
 </div>
 </section>
 
+<section id="ablauf" class="wrap">
+<h2>So arbeiten wir</h2>
+<ol class="raster schritte">
+<li class="karte"><span class="nummer" aria-hidden="true">1</span><h3>Erstgespräch</h3><p>Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen. Unverbindlich.</p></li>
+<li class="karte"><span class="nummer" aria-hidden="true">2</span><h3>Bewertung und Strategie</h3><p>Wir schätzen den Marktwert ein und legen mit Ihnen Preis und Vorgehen fest.</p></li>
+<li class="karte"><span class="nummer" aria-hidden="true">3</span><h3>Vermarktung und Besichtigung</h3><p>Wir erstellen das Exposé, sprechen Interessenten an und begleiten die Besichtigungen.</p></li>
+<li class="karte"><span class="nummer" aria-hidden="true">4</span><h3>Vertrag und Übergabe</h3><p>Wir bereiten den Abschluss mit Ihnen vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
+</ol>
+</section>
+
 <section id="bewertung" class="band">
 <div class="wrap">
 <h2>Was ist Ihre Immobilie wert?</h2>
 <p>Wir bewerten Ihr Haus oder Ihre Wohnung anhand von Lage, Zustand und Vergleichsobjekten. Das Erstgespräch ist unverbindlich.</p>
 <a class="btn" href="mailto:kontakt@immolermo.de?subject=Immobilienbewertung">Bewertung anfragen</a>
 </div>
+</section>
+
+<section id="faq" class="wrap faq">
+<h2>Häufige Fragen</h2>
+<details><summary>Ist das Erstgespräch verbindlich?</summary><p>Nein. Das Erstgespräch ist unverbindlich. Sie entscheiden danach in Ruhe, ob Sie mit uns zusammenarbeiten möchten.</p></details>
+<details><summary>Welche Unterlagen werden für den Verkauf benötigt?</summary><p>In der Regel Grundbuchauszug, Flurkarte, Grundrisse, Wohnflächenberechnung und Energieausweis, bei Eigentumswohnungen außerdem Teilungserklärung und Protokolle der Eigentümerversammlungen.</p></details>
+<details><summary>Brauche ich einen Energieausweis?</summary><p>Beim Verkauf oder bei der Neuvermietung ist er in den meisten Fällen Pflicht. Ausnahmen gibt es zum Beispiel für Baudenkmäler.</p></details>
+<details><summary>Wie lange dauert ein Verkauf?</summary><p>Das hängt von Lage, Zustand, Preis und Nachfrage ab. Eine Einschätzung für Ihre Immobilie besprechen wir mit Ihnen.</p></details>
+<details><summary>Welche Kosten entstehen für die Maklerleistung?</summary><p>Höhe und Verteilung der Provision hängen vom Auftrag ab. Wir besprechen die Konditionen transparent, bevor Sie uns beauftragen.</p></details>
 </section>
 
 <section id="kontakt" class="wrap">
