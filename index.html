@@ -143,6 +143,38 @@ html:not(.d3) #neubau{height:auto;background:var(--blau)}
 </div></section>
 
 <style>
+#rundgang{background:var(--schwarz);color:#fff}
+#rundgang h2{color:#fff}
+.einl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px clamp(32px,6vw,90px);align-items:end;margin-bottom:clamp(28px,3.6vw,48px)}.einl p{font-size:clamp(17px,1.4vw,20px)}
+#rundblick{position:relative;height:min(74vh,680px);min-height:440px;background:#24232c url(bilder/pano_wohnen.webp) 62% 50%/auto 190%;overflow:hidden;user-select:none;-webkit-user-select:none}
+#rundblick:fullscreen{height:100vh}
+#rundbild{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y}.da #rundbild{opacity:1}#rundbild:active{cursor:grabbing}#rundblick:fullscreen #rundbild{touch-action:none}
+#rundbild:focus-visible{outline-offset:-4px}
+#rundpunkte button{position:absolute;left:0;top:0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--blau);font:640 16px Archivo,Arial,sans-serif;cursor:pointer;visibility:hidden;box-shadow:0 0 0 7px #ffffff4d}
+#rundpunkte button:hover{background:var(--licht);color:var(--schwarz)}
+#rundblick .plan{position:absolute;right:16px;bottom:16px;width:clamp(210px,25vw,310px);background:#fffffff2;padding:12px}
+#grundriss{display:block;width:100%;height:auto}#grundriss circle{fill:#fff;stroke:var(--blau);stroke-width:.16;cursor:pointer}#grundriss circle.an{fill:var(--blau)}
+#raeume{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#raeume button,.werk button{min-height:46px;padding:0 20px;border:0;border-radius:3px;background:#2c2b36;color:#fff;font:600 16px Archivo,Arial,sans-serif;cursor:pointer}#raeume button:hover,.werk button:hover{background:#45435a}#raeume button[aria-pressed=true]{background:#fff;color:var(--blau)}
+.werk{position:absolute;left:16px;top:16px;display:flex;gap:6px}.werk button{background:#0b0b10cc;padding:0 16px}
+#rundtext:empty{display:none}#rundtext{margin-top:12px}
+.laedt::after{content:'Lädt';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 20px;background:#0b0b10cc}
+.ohne .werk,.ohne #rundpunkte{display:none}
+.bsp{margin-top:14px;font-size:15px;color:#cfcddc}
+#technik{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}#technik li{border-top:3px solid #fff;padding-top:18px}#technik h3{margin-bottom:10px}
+@media(max-width:760px){.einl,#technik{grid-template-columns:none}#rundblick{height:78vh;max-height:620px;margin-inline:calc(-1*var(--rand))}#rundblick .plan{right:10px;bottom:10px;width:186px;padding:8px}#raeume button{flex:1 1 40%}}
+</style>
+<section id="rundgang"><div class="innen">
+<div class="einl"><h2>Besichtigen, ohne hinzufahren</h2><p>So können Interessenten Ihre Immobilie schon vor dem ersten Termin erleben. Schauen Sie sich um und gehen Sie von Raum zu Raum.</p></div>
+<div id="rundblick"><canvas id="rundbild" tabindex="0" role="img" aria-label="360-Grad-Ansicht eines Hauses. Mit den Pfeiltasten umschauen, mit den Knöpfen den Raum wechseln."></canvas><div id="rundpunkte"></div>
+<div class="werk"><button id="naeher" type="button" aria-label="Näher heran">+</button><button id="weiter" type="button" aria-label="Weiter weg">−</button><button id="vollbild" type="button">Vollbild</button></div>
+<div class="plan"><svg id="grundriss" viewBox="-5.8 -3.6 18.6 13" role="img" aria-label="Grundriss mit Standort und Blickrichtung"></svg></div></div>
+<div id="raeume" role="group" aria-label="Raum wählen"></div><p id="rundtext" role="status"></p>
+<p class="bsp">Beispielrundgang durch ein 3D-Modell, kein echtes Angebot. Zum Umschauen ziehen.</p>
+<ul id="technik"><li><h3>360-Grad-Rundgang</h3><p>Interessenten bewegen sich online frei durch die Räume, wann immer sie möchten.</p></li><li><h3>Klarer Grundriss</h3><p>Auf einen Blick ist zu sehen, wie die Räume zusammenhängen und wo man gerade steht.</p></li><li><h3>Live-Besichtigung</h3><p>Wer weit weg wohnt, geht per Videoanruf mit uns durch die Immobilie und stellt seine Fragen direkt.</p></li></ul>
+</div></section>
+
+<style>
 #portale{background:var(--blau);color:#fff;padding-block:0;overflow:clip}
 #portale .innen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,90px);align-items:end}
 #portale .text{padding-block:var(--luft);align-self:center}
@@ -455,6 +487,7 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
 }
 </script>
 <script src="buehne.js"></script>
+<script src="rundgang.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
