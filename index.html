@@ -158,7 +158,7 @@ html:not(.d3) #neubau{height:auto;background:var(--blau)}
 </style>
 <section id="portale"><div class="innen">
 <div class="text"><h2>Hier finden Käufer und Mieter Ihre Immobilie</h2>
-<p>Wir zeigen Ihre Immobilie dort, wo Interessenten suchen. Je nach Objekt wählen wir mit Ihnen die passenden Portale aus.</p>
+<p>Wir zeigen Ihre Immobilie dort, wo Interessenten suchen. Je nach Objekt wählen wir mit Ihnen die passenden Portale aus. Dazu kommt unser eigener Kundenstamm.</p>
 <!-- Weitere Portale einfach als neue Zeile ergänzen -->
 <ul><li>ImmoScout24</li><li>immowelt</li><li>Kleinanzeigen</li></ul></div>
 <div class="telefon" role="img" aria-label="Beispiel: So kann eine Anzeige auf dem Handy aussehen"><div aria-hidden="true"><p class="such">Haus kaufen in Nürnberg</p><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""><div class="daten"><b>495.000 €</b><strong>Familienhaus mit Garten</strong><span>5 Zimmer, 140 m², Garage</span><small>Beispielanzeige, kein echtes Angebot</small></div></div></div>
@@ -280,7 +280,7 @@ summary:focus-visible{outline-color:var(--blau)}
 <details name="faq"><summary>Welche Unterlagen werden für den Verkauf benötigt?</summary><p>In der Regel Grundbuchauszug, Flurkarte, Grundrisse, Wohnflächenberechnung und Energieausweis, bei Eigentumswohnungen außerdem Teilungserklärung und Protokolle der Eigentümerversammlungen.</p></details>
 <details name="faq"><summary>Brauche ich einen Energieausweis?</summary><p>Beim Verkauf oder bei der Neuvermietung ist er in den meisten Fällen Pflicht. Ausnahmen gibt es zum Beispiel für Baudenkmäler.</p></details>
 <details name="faq"><summary>Wie lange dauert ein Verkauf?</summary><p>Das hängt von Lage, Zustand, Preis und Nachfrage ab. Eine Einschätzung für Ihre Immobilie besprechen wir mit Ihnen.</p></details>
-<details name="faq"><summary>Welche Kosten entstehen für die Maklerleistung?</summary><p>Höhe und Verteilung der Provision hängen vom Auftrag ab. Wir besprechen die Konditionen transparent, bevor Sie uns beauftragen.</p></details>
+<details name="faq"><summary>Welche Kosten entstehen für die Maklerleistung?</summary><p>Eine Provision wird nur im Erfolgsfall fällig, also wenn ein Vertrag zustande kommt. Höhe und Verteilung hängen vom Auftrag ab. Wir besprechen die Konditionen transparent, bevor Sie uns beauftragen.</p></details>
 </div>
 </div></section>
 
@@ -299,16 +299,21 @@ summary:focus-visible{outline-color:var(--blau)}
 .person .bild img{width:100%;height:100%;object-fit:cover}.person .bild svg{width:72%}
 .person h3{font-size:clamp(30px,3.8vw,54px)}.person .rolle{font-size:20px;font-weight:600;color:var(--blau);margin:10px 0 24px}
 dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid #c9c7de}dt{font-weight:600}dd{margin:0}
+#ueber-uns .vorteile{background:var(--blau);color:#fff}.vorteile .innen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px)}.vorteile h2{color:#fff}.vorteile p{margin-top:20px;font-size:clamp(18px,1.5vw,21px)}
 #ueber-uns .werte{background:var(--grau)}
 .werte ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
 .werte li{border-top:3px solid var(--schwarz);padding-top:20px}.werte h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:12px}
 #ueber-uns .ruf{background:var(--schwarz);color:#fff}.ruf .innen{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}.ruf h2{color:#fff;max-width:11em}
-@media(max-width:760px){.oben .innen,.person,.werte ul{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
+@media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
 </style>
 <section id="ueber-uns">
 <div class="oben"><div class="innen"><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
 <figure><img src="bilder/altstadt.webp" width="1680" height="945" alt="3D-Ansicht einer fränkischen Altstadt am Abend mit Fachwerkhäusern und Burg"></figure>
 <div><div class="innen"><h2>Wer hinter Immolermo steht</h2><div id="team"></div></div></div>
+<div class="vorteile"><div class="innen">
+<div><h2>Sie zahlen nur bei Erfolg</h2><p>Unsere Provision wird erst fällig, wenn ein Vertrag zustande kommt. Wie hoch sie ist, hängt vom Auftrag ab. Das besprechen wir mit Ihnen, bevor es losgeht.</p></div>
+<div><h2>Eigener Kundenstamm</h2><p>Wir inserieren nicht nur. Wir haben auch einen eigenen Kundenstamm mit Menschen, die eine Immobilie suchen.</p></div>
+</div></div>
 <div class="werte"><div class="innen"><h2>Was uns wichtig ist</h2><ul>
 <li><h3>Persönlich</h3><p>Am Anfang steht ein unverbindliches Gespräch. Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen.</p></li>
 <li><h3>Klar</h3><p>Preis, Vorgehen und Konditionen besprechen wir offen mit Ihnen, bevor Sie uns beauftragen.</p></li>
