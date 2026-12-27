@@ -142,6 +142,28 @@ html:not(.d3) #neubau{height:auto;background:var(--blau)}
 </div></section>
 
 <style>
+#portale{background:var(--blau);color:#fff;padding-block:0;overflow:clip}
+#portale .innen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,90px);align-items:end}
+#portale .text{padding-block:var(--luft);align-self:center}
+#portale h2{color:#fff}#portale .text>p{margin-top:18px;font-size:clamp(17px,1.4vw,20px)}
+#portale ul{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0;border-top:3px solid #fff}
+#portale li{padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(28px,3.6vw,50px);font-weight:640;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
+.telefon{width:min(100%,340px);margin:clamp(40px,6vw,90px) auto 0;height:clamp(450px,38vw,490px);background:var(--schwarz);border-radius:44px 44px 0 0;padding:12px 12px 0;color:var(--schwarz)}
+.telefon>div{height:100%;background:#fff;border-radius:33px 33px 0 0;overflow:hidden;font-size:15px}
+.telefon b{display:block;font-size:26px;font-weight:660;color:var(--blau);line-height:1.1}.telefon .such{margin:18px 16px 14px;padding:10px 16px;border-radius:22px;background:var(--grau);font-weight:560}
+.telefon img{display:block;width:100%;height:auto}.telefon .daten{padding:16px;display:grid;gap:5px}.telefon .daten strong{font-size:19px;line-height:1.2}
+.telefon small{font-size:13px;color:#4a485e}
+@media(max-width:760px){#portale .innen{grid-template-columns:none;gap:0}#portale .text{padding-bottom:0}.telefon{height:480px}}
+</style>
+<section id="portale"><div class="innen">
+<div class="text"><h2>Hier finden Käufer und Mieter Ihre Immobilie</h2>
+<p>Wir zeigen Ihre Immobilie dort, wo Interessenten suchen, mit vollständigem Exposé und klaren Angaben.</p>
+<!-- Weitere Portale einfach als neue Zeile ergänzen -->
+<ul><li>ImmoScout24</li><li>immowelt</li></ul></div>
+<div class="telefon" role="img" aria-label="Beispiel: So kann eine Anzeige auf dem Handy aussehen"><div aria-hidden="true"><p class="such">Haus kaufen in Nürnberg</p><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""><div class="daten"><b>495.000 €</b><strong>Familienhaus mit Garten</strong><span>5 Zimmer, 140 m², Garage</span><small>Beispielanzeige, kein echtes Angebot</small></div></div></div>
+</div></section>
+
+<style>
 #ablauf{background:var(--grau);overflow:clip}
 #ablauf svg{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);overflow:visible}
 #ablauf ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
