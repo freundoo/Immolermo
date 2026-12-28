@@ -24,6 +24,7 @@ section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 :focus-visible{outline:3px solid var(--licht);outline-offset:3px}#ueber-titel:focus{outline:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.heim{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-22px 0 14px;color:#fff;font-weight:600;text-decoration:none;justify-self:start;grid-column:1/-1}.heim::before{content:'';width:9px;height:9px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}.heim:hover{color:var(--licht)}
 /* Drei Seiten in einer Datei: Startseite, „Immobilie verkaufen“ und „Über uns“. Abschnitte mit data-s gehören zu einer Unterseite. */
 html:not([data-seite]) section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=verkaufen] [data-s=ueber-uns],[data-seite=ueber-uns] [data-s=verkaufen]{display:none}
 </style>
@@ -110,21 +111,22 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 </div></section>
 
 <style>
-#neubau{height:420vh;padding-block:0;color:#fff}
-html:not(.d3) #neubau{height:auto;background:var(--blau)}
-.haft{position:sticky;top:72px;height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(28px,7vh,80px) 30px}
+#neubau{padding-block:0;color:#fff}
+html:not(.d3) #neubau{background:var(--blau)}
+.haft{position:relative;height:calc(100svh - 72px);min-height:600px;max-height:1100px;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(28px,7vh,80px) 30px}
 .haft::before{content:'';position:absolute;inset:0 calc(-1*var(--rand));z-index:-1;background:linear-gradient(90deg,#120878f0,#120878a6 34%,#12087800 60%)}
 #neubau h2{color:#fff;max-width:9em}#neubau p{max-width:25em;margin:18px 0 26px}
 #phasen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#0d0657d9;margin-inline:calc(-1*var(--rand));margin-bottom:-30px;padding:20px var(--rand) 24px}
-#phasen li{font-weight:600;opacity:.75;transition:opacity .3s}#phasen li.an{opacity:1}
-#phasen li::before{content:'';display:block;height:4px;margin-bottom:12px;background:linear-gradient(var(--licht),var(--licht)) 0/calc(var(--f,0)*100%) 100% no-repeat #ffffff40}
+#phasen li{opacity:.75;transition:opacity .3s}#phasen li.an{opacity:1}
+#phasen button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 1em/1.25 Archivo,Arial,sans-serif;text-align:left;cursor:pointer}#phasen li:hover{opacity:1}
+#phasen button::before{flex:none;content:'';display:block;height:5px;margin-bottom:12px;background:linear-gradient(var(--licht),var(--licht)) 0/calc(var(--f,0)*100%) 100% no-repeat #ffffff40}
 @media (max-width:760px),(max-aspect-ratio:9/10){.haft{padding-top:24px}.haft::before{background:linear-gradient(#120878f5,#120878b3 40%,#12087800 62%)}#neubau p{margin:12px 0 16px}#phasen{gap:8px;font-size:14px;line-height:1.25}}
 </style>
 <section id="neubau"><div class="haft">
 <div><h2>Neubau, begleitet bis zum Schlüssel</h2>
 <p>Wir begleiten Neubauprojekte von der ersten Planung bis zur Schlüsselübergabe und beraten Sie zu Lage, Ausstattung und Finanzierung.</p>
 <a class="knopf" href="mailto:kontakt@immolermo.de?subject=Neubauprojekte">Projekte anfragen</a></div>
-<ol id="phasen"><li>Grundstück</li><li>Rohbau</li><li>Dach und Glas</li><li>Einzug</li></ol>
+<ol id="phasen"><li><button type="button">Grundstück</button></li><li><button type="button">Rohbau</button></li><li><button type="button">Dach und Glas</button></li><li><button type="button">Einzug</button></li></ol>
 </div></section>
 
 <style>
@@ -157,9 +159,9 @@ html:not(.d3) #neubau{height:auto;background:var(--blau)}
 @media(max-width:800px){#verkauf .innen{grid-template-columns:none;gap:0}#verkauf .bild{order:-1;margin-inline:calc(-1*var(--rand))}#verkauf img{width:100%;min-height:0;height:auto;aspect-ratio:1.35}#verkauf .text{padding-top:44px}}
 </style>
 <section id="verkauf"><div class="innen">
-<div class="text"><h2>Sie möchten verkaufen?</h2><p>Sehen Sie, wie wir arbeiten und wie wir Ihre Immobilie präsentieren.</p>
+<div class="text"><h2>Sie möchten verkaufen?</h2><p>Sehen Sie, wie wir arbeiten und wie wir Ihre Immobilie präsentieren. Auf unserer Verkaufsseite finden Sie:</p>
 <ul><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang ansehen</a></li><li><a href="#portale">Hier wird Ihre Immobilie gezeigt</a></li><li><a href="#faq">Häufige Fragen</a></li></ul>
-<a class="knopf" href="#bewertung">Immobilie bewerten lassen</a></div>
+<a class="knopf" href="#bewertung">Zur Verkaufsseite</a></div>
 <div class="bild"><img src="bilder/innen.webp" width="1500" height="1000" loading="lazy" alt="Heller Wohn- und Essbereich mit offener Küche, 3D-Ansicht"></div>
 </div></section>
 
@@ -192,7 +194,7 @@ form p{font-size:15px}[hidden]{display:none!important}
 @media(max-width:900px){#bewertung .innen{grid-template-columns:none}#artbild{aspect-ratio:16/9}form{min-height:0}}
 </style>
 <section id="bewertung" data-s="verkaufen"><div class="innen">
-<div><h2>Was ist Ihre Immobilie wert?</h2>
+<div><a class="heim" href="#start">Zur Startseite</a><h2>Was ist Ihre Immobilie wert?</h2>
 <p>Beantworten Sie ein paar Fragen zu Ihrer Immobilie. Wir ermitteln den Wert anhand von Lage, Zustand und Vergleichsobjekten und melden uns persönlich bei Ihnen. Das Erstgespräch ist unverbindlich.</p>
 <img id="artbild" src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""></div>
 <form id="anfrage" novalidate>
@@ -361,7 +363,7 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 @media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
 </style>
 <section id="ueber-uns" data-s="ueber-uns">
-<div class="oben"><div class="innen"><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
+<div class="oben"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
 <figure><img src="bilder/altstadt.webp" width="1680" height="945" alt="3D-Ansicht einer fränkischen Altstadt am Abend mit Fachwerkhäusern und Burg"></figure>
 <div><div class="innen"><h2>Wer hinter Immolermo steht</h2><div id="team"></div></div></div>
 <div class="vorteile"><div class="innen">
