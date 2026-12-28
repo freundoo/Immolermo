@@ -26,8 +26,8 @@ section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 
 .heim{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-22px 0 14px;color:#fff;font-weight:600;text-decoration:none;justify-self:start;grid-column:1/-1}.heim::before{content:'';width:9px;height:9px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}.heim:hover{color:var(--licht)}
 /* Mehrere Seiten in einer Datei. Abschnitte mit data-s gehören zu einer Unterseite, die übrigen zur Startseite. */
-section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=suchauftrag] #kontakt,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt,[data-seite=widerruf] #kontakt{display:none}
-[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=suchauftrag] [data-s=suchauftrag],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb],[data-seite=widerruf] [data-s=widerruf]{display:block}
+section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=suchauftrag] #kontakt,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt,[data-seite=widerruf] #kontakt,[data-seite=empfehlen] #kontakt{display:none}
+[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=suchauftrag] [data-s=suchauftrag],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb],[data-seite=widerruf] [data-s=widerruf],[data-seite=empfehlen] [data-s=empfehlen]{display:block}
 </style>
 <noscript><style>section[data-s]{display:block!important}</style></noscript>
 </head>
@@ -403,6 +403,32 @@ summary:focus-visible{outline-color:var(--blau)}
 </form>
 </div></section>
 
+<!-- SEITE: EMPFEHLEN -->
+
+<style>
+#empfehlen{background:var(--blau);color:#fff}#empfehlen h1{font-size:clamp(34px,5vw,68px);max-width:13em}
+#empfehlen .innen>p{margin:20px 0 0;font-size:clamp(18px,1.5vw,21px)}
+#empfehlen ol{list-style:none;counter-reset:e;margin:clamp(32px,4.5vw,60px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
+#empfehlen ol li{counter-increment:e;border-top:3px solid #fff;padding-top:18px}#empfehlen ol li::before{content:counter(e);display:block;color:var(--licht);font-size:clamp(34px,3.4vw,48px);font-weight:640;line-height:1;margin-bottom:14px}#empfehlen ol h2{color:#fff;font-size:clamp(22px,2vw,28px);margin-bottom:8px}
+.regeln{background:#fff;color:var(--schwarz);padding:clamp(24px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(28px,5vw,70px)}.regeln h2{font-size:clamp(26px,2.6vw,38px)}.regeln ul{margin:0 0 28px;padding-left:20px}.regeln li{line-height:1.55;font-size:18px}.regeln li+li{margin-top:12px}.regeln a:not(.knopf){color:var(--blau)}
+@media(max-width:800px){#empfehlen ol,.regeln{grid-template-columns:none}}
+</style>
+<section id="empfehlen" data-s="empfehlen"><div class="innen">
+<a class="heim" href="#start">Zur Startseite</a>
+<h1>Empfehlen und Prämie erhalten</h1>
+<p>Sie kennen jemanden, der seine Immobilie verkaufen möchte? Verkaufen wir sie, bekommen Sie von uns eine Prämie.</p>
+<ol><li><h2>Einverständnis holen</h2><p>Fragen Sie die Person, ob wir uns bei ihr melden dürfen.</p></li>
+<li><h2>Uns Bescheid geben</h2><p>Schreiben Sie uns eine E-Mail. Wir bestätigen Ihre Empfehlung und nennen Ihnen die Prämie.</p></li>
+<li><h2>Prämie erhalten</h2><p>Ist die Immobilie über uns verkauft und unsere Provision bezahlt, zahlen wir die Prämie aus.</p></li></ol>
+<div class="regeln"><h2>Gut zu wissen</h2><div><ul>
+<li>Die Höhe der Prämie vereinbaren wir vorab mit Ihnen in Textform, zum Beispiel per E-Mail.</li>
+<li>Die Prämie gibt es, wenn uns die Immobilie noch nicht bekannt war und noch niemand anderes sie uns empfohlen hat.</li>
+<li>Geben Sie uns den Namen und die Kontaktdaten der Person nur weiter, wenn sie damit einverstanden ist.</li>
+<li>Eigene Immobilien sind ausgenommen.</li>
+<li>Die Prämie kann steuerpflichtig sein. Darum kümmern Sie sich selbst.</li></ul>
+<a class="knopf blau" href="mailto:kontakt@immolermo.de?subject=Empfehlung&body=Guten%20Tag%2C%0D%0A%0D%0Aich%20m%C3%B6chte%20Ihnen%20jemanden%20empfehlen%2C%20der%20eine%20Immobilie%20verkaufen%20m%C3%B6chte.%0D%0A%0D%0AMein%20Name%3A%0D%0AMeine%20Telefonnummer%3A%0D%0A%0D%0AArt%20der%20Immobilie%3A%0D%0AOrt%3A%0D%0A%0D%0AName%20und%20Telefonnummer%20der%20Person%20%28nur%20ausf%C3%BCllen%2C%20wenn%20sie%20einverstanden%20ist%29%3A%0D%0A">Empfehlung per E-Mail senden</a></div></div>
+</div></section>
+
 <!-- SEITE: ÜBER UNS -->
 
 <style>
@@ -474,6 +500,8 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <h2>Suchauftrag</h2>
 <p>Bei einem Suchauftrag verarbeiten wir Ihre Wünsche an die Immobilie, Ihren Namen und Ihre Kontaktdaten. Auch hier erhalten wir Ihre Angaben erst, wenn Sie die vorbereitete E-Mail absenden. Wir nutzen sie nur, um Ihnen passende Immobilien vorzuschlagen.</p>
 <p>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO. Sie können sie jederzeit für die Zukunft widerrufen, zum Beispiel per E-Mail an kontakt@immolermo.de. Wir löschen den Suchauftrag, wenn Sie ihn beenden oder fündig geworden sind.</p>
+<h2>Empfehlungen</h2>
+<p>Wenn Sie uns jemanden empfehlen, verarbeiten wir Ihre Kontaktdaten, um die Empfehlung zu prüfen und die Prämie auszuzahlen (Art. 6 Abs. 1 Buchst. b DSGVO). Hat uns jemand Sie empfohlen, haben wir Ihren Namen und Ihre Kontaktdaten von dieser Person erhalten. Wir nutzen sie nur mit Ihrer Einwilligung, um uns bei Ihnen zu melden (Art. 6 Abs. 1 Buchst. a DSGVO). Sie können diese jederzeit widerrufen.</p>
 <h2>Kontakt per E-Mail oder Telefon</h2>
 <p>Wir verarbeiten Ihre Angaben, um Ihre Anfrage zu beantworten und auf Ihren Wunsch einen Auftrag vorzubereiten oder auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, bei allgemeinen Anfragen Art. 6 Abs. 1 Buchst. f DSGVO.</p>
 <p>Ihre Daten erhalten nur Stellen, die wir für die Bearbeitung brauchen, zum Beispiel unser E-Mail-Anbieter. Im Rahmen eines Auftrags können das mit Ihrer Kenntnis auch Interessenten, Notariate oder Immobilienportale sein.</p>
@@ -569,7 +597,7 @@ footer :focus-visible{outline-color:var(--blau)}
 <div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
 <div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li></ul></div>
 <div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
-<div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+<div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#empfehlen">Empfehlen und Prämie erhalten</a></li></ul></div>
 <div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li><li><a href="#widerruf">Widerruf</a></li></ul></div>
 </div></footer>
 
@@ -589,7 +617,7 @@ const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" st
 $('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
 // Wechsel zwischen den Seiten. Den Kontakt gibt es auf der Startseite, bei „Immobilie verkaufen“ und bei „Über uns“.
-const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo', widerruf: 'Widerruf | Immolermo' };
+const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo', widerruf: 'Widerruf | Immolermo', empfehlen: 'Empfehlen | Immolermo' };
 function seite(sprung) {
   const id = location.hash.slice(1), ziel = document.getElementById(id), alt = wurzel.dataset.seite || '', nun = id === 'kontakt' ? (['verkaufen', 'ueber-uns'].includes(alt) ? alt : '') : ziel?.dataset.s || '';
   if (nun) wurzel.dataset.seite = nun; else delete wurzel.dataset.seite;
