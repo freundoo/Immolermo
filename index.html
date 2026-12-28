@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Immolermo | Immobilienmakler in Nürnberg und Umgebung</title>
-<meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, wechseln von Tag zu Abend, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eigene Seiten zeigen den Verkauf mit 360-Grad-Rundgang und stellen den Inhaber mit Schwerpunkt Nürnberg vor.">
+<meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, schieben einen Regler durch den Weg zum Verkauf, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eigene Seiten zeigen den Verkauf mit 360-Grad-Rundgang und stellen den Inhaber mit Schwerpunkt Nürnberg vor.">
 <meta name="description" content="Immolermo: Ihr Immobilienmakler für Kauf, Verkauf und Vermietung in Nürnberg, Fürth, Erlangen, Neumarkt, Hersbruck, Neustadt an der Aisch, Bad Windsheim und Umgebung.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -519,14 +519,14 @@ summary:focus-visible{outline-color:var(--blau)}
 #team{display:grid;gap:clamp(40px,5vw,72px);margin-top:clamp(28px,4vw,52px)}
 .person{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
 .person .bild{aspect-ratio:4/4.4;max-height:560px;width:100%;background:var(--blau);display:grid;place-items:center;overflow:hidden;color:#fff}
-.person .bild img{width:100%;height:100%;object-fit:cover}.person .bild svg{width:72%}
+.person .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.person .bild svg{width:72%}
 .person h3{font-size:clamp(30px,3.8vw,54px)}.person .rolle{font-size:20px;font-weight:600;color:var(--blau);margin:10px 0 24px}
 dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid #c9c7de}dt{font-weight:600}dd{margin:0}
 #ueber-uns .vorteile{background:var(--blau);color:#fff}.vorteile .innen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px)}.vorteile h2{color:#fff}.vorteile p{margin-top:20px;font-size:clamp(18px,1.5vw,21px)}
 #ueber-uns .werte{background:var(--grau);padding-bottom:calc(var(--luft) + 7vw)}
 .werte ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
 .werte li{border-top:3px solid var(--schwarz);padding-top:20px}.werte h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:12px}
-@media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
+@media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild:has(img){aspect-ratio:895/1034;max-height:none}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
 </style>
 <section id="ueber-uns" data-s="ueber-uns">
 <div class="oben"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg und die Region</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
@@ -689,12 +689,12 @@ knopf.onclick = () => menue(!nav.classList.contains('auf'));
 $('links').onclick = e => e.target.closest('a') && menue(false);
 
 // Team auf der Seite „Über uns“. Weitere Personen einfach als neue Zeile ergänzen.
-// foto: Dateiname im Ordner bilder, zum Beispiel 'ali.jpg'. Ohne Foto erscheint das Logo-Zeichen.
+// foto: Dateiname im Ordner bilder, zum Beispiel 'ali-abdullayev.webp'. Ohne Foto erscheint das Logo-Zeichen.
 const TEAM = [
-  { name: 'Ali Abdullayev', rolle: 'Inhaber und Immobilienmakler', foto: '', angaben: [['Schwerpunkt', 'Nürnberg und Umgebung'], ['Leistungen', 'Verkauf, Vermietung, Kaufbegleitung, Vertrieb für Bauträger und Bewertung'], ['Zulassung', 'Erlaubnis nach § 34c Gewerbeordnung, IHK für München und Oberbayern'], ['E-Mail', '<a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a>']] }
+  { name: 'Ali Abdullayev', rolle: 'Inhaber und Immobilienmakler', foto: 'ali-abdullayev.webp', angaben: [['Schwerpunkt', 'Nürnberg und Umgebung'], ['Leistungen', 'Verkauf, Vermietung, Kaufbegleitung, Vertrieb für Bauträger und Bewertung'], ['Zulassung', 'Erlaubnis nach § 34c Gewerbeordnung, IHK für München und Oberbayern'], ['E-Mail', '<a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a>']] }
 ];
 const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"><path d="M8 66 66 24l58 42M76 114l58 42 58-42"/></g></svg>';
-$('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
+$('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}, ${p.rolle}" width="895" height="1034">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
 // Wechsel zwischen den Seiten. Den Kontakt gibt es auf der Startseite, bei „Immobilie verkaufen“ und bei „Über uns“.
 const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo', widerruf: 'Widerruf | Immolermo', empfehlen: 'Empfehlen | Immolermo' };
