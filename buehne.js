@@ -1,4 +1,4 @@
-// Bühne: fotorealistische Bildfolgen. Oben dreht sich die Villa, im Neubau-Abschnitt baut sich das Haus von selbst auf, sobald er im Bild ist. Beim Hochscrollen läuft es rückwärts.
+// Bühne: fotorealistische Bildfolgen. Oben dreht sich die Villa, im Neubau-Abschnitt baut sich ein Mehrfamilienhaus (mfh*.webp) von selbst auf, sobald er im Bild ist. Beim Hochscrollen läuft es rückwärts.
 {
 const $ = i => document.getElementById(i), start = $('start'), neubau = $('neubau'), c = $('buehne'), x = c.getContext('2d', { alpha: false }), regler = $('tageszeit');
 const WINKEL = 13, MITTE = 6, ENDE = WINKEL - 1, BAU = 20, phasen = [...$('phasen').children], ruhig = matchMedia('(prefers-reduced-motion:reduce)'), hochkant = matchMedia('(max-width:760px),(max-aspect-ratio:9/10)');
@@ -29,7 +29,7 @@ function bild(ms) {
   requestAnimationFrame(bild);
   if (document.documentElement.dataset.seite) { letzte = 0; neu = true; return; }
   const s = start.getBoundingClientRect(), n = neubau.getBoundingClientRect(), oben = s.bottom > 72, unten = n.top < H + 72 && n.bottom > 72;
-  if (!bauGeladen && n.top < H * 2.5) { bauGeladen = true; for (let i = 0; i < BAU; i++) lade('bau' + nr(i)); }
+  if (!bauGeladen && n.top < H * 2.5) { bauGeladen = true; for (let i = 0; i < BAU; i++) lade('mfh' + nr(i)); lade('mfh_tag'); lade('mfh_abend'); }
   if (!unten) bauF = bauZiel = n.bottom <= 72 ? 1 : 0; // vorbei: fertig, noch nicht erreicht: leeres Grundstück
   else if (ruhig.matches) bauF = bauZiel = 1;
   if (!oben && !unten) { letzte = 0; return; }
@@ -43,12 +43,12 @@ function bild(ms) {
   if (oben && !(unten && n.top < H * .5)) { if (licht < .995) gedreht('tag', 1); gedreht('abend', weich(klemm(licht))); }
   else {
     const f = bauF, b = klemm(f / .84), q = b * BAU, i = Math.min(BAU - 1, Math.floor(q)), g = b >= 1 ? 1 : weich(klemm((q - i - .45) / .55));
-    mal(bilder['bau' + nr(i)], 1); mal(i + 1 < BAU ? bilder['bau' + nr(i + 1)] : bilder.gross_tag, g); mal(bilder.gross_abend, weich(klemm((f - .86) / .1)));
+    mal(bilder['mfh' + nr(i)], 1); mal(i + 1 < BAU ? bilder['mfh' + nr(i + 1)] : bilder.mfh_tag, g); mal(bilder.mfh_abend, weich(klemm((f - .86) / .1)));
     const st = [0, .18, .5, .74, 1];
     phasen.forEach((l, j) => { const k = klemm((b - st[j]) / (st[j + 1] - st[j])); l.style.setProperty('--f', k); l.classList.toggle('an', k > 0); });
   }
 }
-const bauDa = () => { for (let i = 0; i < BAU; i++) if (!bilder['bau' + nr(i)]?.da) return false; return true; };
+const bauDa = () => { for (let i = 0; i < BAU; i++) if (!bilder['mfh' + nr(i)]?.da) return false; return !!bilder.mfh_tag?.da && !!bilder.mfh_abend?.da; };
 const mess = () => { const d = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); x.imageSmoothingQuality = 'high'; neu = true; };
 new ResizeObserver(mess).observe(c); mess();
 start.addEventListener('pointerdown', e => { if (!e.target.closest('a,input,label')) { griff = { x: e.clientX, z: ziel }; start.setPointerCapture(e.pointerId); } });
