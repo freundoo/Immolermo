@@ -187,7 +187,7 @@ html:not(.d3) #neubau{background:var(--blau)}
 <style>
 #angebote{background:#fff}
 .gesucht{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:clamp(32px,4vw,56px);border-top:3px solid var(--schwarz);padding-top:26px}.gesucht h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:8px}
-.hinweis{margin-top:16px;font-weight:600}
+.hinweis{margin-top:16px;font-size:clamp(19px,1.7vw,24px)}
 .objekte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,52px);perspective:1500px}
 .objekte article{background:var(--grau);transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s ease-out;transform-style:preserve-3d;display:flex;flex-direction:column}
 .objekte img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -197,14 +197,9 @@ html:not(.d3) #neubau{background:var(--blau)}
 @media(max-width:900px){.objekte{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82%,400px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--rand));padding-inline:var(--rand);scroll-padding-inline:var(--rand)}.objekte article{scroll-snap-align:start}}
 </style>
 <section id="angebote"><div class="innen">
-<h2>Beispielangebote</h2>
-<p class="hinweis">Beispielobjekte zur Veranschaulichung, keine echten Angebote.</p>
-<div class="objekte" tabindex="0" role="group" aria-label="Beispielobjekte">
-<article><img src="bilder/wohnung.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Mehrfamilienhauses mit Balkonen"><div><h3>Helle <span style="white-space:nowrap">3-Zimmer-Wohnung</span></h3><p>82 m², Balkon, Einbauküche</p><strong><small>Beispiel Kaltmiete</small>1.150 €</strong></div></article>
-<article><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Einfamilienhauses mit Satteldach und Garage"><div><h3>Familienhaus mit Garten</h3><p>5 Zimmer, 140 m², Garage</p><strong><small>Beispiel Kaufpreis</small>495.000 €</strong></div></article>
-<article><img src="bilder/loft.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Dachgeschosses mit verglastem Giebel und Dachterrasse"><div><h3>Dachgeschoss-Loft</h3><p>2 Zimmer, 95 m², Dachterrasse</p><strong><small>Beispiel Kaufpreis</small>369.000 €</strong></div></article>
-</div>
-<div class="gesucht"><div><h3>Nichts Passendes dabei?</h3><p>Sagen Sie uns, was Sie suchen. Wir melden uns, wenn wir etwas Passendes haben.</p></div><a class="knopf blau" href="#suchauftrag">Suchauftrag aufgeben</a></div>
+<h2>Angebote</h2>
+<p class="hinweis">Aktuell haben wir keine aktiven Angebote.</p>
+<div class="gesucht"><div><h3>Sie suchen eine Immobilie?</h3><p>Sagen Sie uns, was Sie suchen. Wir melden uns, sobald wir etwas Passendes haben.</p></div><a class="knopf blau" href="#suchauftrag">Suchauftrag aufgeben</a></div>
 </div></section>
 
 <!-- SEITE: IMMOBILIE VERKAUFEN -->
