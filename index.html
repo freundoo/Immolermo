@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immolermo | Immobilienmakler</title>
+<title>Immolermo | Immobilienmakler in Nürnberg und Umgebung</title>
 <meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, wechseln von Tag zu Abend, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eigene Seiten zeigen den Verkauf mit 360-Grad-Rundgang und stellen den Inhaber mit Schwerpunkt Nürnberg vor.">
-<meta name="description" content="Immolermo: Ihr Immobilienmakler für Kauf, Verkauf und Vermietung. Persönlich, klar und mit Blick fürs Detail.">
+<meta name="description" content="Immolermo: Ihr Immobilienmakler für Kauf, Verkauf und Vermietung in Nürnberg, Fürth, Erlangen, Neumarkt, Neustadt an der Aisch, Bad Windsheim und Umgebung.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:light;--blau:#1b0f9b;--tief:#0d0657;--schwarz:#0b0b10;--grau:#eeedf6;--licht:#ffcf94;--rand:max(5vw,18px);--luft:clamp(64px,9vw,128px)}
@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <section id="start">
 <div>
 <h1>Ihr Makler für Kauf, Verkauf und Vermietung</h1>
-<p>Persönlich, klar und mit Blick fürs Detail.</p>
+<p>In Nürnberg, Fürth, Erlangen und der ganzen Umgebung.</p>
 <div class="reihe"><a class="knopf" href="#bewertung">Immobilie bewerten lassen</a><a class="knopf leer" href="#leistungen">Unsere Leistungen</a></div>
 </div>
 <div class="zeit"><span class="tipp">Haus zum Drehen ziehen</span><label for="tageszeit">Tag</label><input id="tageszeit" type="range" min="0" max="100" value="100" aria-label="Tageszeit der Hausansicht"><span>Abend</span></div>
@@ -169,6 +169,18 @@ html:not(.d3) #neubau{background:var(--blau)}
 </div></section>
 
 <style>
+#region{background:var(--blau);color:#fff}#region h2{color:#fff}
+#region .innen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:28px clamp(28px,5vw,72px);align-items:center}
+#region p{margin:18px 0 28px;font-size:clamp(17px,1.4vw,20px)}#region svg{display:block;width:100%;height:auto;overflow:visible}
+#region text{fill:#fff;font:600 34px Archivo,Arial,sans-serif;paint-order:stroke;stroke:var(--blau);stroke-width:12px}#region text.mitte{font-size:46px;font-weight:680;font-stretch:112%}
+@media(max-width:900px){#region .innen{grid-template-columns:none}}@media(max-width:560px){#region text{font-size:48px}#region text.mitte{font-size:58px}}
+</style>
+<section id="region"><div class="innen">
+<div><h2>In Nürnberg und der ganzen Region</h2><p>Wir verkaufen und vermieten auch in Fürth, Erlangen, Schwabach, Neumarkt, Neustadt an der Aisch, Bad Windsheim und den Orten dazwischen.</p><a class="knopf" href="immobilienpreise-nuernberg.html">Preise in der Region ansehen</a></div>
+<svg viewBox="0 0 1180 640" role="img" aria-label="Karte der Region mit Nürnberg, Fürth, Erlangen, Schwabach, Neumarkt, Neustadt an der Aisch und Bad Windsheim"><g stroke="#ffffff66" stroke-width="3"><path d="M722 293 638 256"/><path d="M722 293 652 80"/><path d="M722 293 668 474"/><path d="M722 293 1089 546"/><path d="M722 293 278 108"/><path d="M722 293 90 218"/></g><path d="M722 267 748 293 722 319 696 293z" fill="#ffcf94"/><text x="766" y="309" text-anchor="start" class="mitte">Nürnberg</text><path d="M638 243 651 256 638 269 625 256z" fill="#fff"/><text x="612" y="270" text-anchor="end">Fürth</text><path d="M652 67 665 80 652 93 639 80z" fill="#fff"/><text x="678" y="94" text-anchor="start">Erlangen</text><path d="M668 461 681 474 668 487 655 474z" fill="#fff"/><text x="642" y="488" text-anchor="end">Schwabach</text><path d="M1089 533 1102 546 1089 559 1076 546z" fill="#fff"/><text x="1109" y="512" text-anchor="end">Neumarkt</text><path d="M278 95 291 108 278 121 265 108z" fill="#fff"/><text x="278" y="76" text-anchor="middle">Neustadt an der Aisch</text><path d="M90 205 103 218 90 231 77 218z" fill="#fff"/><text x="60" y="278" text-anchor="start">Bad Windsheim</text></svg>
+</div></section>
+
+<style>
 #warum{background:var(--grau);padding-bottom:calc(var(--luft) + 7vw)}
 #warum .raster{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,3.6vw,52px) clamp(28px,3.6vw,56px);margin-top:clamp(28px,4vw,52px)}
 #warum .vorn{grid-row:span 2;background:var(--blau);color:#fff;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
@@ -184,7 +196,7 @@ html:not(.d3) #neubau{background:var(--blau)}
 <div class="vorn"><h3>Provision nur bei Erfolg</h3><p>Unsere Provision wird erst fällig, wenn Ihre Immobilie verkauft oder vermietet ist.</p><a class="knopf" href="#bewertung">Immobilie bewerten lassen</a></div>
 <div class="punkt"><h3>Kostenlose Bewertung</h3><p>Wir schätzen den Marktwert Ihrer Immobilie ein, damit Sie in Ruhe entscheiden können.</p></div>
 <div class="punkt"><h3>Eigener Kundenstamm</h3><p>Wir kennen Menschen, die gerade ein Zuhause suchen, und sprechen sie direkt an.</p></div>
-<div class="punkt"><h3>In Nürnberg zu Hause</h3><p>Wir arbeiten vor Ort und kennen die Stadtteile und die Umgebung.</p></div>
+<div class="punkt"><h3>In der Region zu Hause</h3><p>Wir arbeiten vor Ort, in Nürnberg genauso wie im Umland.</p></div>
 <div class="punkt"><h3>360-Grad-Rundgang</h3><p>Interessenten sehen sich Ihre Immobilie schon vor der Besichtigung online an.</p></div>
 </div>
 </div></section>
@@ -221,7 +233,7 @@ form p{font-size:15px}[hidden]{display:none!important}
 <div><a class="heim" href="#start">Zur Startseite</a><h2>Was ist Ihre Immobilie wert?</h2>
 <p>Beantworten Sie ein paar Fragen zu Ihrer Immobilie. Wir ermitteln den Wert anhand von Lage, Zustand und Vergleichsobjekten und melden uns persönlich bei Ihnen. Das ist für Sie kostenlos und unverbindlich.</p>
 <p>Brauchen Sie eine ausführliche schriftliche Wertermittlung, zum Beispiel bei einer Erbschaft oder Scheidung? Dann vereinbaren wir Umfang und Preis vorher mit Ihnen.</p>
-<p><a href="immobilienpreise-nuernberg.html">Immobilienpreise in Nürnberg ansehen</a></p>
+<p><a href="immobilienpreise-nuernberg.html">Immobilienpreise in der Region ansehen</a></p>
 <img id="artbild" src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""></div>
 <form id="anfrage" novalidate>
 <ol id="stand" aria-hidden="true"><li class="an"></li><li></li><li></li><li></li><li></li></ol>
@@ -511,7 +523,7 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 @media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
 </style>
 <section id="ueber-uns" data-s="ueber-uns">
-<div class="oben"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
+<div class="oben"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg und die Region</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
 <figure><img src="bilder/altstadt.webp" width="1680" height="945" alt="3D-Ansicht einer fränkischen Altstadt am Abend mit Fachwerkhäusern und Burg"></figure>
 <div><div class="innen"><h2>Wer hinter Immolermo steht</h2><div id="team"></div></div></div>
 <div class="vorteile"><div class="innen">
@@ -655,7 +667,7 @@ footer :focus-visible{outline-color:var(--blau)}
 </style>
 <footer><div class="innen">
 <div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
-<div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise Nürnberg</a></li><li><a href="#situationen">Erbe, Scheidung, Alter</a></li></ul></div>
+<div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise der Region</a></li><li><a href="#situationen">Erbe, Scheidung, Alter</a></li></ul></div>
 <div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
 <div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#empfehlen">Empfehlen und Prämie erhalten</a></li></ul></div>
 <div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li><li><a href="#widerruf">Widerruf</a></li></ul></div>
