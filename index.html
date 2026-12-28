@@ -112,6 +112,42 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 </div></section>
 
 <style>
+#warum{background:var(--grau)}
+#warum .raster{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,3.6vw,52px) clamp(28px,3.6vw,56px);margin-top:clamp(28px,4vw,52px)}
+#warum .vorn{grid-row:span 2;background:var(--blau);color:#fff;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+#warum .vorn h3{color:#fff;font-size:clamp(30px,3.4vw,48px);line-height:1.08}#warum .vorn .knopf{margin-top:auto}#warum .vorn p{margin-bottom:22px}
+#warum .punkt{border-top:3px solid var(--schwarz);padding-top:18px}
+#warum .punkt h3{color:var(--blau);font-size:clamp(23px,2vw,29px);line-height:1.15;margin-bottom:10px}#warum p{font-size:18px;line-height:1.55}
+@media(max-width:940px){#warum .raster{grid-template-columns:repeat(2,minmax(0,1fr))}#warum .vorn{grid-row:auto;grid-column:1/-1}}
+@media(max-width:560px){#warum .raster{grid-template-columns:none}}
+</style>
+<section id="warum"><div class="innen">
+<h2>Warum Immolermo?</h2>
+<div class="raster">
+<div class="vorn"><h3>Sie zahlen erst bei Erfolg</h3><p>Unsere Provision wird erst fällig, wenn Ihre Immobilie verkauft oder vermietet ist.</p><a class="knopf" href="#bewertung">Immobilie bewerten lassen</a></div>
+<div class="punkt"><h3>Kostenlose Bewertung</h3><p>Sie erfahren, was Ihre Immobilie wert ist, bevor Sie sich entscheiden.</p></div>
+<div class="punkt"><h3>Eigener Kundenstamm</h3><p>Wir kennen Menschen, die gerade ein Zuhause suchen, und sprechen sie direkt an.</p></div>
+<div class="punkt"><h3>In Nürnberg zu Hause</h3><p>Wir arbeiten vor Ort und kennen die Stadtteile und die Umgebung.</p></div>
+<div class="punkt"><h3>360-Grad-Rundgang</h3><p>Interessenten sehen sich Ihre Immobilie schon vor der Besichtigung online an.</p></div>
+</div>
+</div></section>
+
+<style>
+#verkauf{background:var(--schwarz);color:#fff;padding-block:0;overflow:clip}
+#verkauf .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+#verkauf .text{padding-block:var(--luft)}#verkauf h2{color:#fff}#verkauf p{margin:18px 0 28px;font-size:clamp(17px,1.4vw,20px)}
+#verkauf img{display:block;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;min-height:560px;object-fit:cover}#verkauf .bild{align-self:stretch}
+#verkauf ul{list-style:none;margin:0 0 32px;padding:0;border-top:3px solid #fff}#verkauf li a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #ffffff59;font-size:clamp(20px,1.9vw,26px);font-weight:600;text-decoration:none}#verkauf li a::after{content:'';flex:none;width:12px;height:12px;margin:8px 6px 0 0;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#verkauf li a:hover{color:var(--licht)}#verkauf li a:hover::after{transform:translateX(5px) rotate(45deg)}
+@media(max-width:800px){#verkauf .innen{grid-template-columns:none;gap:0}#verkauf .bild{order:-1;margin-inline:calc(-1*var(--rand))}#verkauf img{width:100%;min-height:0;height:auto;aspect-ratio:1.35}#verkauf .text{padding-top:44px}}
+</style>
+<section id="verkauf"><div class="innen">
+<div class="text"><h2>Sie möchten verkaufen?</h2><p>Sehen Sie, wie wir arbeiten und wie wir Ihre Immobilie präsentieren. Auf unserer Verkaufsseite finden Sie:</p>
+<ul><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang ansehen</a></li><li><a href="#portale">Hier wird Ihre Immobilie gezeigt</a></li><li><a href="#faq">Häufige Fragen</a></li></ul>
+<a class="knopf" href="#bewertung">Zur Verkaufsseite</a></div>
+<div class="bild"><img src="bilder/innen.webp" width="1500" height="1000" loading="lazy" alt="Heller Wohn- und Essbereich mit offener Küche, 3D-Ansicht"></div>
+</div></section>
+
+<style>
 #neubau{padding-block:0;color:#fff}
 html:not(.d3) #neubau{background:var(--blau)}
 .haft{position:relative;height:calc(100svh - 72px);min-height:600px;max-height:1100px;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(28px,7vh,80px) 30px}
@@ -131,7 +167,7 @@ html:not(.d3) #neubau{background:var(--blau)}
 </div></section>
 
 <style>
-#angebote{background:#fff}
+#angebote{background:#fff;padding-bottom:calc(var(--luft) + 7vw)}
 .hinweis{margin-top:16px;font-weight:600}
 .objekte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,52px);perspective:1500px}
 .objekte article{background:var(--grau);transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s ease-out;transform-style:preserve-3d;display:flex;flex-direction:column}
@@ -149,21 +185,6 @@ html:not(.d3) #neubau{background:var(--blau)}
 <article><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Einfamilienhauses mit Satteldach und Garage"><div><h3>Familienhaus mit Garten</h3><p>5 Zimmer, 140 m², Garage</p><strong><small>Beispiel Kaufpreis</small>495.000 €</strong></div></article>
 <article><img src="bilder/loft.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Dachgeschosses mit verglastem Giebel und Dachterrasse"><div><h3>Dachgeschoss-Loft</h3><p>2 Zimmer, 95 m², Dachterrasse</p><strong><small>Beispiel Kaufpreis</small>369.000 €</strong></div></article>
 </div>
-</div></section>
-
-<style>
-#verkauf{background:var(--schwarz);color:#fff;padding-block:0;overflow:clip}
-#verkauf .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
-#verkauf .text{padding-block:var(--luft) calc(var(--luft) + 7vw)}#verkauf h2{color:#fff}#verkauf p{margin:18px 0 28px;font-size:clamp(17px,1.4vw,20px)}
-#verkauf img{display:block;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;min-height:560px;object-fit:cover}#verkauf .bild{align-self:stretch}
-#verkauf ul{list-style:none;margin:0 0 32px;padding:0;border-top:3px solid #fff}#verkauf li a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #ffffff59;font-size:clamp(20px,1.9vw,26px);font-weight:600;text-decoration:none}#verkauf li a::after{content:'';flex:none;width:12px;height:12px;margin:8px 6px 0 0;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#verkauf li a:hover{color:var(--licht)}#verkauf li a:hover::after{transform:translateX(5px) rotate(45deg)}
-@media(max-width:800px){#verkauf .innen{grid-template-columns:none;gap:0}#verkauf .bild{order:-1;margin-inline:calc(-1*var(--rand))}#verkauf img{width:100%;min-height:0;height:auto;aspect-ratio:1.35}#verkauf .text{padding-top:44px}}
-</style>
-<section id="verkauf"><div class="innen">
-<div class="text"><h2>Sie möchten verkaufen?</h2><p>Sehen Sie, wie wir arbeiten und wie wir Ihre Immobilie präsentieren. Auf unserer Verkaufsseite finden Sie:</p>
-<ul><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang ansehen</a></li><li><a href="#portale">Hier wird Ihre Immobilie gezeigt</a></li><li><a href="#faq">Häufige Fragen</a></li></ul>
-<a class="knopf" href="#bewertung">Zur Verkaufsseite</a></div>
-<div class="bild"><img src="bilder/innen.webp" width="1500" height="1000" loading="lazy" alt="Heller Wohn- und Essbereich mit offener Küche, 3D-Ansicht"></div>
 </div></section>
 
 <!-- SEITE: IMMOBILIE VERKAUFEN -->
