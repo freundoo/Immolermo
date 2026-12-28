@@ -57,14 +57,14 @@ nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radiu
 <style>
 #buehne{position:fixed;inset:72px 0 0;width:100%;height:calc(100% - 72px);z-index:0;opacity:0;transition:opacity .8s}
 .d3 #buehne{opacity:1}
-#start{height:calc(100svh - 72px);min-height:600px;max-height:1100px;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(28px,7vh,90px) 26px;color:#fff;background:url(bilder/gross_abend.webp) 80% 70%/cover;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#start{height:calc(100svh - 72px);min-height:600px;max-height:1100px;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(28px,7vh,90px) 26px;color:#fff;background:url(bilder/gross_tag.webp) 80% 70%/cover;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #start:active{cursor:grabbing}.d3 #start{background:none}
-#start::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#120878e6,#12087899 32%,#12087800 58%);pointer-events:none}
+#start::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#120878f0,#120878c7 33%,#12087800 64%);pointer-events:none}
 #start h1{font-size:clamp(36px,5.1vw,74px);max-width:9.5em}
 #start p{font-size:clamp(17px,1.5vw,21px);margin:20px 0 28px;max-width:26em}
 .reihe{display:flex;flex-wrap:wrap;gap:12px}
-.zeit{display:flex;align-items:center;gap:16px;align-self:flex-end;background:#0d0657d9;padding:10px 20px;border-radius:3px;cursor:default;font-size:15px}
-.zeit input{width:clamp(110px,20vw,240px)}
+#start .zeit{align-self:flex-end;width:min(560px,100%);background:#0d0657e6;padding:16px 22px 12px;border-radius:3px;cursor:default}#start .zeit p{margin:0;font-size:16px;line-height:1.4;max-width:none}#start .kopfzeile{display:flex;justify-content:space-between;gap:16px;color:#d6d2f5}#start #wegtext{margin-top:4px;min-height:3em}#start #wegtext b{display:block;font-size:22px;font-weight:640;font-stretch:112%;line-height:1.25;color:var(--licht)}
+#weg{display:block;width:100%}#stationen{list-style:none;margin:-4px 0 0;padding:0;display:flex;justify-content:space-between}#stationen li{position:relative;width:26px;height:34px}#stationen li:first-child button{left:0;transform:none}#stationen li:last-child button{left:auto;right:0;transform:none}#stationen button{position:absolute;left:50%;transform:translateX(-50%);min-height:34px;padding:0;border:0;background:none;color:#d6d2f5;font:600 15px Archivo,Arial,sans-serif;white-space:nowrap;cursor:pointer}#stationen button:hover,#stationen .an button{color:#fff}
 input[type=range]{appearance:none;-webkit-appearance:none;height:44px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--licht),#8f84ff)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--licht),#8f84ff)}
@@ -72,7 +72,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0}
 .tipp{display:none}.d3 .tipp{display:inline}html:not(.d3) .zeit{visibility:hidden}
 @media (max-width:760px),(max-aspect-ratio:9/10){#start{padding-top:28px}#start::before{background:linear-gradient(#120878f2,#120878b3 38%,#12087800 60%)}
- #start p{margin:14px 0 18px}#start .knopf{min-height:48px;padding:10px 18px}.zeit{align-self:stretch;justify-content:space-between}.zeit input{flex:1}.d3 .tipp{display:none}}
+ #start p{margin:14px 0 18px}#start .knopf{min-height:48px;padding:10px 18px}#start .zeit{align-self:stretch;width:auto;padding:12px 16px 4px}#start #wegtext{min-height:4.1em}#start #wegtext b{font-size:20px}.d3 .tipp,#stationen{display:none}}
 </style>
 <canvas id="buehne" aria-hidden="true"></canvas>
 <section id="start">
@@ -81,7 +81,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 <p>In Nürnberg, Fürth, Erlangen und der ganzen Umgebung.</p>
 <div class="reihe"><a class="knopf" href="#bewertung">Immobilie bewerten lassen</a><a class="knopf leer" href="#leistungen">Unsere Leistungen</a></div>
 </div>
-<div class="zeit"><span class="tipp">Haus zum Drehen ziehen</span><label for="tageszeit">Tag</label><input id="tageszeit" type="range" min="0" max="100" value="100" aria-label="Tageszeit der Hausansicht"><span>Abend</span></div>
+<div class="zeit"><p class="kopfzeile"><strong>Der Weg zum Verkauf</strong><span class="tipp">Haus zum Drehen ziehen</span></p><p id="wegtext" aria-live="polite"><b>Wert einschätzen</b>Wir lernen Ihr Haus kennen und sagen Ihnen, was es wert ist.</p><input id="weg" type="range" min="0" max="4" step="1" value="0" aria-label="Der Weg zum Verkauf" aria-valuetext="Wert einschätzen"><ol id="stationen"><li><button type="button" tabindex="-1">Wert</button></li><li><button type="button" tabindex="-1">Fotos</button></li><li><button type="button" tabindex="-1">Besichtigung</button></li><li><button type="button" tabindex="-1">Verkauft</button></li><li><button type="button" tabindex="-1">Schlüssel</button></li></ol></div>
 </section>
 
 <!-- STARTSEITE -->
