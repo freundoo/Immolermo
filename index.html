@@ -26,8 +26,8 @@ section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 
 .heim{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-22px 0 14px;color:#fff;font-weight:600;text-decoration:none;justify-self:start;grid-column:1/-1}.heim::before{content:'';width:9px;height:9px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}.heim:hover{color:var(--licht)}
 /* Mehrere Seiten in einer Datei. Abschnitte mit data-s gehören zu einer Unterseite, die übrigen zur Startseite. */
-section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=suchauftrag] #kontakt,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt{display:none}
-[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=suchauftrag] [data-s=suchauftrag],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb]{display:block}
+section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=suchauftrag] #kontakt,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt,[data-seite=widerruf] #kontakt{display:none}
+[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=suchauftrag] [data-s=suchauftrag],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb],[data-seite=widerruf] [data-s=widerruf]{display:block}
 </style>
 <noscript><style>section[data-s]{display:block!important}</style></noscript>
 </head>
@@ -442,7 +442,7 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <style>
 .recht-seite{padding:0;background:#fff}.kopfband{background:var(--blau);color:#fff;padding:var(--luft) var(--rand) clamp(36px,4vw,60px)}.kopfband h1{font-size:clamp(34px,5.4vw,74px);overflow-wrap:break-word;hyphens:auto}
 .lesen{max-width:calc(760px + 2*var(--rand));margin:auto;padding:clamp(36px,5vw,72px) var(--rand) var(--luft)}
-.lesen h2{font-size:clamp(23px,2.2vw,30px);margin:44px 0 12px}.lesen h2:first-child{margin-top:0}.lesen p,.lesen li{font-size:18px;line-height:1.6;max-width:66ch}.lesen p+p,.lesen ul+p,.lesen p+ul{margin-top:14px}.lesen ul{padding-left:22px;margin:0}.lesen a{color:var(--blau)}
+.lesen h2{font-size:clamp(23px,2.2vw,30px);margin:44px 0 12px}.lesen h2:first-child{margin-top:0}.lesen p,.lesen li{font-size:18px;line-height:1.6;max-width:66ch}.lesen p+p,.lesen ul+p,.lesen p+ul{margin-top:14px}.lesen ul{padding-left:22px;margin:0}.lesen a{color:var(--blau)}.lesen h3{margin:26px 0 8px}.lesen .formular{border:2px solid var(--schwarz);padding:22px 22px 22px 42px}.lesen .formular li+li{margin-top:12px}
 </style>
 <!-- SEITEN: IMPRESSUM, DATENSCHUTZ, AGB -->
 <section id="impressum" data-s="impressum" class="recht-seite">
@@ -511,7 +511,7 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <p>Auch andere Zusatzleistungen, zum Beispiel ein 360-Grad-Rundgang, kosten nur dann etwas, wenn wir das vorher in Textform mit Ihnen vereinbart haben.</p>
 <p>Die kostenlose Bewertung ist eine unverbindliche Orientierung und kein Verkehrswertgutachten. Virtuelle Rundgänge, Grundrisse und 3D-Ansichten dienen der Veranschaulichung und ersetzen keine Besichtigung.</p>
 <h2>6. Widerrufsrecht für Verbraucher</h2>
-<p>Verbrauchern steht bei Verträgen, die außerhalb von Geschäftsräumen oder ausschließlich per E-Mail, Telefon oder Internet geschlossen werden, ein gesetzliches Widerrufsrecht zu. Darüber informieren wir Sie vor Vertragsschluss gesondert.</p>
+<p>Verbrauchern steht bei Verträgen, die außerhalb von Geschäftsräumen oder ausschließlich per E-Mail, Telefon oder Internet geschlossen werden, ein gesetzliches Widerrufsrecht zu. Die <a href="#widerruf">Widerrufsbelehrung</a> geben wir Ihnen vor Vertragsschluss.</p>
 <h2>7. Haftung</h2>
 <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und soweit das Gesetz eine Haftung zwingend vorschreibt.</p>
 <p>Bei leichter Fahrlässigkeit haften wir nur, wenn eine wesentliche Vertragspflicht verletzt ist. Das ist eine Pflicht, deren Erfüllung den Vertrag erst möglich macht und auf die Sie vertrauen dürfen. In diesem Fall ist die Haftung auf den vorhersehbaren, vertragstypischen Schaden begrenzt.</p>
@@ -519,6 +519,25 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <p>Es gilt deutsches Recht. Sind Sie Verbraucher, bleiben zwingende Schutzvorschriften des Landes bestehen, in dem Sie leben.</p>
 <h2>Stand</h2>
 <p>Dezember 2026</p>
+</div></section>
+
+<section id="widerruf" data-s="widerruf" class="recht-seite">
+<div class="kopfband"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1>Widerruf</h1></div></div>
+<div class="lesen">
+<p>Diese Belehrung gilt für Verbraucher, die mit uns einen Maklervertrag außerhalb von Geschäftsräumen oder ausschließlich per E-Mail, Telefon oder Internet schließen. Sie erhalten sie vor Vertragsschluss noch einmal zusammen mit dem Vertrag.</p>
+<h2>Widerrufsbelehrung</h2>
+<h3>Widerrufsrecht</h3>
+<p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+<p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p>
+<p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Immolermo, Inhaber Ali Abdullayev, Anschrift: [wird ergänzt], Telefon: [wird ergänzt], E-Mail: <a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a>) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+<p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+<h3>Folgen des Widerrufs</h3>
+<p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+<p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p>
+<h2>Muster-Widerrufsformular</h2>
+<p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p>
+<ul class="formular"><li>An Immolermo, Inhaber Ali Abdullayev, Anschrift: [wird ergänzt], E-Mail: kontakt@immolermo.de:</li><li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)</li><li>Bestellt am (*)/erhalten am (*)</li><li>Name des/der Verbraucher(s)</li><li>Anschrift des/der Verbraucher(s)</li><li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li><li>Datum</li></ul>
+<p>(*) Unzutreffendes streichen.</p>
 </div></section>
 
 <!-- AUF ALLEN SEITEN -->
@@ -551,7 +570,7 @@ footer :focus-visible{outline-color:var(--blau)}
 <div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li></ul></div>
 <div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
 <div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
-<div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li></ul></div>
+<div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li><li><a href="#widerruf">Widerruf</a></li></ul></div>
 </div></footer>
 
 <script>
@@ -570,7 +589,7 @@ const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" st
 $('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
 // Wechsel zwischen den Seiten. Den Kontakt gibt es auf der Startseite, bei „Immobilie verkaufen“ und bei „Über uns“.
-const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo' };
+const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo', widerruf: 'Widerruf | Immolermo' };
 function seite(sprung) {
   const id = location.hash.slice(1), ziel = document.getElementById(id), alt = wurzel.dataset.seite || '', nun = id === 'kontakt' ? (['verkaufen', 'ueber-uns'].includes(alt) ? alt : '') : ziel?.dataset.s || '';
   if (nun) wurzel.dataset.seite = nun; else delete wurzel.dataset.seite;
