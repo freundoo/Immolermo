@@ -268,6 +268,38 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
+#paket{background:#fff}
+#paket .stufe{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(28px,4vw,52px)}
+#paket .stufe h3{color:var(--blau);font-size:clamp(26px,2.7vw,38px);margin-bottom:14px}#paket .stufe p+p{margin-top:14px;font-size:15px}
+.vergleich{position:relative;--t:50%;overflow:hidden;user-select:none;-webkit-user-select:none}
+.vergleich img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.vergleich img+img{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--t))}
+.vergleich::after{content:'';position:absolute;inset:0 auto 0 var(--t);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.vergleich i{position:absolute;left:var(--t);top:50%;z-index:1;width:54px;height:54px;margin:-27px;background:#fff;transform:rotate(45deg);pointer-events:none;display:grid;place-items:center}
+.vergleich i::before{content:'';width:18px;height:18px;border:solid var(--blau);border-width:0 0 4px 4px}.vergleich i::after{content:'';position:absolute;width:18px;height:18px;border:solid var(--blau);border-width:4px 4px 0 0}
+.vergleich i::before{transform:translate(-5px,5px)}.vergleich i::after{transform:translate(5px,-5px)}
+.vergleich input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.vergleich:has(:focus-visible){outline:3px solid var(--schwarz);outline-offset:3px}
+.vergleich b{position:absolute;bottom:14px;background:#fff;color:var(--blau);padding:6px 14px;font-weight:640;font-size:16px;pointer-events:none}.vergleich b:first-of-type{left:14px}.vergleich b:last-of-type{right:14px}
+#paket ul{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(22px,3vw,44px)}#paket li{border-top:3px solid var(--schwarz);padding-top:18px}#paket li h3{margin-bottom:8px;color:var(--blau)}
+@media(max-width:860px){#paket .stufe{grid-template-columns:none}#paket ul{grid-template-columns:repeat(2,minmax(0,1fr))}.vergleich{margin-inline:calc(-1*var(--rand))}}
+@media(max-width:560px){#paket ul{grid-template-columns:none}}
+</style>
+<section id="paket" data-s="verkaufen"><div class="innen">
+<h2>Das bekommen Sie bei uns</h2>
+<div class="stufe">
+<div class="vergleich" id="vergleich"><img src="bilder/staging_leer.webp" width="1350" height="900" loading="lazy" alt="Leeres Wohnzimmer mit Holzboden, 3D-Ansicht"><img src="bilder/staging_voll.webp" width="1350" height="900" loading="lazy" alt="Dasselbe Wohnzimmer mit Sofa, Teppich und Bücherregal eingerichtet"><b>Leer</b><b>Eingerichtet</b><i></i><input type="range" min="0" max="100" value="50" aria-label="Zwischen leerem und eingerichtetem Raum wechseln"></div>
+<div><h3>Räume virtuell einrichten</h3><p>Leere Räume wirken auf Fotos oft klein und kühl. Auf Wunsch richten wir sie am Computer ein. So sehen Käufer sofort, was möglich ist, auch nach einer Renovierung.</p><p>3D-Beispiel, kein echtes Angebot. In Anzeigen kennzeichnen wir solche Bilder immer als bearbeitet.</p></div>
+</div>
+<ul>
+<li><h3>Fotos</h3><p>Wir zeigen Ihre Immobilie in gutem Licht und mit den richtigen Blickwinkeln.</p></li>
+<li><h3>Exposé</h3><p>Alle wichtigen Daten, Bilder und Grundrisse, übersichtlich in einem Dokument.</p></li>
+<li><h3>Anzeigen</h3><p>Wir veröffentlichen Ihre Immobilie auf passenden Portalen und beantworten Anfragen.</p></li>
+<li><h3>Besichtigungen</h3><p>Wir vereinbaren die Termine, führen durch die Räume und beantworten Fragen.</p></li>
+<li><h3>Preisverhandlung</h3><p>Wir sprechen mit den Interessenten und stimmen jedes Angebot mit Ihnen ab.</p></li>
+<li><h3>Notartermin</h3><p>Wir stellen die Unterlagen zusammen, bereiten den Termin vor und sind dabei.</p></li>
+</ul>
+</div></section>
+
+<style>
 #ablauf{background:var(--grau);overflow:clip}
 #ablauf svg{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);overflow:visible}
 #ablauf ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
@@ -342,6 +374,22 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
+#unterlagen{background:var(--grau)}#unterlagen .innen>p{margin-top:16px;font-size:clamp(17px,1.4vw,20px)}
+#unterlagen .listen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,56px);margin:clamp(28px,4vw,52px) 0}
+#unterlagen fieldset{display:block;border-top:3px solid var(--schwarz);padding-top:0}#unterlagen legend{float:left;width:100%;margin:0;padding:16px 0 10px;font-size:clamp(21px,1.9vw,26px);line-height:1.15;font-weight:640;color:var(--blau)}
+#unterlagen label{clear:both;display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;align-items:center;min-height:50px;padding:8px 0;border-bottom:1px solid #c9c7de;font-weight:560;line-height:1.3;cursor:pointer}#unterlagen input{width:26px;height:26px;margin:0;accent-color:var(--blau)}#unterlagen input:focus-visible{outline-color:var(--schwarz)}
+#unterlagen label:has(:checked) span{color:#55536b;text-decoration:line-through}
+#unterlagen .fehlt{background:var(--blau);color:#fff;padding:clamp(22px,2.6vw,36px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px}#unterlagen .fehlt h3{margin-bottom:6px}
+@media(max-width:900px){#unterlagen .listen{grid-template-columns:none}}
+</style>
+<section id="unterlagen" data-s="verkaufen"><div class="innen">
+<h2>Unterlagen für den Verkauf</h2>
+<p>Haken Sie ab, was Sie schon haben. Für das erste Gespräch brauchen Sie noch nichts davon.</p>
+<div class="listen"><fieldset><legend>Für jede Immobilie</legend><label for="u1"><input type="checkbox" id="u1"><span>Aktueller Grundbuchauszug</span></label><label for="u2"><input type="checkbox" id="u2"><span>Flurkarte</span></label><label for="u3"><input type="checkbox" id="u3"><span>Grundrisse</span></label><label for="u4"><input type="checkbox" id="u4"><span>Wohnflächenberechnung</span></label><label for="u5"><input type="checkbox" id="u5"><span>Energieausweis</span></label><label for="u6"><input type="checkbox" id="u6"><span>Nachweise über Modernisierungen</span></label><label for="u7"><input type="checkbox" id="u7"><span>Mietvertrag, falls vermietet</span></label></fieldset><fieldset><legend>Zusätzlich bei Häusern</legend><label for="u8"><input type="checkbox" id="u8"><span>Baugenehmigung und Baupläne</span></label><label for="u9"><input type="checkbox" id="u9"><span>Nachweis der Gebäudeversicherung</span></label><label for="u10"><input type="checkbox" id="u10"><span>Grundsteuerbescheid</span></label></fieldset><fieldset><legend>Zusätzlich bei Wohnungen</legend><label for="u11"><input type="checkbox" id="u11"><span>Teilungserklärung</span></label><label for="u12"><input type="checkbox" id="u12"><span>Protokolle der letzten Eigentümerversammlungen</span></label><label for="u13"><input type="checkbox" id="u13"><span>Aktueller Wirtschaftsplan</span></label><label for="u14"><input type="checkbox" id="u14"><span>Letzte Hausgeldabrechnung</span></label><label for="u15"><input type="checkbox" id="u15"><span>Stand der Erhaltungsrücklage</span></label></fieldset></div>
+<div class="fehlt"><div><h3>Fehlt etwas?</h3><p>Kein Problem. Mit Ihrer Vollmacht kümmern wir uns darum.</p></div><a class="knopf" href="mailto:kontakt@immolermo.de?subject=Unterlagen%20f%C3%BCr%20den%20Verkauf">Hilfe anfragen</a></div>
+</div></section>
+
+<style>
 #faq{background:#fff}
 #faq .innen{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,90px)}
 #faq .innen>div{border-top:3px solid var(--schwarz)}
@@ -359,7 +407,7 @@ summary:focus-visible{outline-color:var(--blau)}
 <h2>Häufige Fragen</h2>
 <div>
 <details name="faq" open><summary>Ist das Erstgespräch verbindlich?</summary><p>Nein. Das Erstgespräch ist unverbindlich. Sie entscheiden danach in Ruhe, ob Sie mit uns zusammenarbeiten möchten.</p></details>
-<details name="faq"><summary>Welche Unterlagen werden für den Verkauf benötigt?</summary><p>In der Regel Grundbuchauszug, Flurkarte, Grundrisse, Wohnflächenberechnung und Energieausweis, bei Eigentumswohnungen außerdem Teilungserklärung und Protokolle der Eigentümerversammlungen.</p></details>
+<details name="faq"><summary>Welche Unterlagen werden für den Verkauf benötigt?</summary><p>In der Regel Grundbuchauszug, Flurkarte, Grundrisse, Wohnflächenberechnung und Energieausweis, bei Eigentumswohnungen außerdem Teilungserklärung und Protokolle der Eigentümerversammlungen. Zum Abhaken gibt es unsere <a href="#unterlagen">Checkliste</a>.</p></details>
 <details name="faq"><summary>Brauche ich einen Energieausweis?</summary><p>Beim Verkauf oder bei der Neuvermietung ist er in den meisten Fällen Pflicht. Ausnahmen gibt es zum Beispiel für Baudenkmäler.</p></details>
 <details name="faq"><summary>Wie lange dauert ein Verkauf?</summary><p>Das hängt von Lage, Zustand, Preis und Nachfrage ab. Eine Einschätzung für Ihre Immobilie besprechen wir mit Ihnen.</p></details>
 <details name="faq"><summary>Welche Kosten entstehen für die Maklerleistung?</summary><p>Eine Provision wird nur im Erfolgsfall fällig, also wenn ein Vertrag zustande kommt. Höhe und Verteilung hängen vom Auftrag ab. Wir besprechen die Konditionen transparent, bevor Sie uns beauftragen.</p></details>
@@ -699,6 +747,7 @@ felder();
 const kopie = async (b, was, ok) => { const t = b.textContent; try { await navigator.clipboard.writeText(was()); b.textContent = ok; } catch { b.textContent = 'Kopieren nicht möglich'; } setTimeout(() => b.textContent = t, 2200); };
 let warte = 0; const einmal = f => { if (Date.now() - warte > 2300) { warte = Date.now(); f(); } };
 $('kopie').onclick = () => einmal(() => kopie($('kopie'), () => text, 'Kopiert'));
+$('vergleich').querySelector('input').oninput = e => $('vergleich').style.setProperty('--t', e.target.value + '%');
 $('adresse').onclick = () => einmal(() => kopie($('adresse'), () => 'kontakt@immolermo.de', 'Kopiert'));
 
 // Suchauftrag: gleiche Technik wie die Bewertungsanfrage, nur auf einer Seite.
