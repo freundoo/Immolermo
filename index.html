@@ -25,8 +25,9 @@ section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .heim{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-22px 0 14px;color:#fff;font-weight:600;text-decoration:none;justify-self:start;grid-column:1/-1}.heim::before{content:'';width:9px;height:9px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}.heim:hover{color:var(--licht)}
-/* Drei Seiten in einer Datei: Startseite, „Immobilie verkaufen“ und „Über uns“. Abschnitte mit data-s gehören zu einer Unterseite. */
-html:not([data-seite]) section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=verkaufen] [data-s=ueber-uns],[data-seite=ueber-uns] [data-s=verkaufen]{display:none}
+/* Mehrere Seiten in einer Datei. Abschnitte mit data-s gehören zu einer Unterseite, die übrigen zur Startseite. */
+section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt{display:none}
+[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb]{display:block}
 </style>
 <noscript><style>section[data-s]{display:block!important}</style></noscript>
 </head>
@@ -377,6 +378,82 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 </ul></div></div>
 </section>
 
+<style>
+.text{padding:0;background:#fff}.kopfband{background:var(--blau);color:#fff;padding:var(--luft) var(--rand) clamp(36px,4vw,60px)}.kopfband h1{font-size:clamp(34px,5.4vw,74px);overflow-wrap:break-word;hyphens:auto}
+.lesen{max-width:calc(760px + 2*var(--rand));margin:auto;padding:clamp(36px,5vw,72px) var(--rand) var(--luft)}
+.lesen h2{font-size:clamp(23px,2.2vw,30px);margin:44px 0 12px}.lesen h2:first-child{margin-top:0}.lesen p,.lesen li{font-size:18px;line-height:1.6;max-width:66ch}.lesen p+p,.lesen ul+p,.lesen p+ul{margin-top:14px}.lesen ul{padding-left:22px;margin:0}.lesen a{color:var(--blau)}
+</style>
+<!-- SEITEN: IMPRESSUM, DATENSCHUTZ, AGB -->
+<section id="impressum" data-s="impressum" class="text">
+<div class="kopfband"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1>Impressum</h1></div></div>
+<div class="lesen">
+<h2>Anbieter</h2>
+<p>Ali Abdullayev<br>Immolermo, Einzelunternehmen<br>Anschrift: [wird ergänzt]<br>Telefon: [wird ergänzt]<br>E-Mail: <a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a></p>
+<h2>Erlaubnis und Aufsicht</h2>
+<p>Erlaubnis als Immobilienmakler nach § 34c Gewerbeordnung (GewO), erteilt in Deutschland.</p>
+<p>Aufsichtsbehörde: Industrie- und Handelskammer für München und Oberbayern, Max-Joseph-Straße 2, 80333 München, <a href="https://www.ihk-muenchen.de">www.ihk-muenchen.de</a></p>
+<h2>Bilder</h2>
+<p>Die Häuser, Räume und die Altstadt auf dieser Webseite sind am Computer erstellte 3D-Ansichten. Sie zeigen keine echten Objekte oder Orte.</p>
+</div></section>
+
+<section id="datenschutz" data-s="datenschutz" class="text">
+<div class="kopfband"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1>Datenschutz</h1></div></div>
+<div class="lesen">
+<h2>Wer verantwortlich ist</h2>
+<p>Ali Abdullayev<br>Immolermo, Einzelunternehmen<br>Anschrift: [wird ergänzt]<br>Telefon: [wird ergänzt]<br>E-Mail: <a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a></p>
+<h2>Das Wichtigste in Kürze</h2>
+<p>Diese Webseite setzt keine Cookies zur Auswertung oder Werbung ein. Es gibt keine Besucherstatistik und keine eingebundenen Inhalte fremder Anbieter. Schriften und Bilder liegen direkt auf unserer Webseite.</p>
+<h2>Aufruf der Webseite</h2>
+<p>Unsere Webseite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten, vor allem Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite und Angaben zu Browser und Gerät. Nach Angaben von GitHub wird die IP-Adresse aus Sicherheitsgründen gespeichert.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Unser berechtigtes Interesse ist es, die Webseite sicher und zuverlässig anzubieten.</p>
+<p>Dabei können Daten in die USA übertragen werden. GitHub stützt sich dafür nach eigenen Angaben auf Standardvertragsklauseln der EU. Mehr dazu steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Bewertungsanfrage</h2>
+<p>Wenn Sie die Fragen zu Ihrer Immobilie beantworten, bleiben Ihre Angaben zunächst nur in Ihrem Browser. Erst wenn Sie die vorbereitete E-Mail selbst absenden, erhalten wir sie. Dazu gehören Angaben zur Immobilie, Ihr Name, Ihre E-Mail-Adresse oder Telefonnummer und Ihre Nachricht.</p>
+<p>Aus Ihren Angaben berechnen wir intern eine erste Preiseinschätzung. Sie hilft uns beim Gespräch. Eine Entscheidung wird dadurch nicht automatisch getroffen.</p>
+<h2>Kontakt per E-Mail oder Telefon</h2>
+<p>Wir verarbeiten Ihre Angaben, um Ihre Anfrage zu beantworten und auf Ihren Wunsch einen Auftrag vorzubereiten oder auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, bei allgemeinen Anfragen Art. 6 Abs. 1 Buchst. f DSGVO.</p>
+<p>Ihre Daten erhalten nur Stellen, die wir für die Bearbeitung brauchen, zum Beispiel unser E-Mail-Anbieter. Im Rahmen eines Auftrags können das mit Ihrer Kenntnis auch Interessenten, Notariate oder Immobilienportale sein.</p>
+<h2>Wie lange wir Daten speichern</h2>
+<p>Wir löschen Ihre Daten, sobald wir sie für Ihre Anfrage oder den Auftrag nicht mehr brauchen. Bestehen gesetzliche Aufbewahrungspflichten, löschen wir sie nach deren Ablauf.</p>
+<h2>Ihre Rechte</h2>
+<p>Sie haben im Rahmen der DSGVO das Recht auf:</p>
+<ul><li>Auskunft über Ihre gespeicherten Daten (Art. 15)</li><li>Berichtigung falscher Daten (Art. 16)</li><li>Löschung (Art. 17)</li><li>Einschränkung der Verarbeitung (Art. 18)</li><li>Datenübertragbarkeit (Art. 20)</li></ul>
+<p><strong>Widerspruchsrecht:</strong> Verarbeiten wir Daten auf Grundlage eines berechtigten Interesses, können Sie dem aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine E-Mail an kontakt@immolermo.de genügt.</p>
+<p>Sie sind nicht verpflichtet, uns Daten zu geben. Ohne Kontaktdaten können wir Ihre Anfrage aber nicht beantworten.</p>
+<h2>Beschwerde bei der Aufsichtsbehörde</h2>
+<p>Sie können sich bei einer Datenschutzbehörde beschweren. Für Unternehmen in Bayern ist das Bayerische Landesamt für Datenschutzaufsicht zuständig, Promenade 18, 91522 Ansbach, <a href="https://www.lda.bayern.de">www.lda.bayern.de</a>.</p>
+<h2>Stand</h2>
+<p>Dezember 2026</p>
+</div></section>
+
+<section id="agb" data-s="agb" class="text">
+<div class="kopfband"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1>Allgemeine Geschäftsbedingungen</h1></div></div>
+<div class="lesen">
+<h2>1. Geltung</h2>
+<p>Diese Bedingungen gelten für Maklerverträge zwischen Immolermo, Inhaber Ali Abdullayev, und unseren Kunden. Was wir mit Ihnen persönlich vereinbaren, geht diesen Bedingungen immer vor.</p>
+<h2>2. Wie ein Vertrag entsteht</h2>
+<p>Eine Anfrage über diese Webseite ist unverbindlich und noch kein Maklervertrag.</p>
+<p>Geht es um den Kauf oder Verkauf einer Wohnung oder eines Einfamilienhauses, schließen wir den Maklervertrag in Textform, zum Beispiel per E-Mail.</p>
+<h2>3. Provision</h2>
+<p>Eine Provision fällt nur an, wenn durch unseren Nachweis oder unsere Vermittlung ein wirksamer Vertrag über die Immobilie zustande kommt. Die Höhe steht im Maklervertrag.</p>
+<p>Sind wir beim Verkauf einer Wohnung oder eines Einfamilienhauses an Verbraucher für beide Seiten tätig, zahlen beide Seiten eine Provision in gleicher Höhe.</p>
+<p>Wohnungssuchende zahlen bei der Vermittlung einer Mietwohnung nur dann eine Provision, wenn die gesetzlichen Voraussetzungen des Wohnungsvermittlungsgesetzes erfüllt sind.</p>
+<h2>4. Angaben zu Immobilien</h2>
+<p>Angaben zu einer Immobilie stammen in der Regel vom Eigentümer oder von anderen Dritten. Wir geben sie sorgfältig weiter. Für ihre Richtigkeit und Vollständigkeit stehen wir nur nach Maßgabe von Ziffer 7 ein.</p>
+<p>Exposés und Unterlagen sind für den Empfänger bestimmt. Bitte sprechen Sie uns an, bevor Sie sie weitergeben.</p>
+<h2>5. Werteinschätzung und Rundgänge</h2>
+<p>Eine erste Werteinschätzung ist eine unverbindliche Orientierung und kein Verkehrswertgutachten. Virtuelle Rundgänge, Grundrisse und 3D-Ansichten dienen der Veranschaulichung und ersetzen keine Besichtigung.</p>
+<h2>6. Widerrufsrecht für Verbraucher</h2>
+<p>Verbrauchern steht bei Verträgen, die außerhalb von Geschäftsräumen oder ausschließlich per E-Mail, Telefon oder Internet geschlossen werden, ein gesetzliches Widerrufsrecht zu. Darüber informieren wir Sie vor Vertragsschluss gesondert.</p>
+<h2>7. Haftung</h2>
+<p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit und soweit das Gesetz eine Haftung zwingend vorschreibt.</p>
+<p>Bei leichter Fahrlässigkeit haften wir nur, wenn eine wesentliche Vertragspflicht verletzt ist. Das ist eine Pflicht, deren Erfüllung den Vertrag erst möglich macht und auf die Sie vertrauen dürfen. In diesem Fall ist die Haftung auf den vorhersehbaren, vertragstypischen Schaden begrenzt.</p>
+<h2>8. Anwendbares Recht</h2>
+<p>Es gilt deutsches Recht. Sind Sie Verbraucher, bleiben zwingende Schutzvorschriften des Landes bestehen, in dem Sie leben.</p>
+<h2>Stand</h2>
+<p>Dezember 2026</p>
+</div></section>
+
 <!-- AUF ALLEN SEITEN -->
 
 <style>
@@ -385,11 +462,6 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 #kontakt h2{color:#fff}#kontakt p{margin:18px 0 34px;font-size:20px}
 #kontakt .gross{display:inline-block;font-size:clamp(22px,5.4vw,72px);font-weight:640;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;text-decoration-thickness:.06em;text-underline-offset:.16em;margin-bottom:34px}
 #kontakt .gross:hover{color:var(--licht)}
-footer{background:var(--tief);color:#fff;font-size:15px;padding-block:56px}
-footer .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px clamp(32px,6vw,90px)}
-#uebersicht{grid-column:1/-1;list-style:none;margin:0;padding:0 0 26px;display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid #ffffff40;font-size:16px;font-weight:560}#uebersicht a{display:inline-block;padding:10px 0;text-decoration:none}#uebersicht a:hover{text-decoration:underline}
-footer h2{color:#fff;font-size:22px;margin-bottom:14px}
-@media(max-width:760px){footer .innen{grid-template-columns:none}}
 </style>
 <section id="kontakt"><div class="innen">
 <h2>Kontakt</h2>
@@ -397,14 +469,22 @@ footer h2{color:#fff;font-size:22px;margin-bottom:14px}
 <a class="gross" href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a><br>
 <button class="knopf" id="adresse" type="button">Adresse kopieren</button>
 </div></section>
+<style>
+footer{background:#fff;color:var(--schwarz);padding-block:clamp(48px,5vw,76px) 26px}
+footer .innen{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,60px)}
+footer img{display:block;width:172px;height:auto}footer .marke p{margin-top:18px;font-size:17px;max-width:20em}
+footer h2{color:var(--blau);font-size:19px;margin-bottom:8px;letter-spacing:0}
+footer ul{list-style:none;margin:0;padding:0}footer a{display:inline-block;padding:9px 0;text-decoration:none;font-size:17px}footer a:hover{color:var(--blau);text-decoration:underline;text-underline-offset:4px}
+footer .recht{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 28px;border-top:3px solid var(--schwarz);padding-top:14px;margin-top:6px}footer .recht ul{display:flex;flex-wrap:wrap;gap:0 26px}footer .recht a{font-weight:600;font-size:16px}footer .recht p{font-size:16px}
+footer :focus-visible{outline-color:var(--blau)}
+@media(max-width:760px){footer .innen{grid-template-columns:repeat(2,minmax(0,1fr))}footer .marke{grid-column:1/-1}}
+</style>
 <footer><div class="innen">
-<ul id="uebersicht"><li><a href="#leistungen">Leistungen</a></li><li><a href="#neubau">Neubau</a></li><li><a href="#angebote">Angebote</a></li><li><a href="#bewertung">Immobilie verkaufen</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#ueber-uns">Über uns</a></li></ul>
-<div><h2>Impressum</h2>
-<p>Ali Abdullayev<br>Immolermo, Einzelunternehmen<br>Anschrift: [wird ergänzt]<br>Telefon: [wird ergänzt]<br>E-Mail: <a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a></p>
-<p style="margin-top:14px">Erlaubnis als Immobilienmakler nach § 34c Gewerbeordnung (GewO), erteilt in Deutschland.<br>Aufsichtsbehörde: Industrie- und Handelskammer für München und Oberbayern, Max-Joseph-Straße 2, 80333 München, <a href="https://www.ihk-muenchen.de">www.ihk-muenchen.de</a></p></div>
-<div><h2 id="datenschutz">Datenschutz</h2>
-<p>Verantwortlich: Ali Abdullayev, Immolermo, Anschrift: [wird ergänzt], E-Mail: kontakt@immolermo.de. Diese Seite wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt; dabei werden technische Daten wie die IP-Adresse verarbeitet. Wenn Sie uns eine E-Mail schreiben, nutzen wir Ihre Angaben zur Bearbeitung der Anfrage. Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei einer Aufsichtsbehörde. [Rechtsgrundlagen, Speicherdauer und weitere Angaben prüfen und ergänzen]</p></div>
-<p>© 2026 Immolermo</p>
+<div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
+<div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li></ul></div>
+<div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#neubau">Neubau</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
+<div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
+<div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li></ul></div>
 </div></footer>
 
 <script>
@@ -422,13 +502,13 @@ const TEAM = [
 const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"><path d="M8 66 66 24l58 42M76 114l58 42 58-42"/></g></svg>';
 $('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
-// Wechsel zwischen Startseite, „Immobilie verkaufen“ und „Über uns“. Kontakt und Datenschutz gibt es auf jeder Seite.
-const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo' };
+// Wechsel zwischen den Seiten. Den Kontakt gibt es auf der Startseite, bei „Immobilie verkaufen“ und bei „Über uns“.
+const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo' };
 function seite(sprung) {
-  const id = location.hash.slice(1), ziel = document.getElementById(id), alt = wurzel.dataset.seite || '', nun = ['kontakt', 'datenschutz'].includes(id) ? alt : ziel?.dataset.s || '';
+  const id = location.hash.slice(1), ziel = document.getElementById(id), alt = wurzel.dataset.seite || '', nun = id === 'kontakt' ? (['verkaufen', 'ueber-uns'].includes(alt) ? alt : '') : ziel?.dataset.s || '';
   if (nun) wurzel.dataset.seite = nun; else delete wurzel.dataset.seite;
   document.title = TITEL[nun];
-  if (nun !== alt) { if (id === 'ueber-uns' || !ziel) scrollTo({ top: 0, behavior: 'instant' }); else ziel.scrollIntoView({ behavior: 'instant' }); if (sprung && id === 'ueber-uns') $('ueber-titel').focus({ preventScroll: true }); }
+  if (nun !== alt) { if (!ziel || ziel.dataset.s === id) scrollTo({ top: 0, behavior: 'instant' }); else ziel.scrollIntoView({ behavior: 'instant' }); if (sprung && id === 'ueber-uns') $('ueber-titel').focus({ preventScroll: true }); }
   $('links').querySelector('[href="#ueber-uns"]').toggleAttribute('aria-current', nun === 'ueber-uns'); $('links').querySelector('.haupt').toggleAttribute('aria-current', nun === 'verkaufen');
 }
 addEventListener('hashchange', () => seite(true)); seite(false);
