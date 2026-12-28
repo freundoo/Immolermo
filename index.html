@@ -375,6 +375,17 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
+#situationen{background:var(--schwarz);color:#fff}#situationen h2{color:#fff}
+#situationen ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
+#situationen a{display:flex;flex-direction:column;height:100%;border-top:3px solid #fff;padding:20px 0 6px;text-decoration:none}#situationen h3{margin-bottom:10px;font-size:clamp(24px,2.3vw,32px)}#situationen a::after{content:'';width:13px;height:13px;margin:20px 0 6px 2px;border:solid var(--licht);border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#situationen a:hover h3{color:var(--licht)}#situationen a:hover::after{transform:translateX(6px) rotate(45deg)}
+@media(max-width:800px){#situationen ul{grid-template-columns:none}}
+</style>
+<section id="situationen" data-s="verkaufen"><div class="innen">
+<h2>Verkaufen in besonderen Situationen</h2>
+<ul><li><a href="haus-geerbt.html"><h3>Immobilie geerbt</h3><p>Was zuerst zu tun ist, allein oder mit mehreren Erben.</p></a></li><li><a href="scheidung-immobilie.html"><h3>Trennung und Scheidung</h3><p>Eine faire Lösung für beide Seiten finden.</p></a></li><li><a href="immobilie-verkaufen-im-alter.html"><h3>Verkauf im Alter</h3><p>In Ruhe planen, auch wenn der Umzug noch offen ist.</p></a></li></ul>
+</div></section>
+
+<style>
 #unterlagen{background:var(--grau)}#unterlagen .innen>p{margin-top:16px;font-size:clamp(17px,1.4vw,20px)}
 #unterlagen .listen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,56px);margin:clamp(28px,4vw,52px) 0}
 #unterlagen fieldset{display:block;border-top:3px solid var(--schwarz);padding-top:0}#unterlagen legend{float:left;width:100%;margin:0;padding:16px 0 10px;font-size:clamp(21px,1.9vw,26px);line-height:1.15;font-weight:640;color:var(--blau)}
@@ -644,7 +655,7 @@ footer :focus-visible{outline-color:var(--blau)}
 </style>
 <footer><div class="innen">
 <div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
-<div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise Nürnberg</a></li></ul></div>
+<div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise Nürnberg</a></li><li><a href="#situationen">Erbe, Scheidung, Alter</a></li></ul></div>
 <div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
 <div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#empfehlen">Empfehlen und Prämie erhalten</a></li></ul></div>
 <div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li><li><a href="#widerruf">Widerruf</a></li></ul></div>
