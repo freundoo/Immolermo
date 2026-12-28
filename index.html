@@ -26,8 +26,8 @@ section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 
 .heim{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:-22px 0 14px;color:#fff;font-weight:600;text-decoration:none;justify-self:start;grid-column:1/-1}.heim::before{content:'';width:9px;height:9px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}.heim:hover{color:var(--licht)}
 /* Mehrere Seiten in einer Datei. Abschnitte mit data-s gehören zu einer Unterseite, die übrigen zur Startseite. */
-section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt{display:none}
-[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb]{display:block}
+section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=suchauftrag] #kontakt,[data-seite=impressum] #kontakt,[data-seite=datenschutz] #kontakt,[data-seite=agb] #kontakt{display:none}
+[data-seite=verkaufen] [data-s=verkaufen],[data-seite=ueber-uns] [data-s=ueber-uns],[data-seite=suchauftrag] [data-s=suchauftrag],[data-seite=impressum] [data-s=impressum],[data-seite=datenschutz] [data-s=datenschutz],[data-seite=agb] [data-s=agb]{display:block}
 </style>
 <noscript><style>section[data-s]{display:block!important}</style></noscript>
 </head>
@@ -147,6 +147,7 @@ html:not(.d3) #neubau{background:var(--blau)}
 
 <style>
 #angebote{background:#fff}
+.gesucht{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:clamp(32px,4vw,56px);border-top:3px solid var(--schwarz);padding-top:26px}.gesucht h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:8px}
 .hinweis{margin-top:16px;font-weight:600}
 .objekte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,52px);perspective:1500px}
 .objekte article{background:var(--grau);transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s ease-out;transform-style:preserve-3d;display:flex;flex-direction:column}
@@ -164,6 +165,7 @@ html:not(.d3) #neubau{background:var(--blau)}
 <article><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Einfamilienhauses mit Satteldach und Garage"><div><h3>Familienhaus mit Garten</h3><p>5 Zimmer, 140 m², Garage</p><strong><small>Beispiel Kaufpreis</small>495.000 €</strong></div></article>
 <article><img src="bilder/loft.webp" width="960" height="720" loading="lazy" alt="3D-Ansicht eines Dachgeschosses mit verglastem Giebel und Dachterrasse"><div><h3>Dachgeschoss-Loft</h3><p>2 Zimmer, 95 m², Dachterrasse</p><strong><small>Beispiel Kaufpreis</small>369.000 €</strong></div></article>
 </div>
+<div class="gesucht"><div><h3>Nichts Passendes dabei?</h3><p>Sagen Sie uns, was Sie suchen. Wir melden uns, wenn wir etwas Passendes haben.</p></div><a class="knopf blau" href="#suchauftrag">Suchauftrag aufgeben</a></div>
 </div></section>
 
 <style>
@@ -363,6 +365,43 @@ summary:focus-visible{outline-color:var(--blau)}
 </div>
 </div></section>
 
+<!-- SEITE: SUCHAUFTRAG -->
+
+<style>
+#suchauftrag{background:var(--blau);color:#fff}#suchauftrag h2{color:#fff}
+#suchauftrag .innen{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+#suchauftrag .innen>div>p{margin:18px 0 28px}
+#suchauftrag ol{margin:0;padding:0;list-style:none;border-top:3px solid #fff;counter-reset:s}#suchauftrag ol li{counter-increment:s;display:flex;gap:18px;padding:16px 0;border-bottom:1px solid #ffffff59;font-size:clamp(18px,1.5vw,21px);font-weight:600}#suchauftrag ol li::before{content:counter(s);color:var(--licht);min-width:1em}
+.ja{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.5;cursor:pointer}.ja input{width:26px;height:26px;margin:0;accent-color:var(--blau)}
+#suchfehler{color:#b3121d;font-weight:600;min-height:1.6em;margin-top:14px}#suche .weiter{padding-top:4px}#suche .drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){#suchauftrag .innen{grid-template-columns:none}}
+@media(max-width:480px){#suche .drei .wahl{padding-inline:4px;font-size:14px}}
+</style>
+<section id="suchauftrag" data-s="suchauftrag"><div class="innen">
+<div><a class="heim" href="#start">Zur Startseite</a><h2>Was suchen Sie?</h2>
+<p>Mit einem Suchauftrag wissen wir, was Ihnen wichtig ist. Er ist unverbindlich, und Sie können ihn jederzeit beenden.</p>
+<ol><li>Sie sagen uns, was Sie suchen.</li><li>Wir vergleichen Ihre Wünsche mit unseren Immobilien.</li><li>Passt etwas, melden wir uns bei Ihnen.</li></ol></div>
+<form id="suche" novalidate>
+<div class="schritt" id="suchfelder"><h3>Ihr Suchauftrag</h3>
+<fieldset><legend class="feld">Ich möchte</legend><label class="wahl"><input id="s-kaufen" type="radio" name="ziel" value="Kaufen" checked>Kaufen</label><label class="wahl"><input id="s-mieten" type="radio" name="ziel" value="Mieten">Mieten</label></fieldset>
+<fieldset class="drei"><legend class="feld">Was suchen Sie?</legend><label class="wahl"><input id="s-wohnung" type="checkbox" name="was" value="Wohnung">Wohnung</label><label class="wahl"><input id="s-haus" type="checkbox" name="was" value="Haus">Haus</label><label class="wahl"><input id="s-grund" type="checkbox" name="was" value="Grundstück">Grundstück</label></fieldset>
+<label class="feld" for="s-wo">Wo?<input id="s-wo" type="text" maxlength="120" placeholder="Zum Beispiel Nürnberg, Fürth oder ein Stadtteil"></label>
+<label class="feld" for="s-preis"><span id="s-preistext">Kaufpreis bis</span> (in Euro)<input id="s-preis" type="text" inputmode="numeric" maxlength="12"></label>
+<label class="feld halb" for="s-zimmer">Zimmer ab<input id="s-zimmer" type="text" inputmode="decimal" maxlength="4"></label>
+<label class="feld halb" for="s-flaeche">Fläche ab (in m²)<input id="s-flaeche" type="text" inputmode="numeric" maxlength="6"></label>
+<label class="feld" for="s-wunsch">Was ist Ihnen noch wichtig? (freiwillig)<textarea id="s-wunsch" rows="2" maxlength="600" placeholder="Zum Beispiel Balkon, Garten, Aufzug oder Einzug ab Sommer"></textarea></label>
+<label class="feld" for="s-name">Ihr Name<input id="s-name" type="text" autocomplete="name"></label>
+<label class="feld halb" for="s-email">E-Mail<input id="s-email" type="email" autocomplete="email"></label>
+<label class="feld halb" for="s-telefon">Telefon<input id="s-telefon" type="tel" autocomplete="tel"></label>
+<label class="ja" for="s-ja"><input id="s-ja" type="checkbox"><span>Immolermo darf meine Angaben für diesen Suchauftrag speichern und mir passende Immobilien über die angegebenen Kontaktdaten vorschlagen. Das kann ich jederzeit per E-Mail an kontakt@immolermo.de widerrufen. Mehr dazu im <a href="#datenschutz">Datenschutz</a>.</span></label>
+<p id="suchhinweis">Mit „Suchauftrag senden“ öffnet sich Ihr E-Mail-Programm mit allen Angaben. Bitte senden Sie die E-Mail dort ab.</p></div>
+<div class="schritt" id="suchdank" hidden><h3 tabindex="-1">Fast geschafft</h3><p id="suchdankt">Ihre E-Mail an kontakt@immolermo.de ist vorbereitet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Falls sich nichts geöffnet hat, kopieren Sie den Text und schicken ihn an diese Adresse.</p>
+<div class="reihe" id="suchhilfe"><a class="knopf blau" id="suchmail" href="mailto:kontakt@immolermo.de">E-Mail noch einmal öffnen</a><button class="knopf grau" id="suchkopie" type="button">Text kopieren</button></div></div>
+<p id="suchfehler" role="alert"></p>
+<div class="weiter"><button class="knopf grau" id="suchzurueck" type="button" hidden>Angaben ändern</button><button class="knopf blau" id="suchvor" type="submit">Suchauftrag senden</button></div>
+</form>
+</div></section>
+
 <!-- SEITE: ÜBER UNS -->
 
 <style>
@@ -431,6 +470,9 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <h2>Bewertungsanfrage</h2>
 <p>Wenn Sie die Fragen zu Ihrer Immobilie beantworten, bleiben Ihre Angaben zunächst nur in Ihrem Browser. Erst wenn Sie die vorbereitete E-Mail selbst absenden, erhalten wir sie. Dazu gehören Angaben zur Immobilie, Ihr Name, Ihre E-Mail-Adresse oder Telefonnummer und Ihre Nachricht.</p>
 <p>Aus Ihren Angaben berechnen wir intern eine erste Preiseinschätzung. Sie hilft uns beim Gespräch. Eine Entscheidung wird dadurch nicht automatisch getroffen.</p>
+<h2>Suchauftrag</h2>
+<p>Bei einem Suchauftrag verarbeiten wir Ihre Wünsche an die Immobilie, Ihren Namen und Ihre Kontaktdaten. Auch hier erhalten wir Ihre Angaben erst, wenn Sie die vorbereitete E-Mail absenden. Wir nutzen sie nur, um Ihnen passende Immobilien vorzuschlagen.</p>
+<p>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO. Sie können sie jederzeit für die Zukunft widerrufen, zum Beispiel per E-Mail an kontakt@immolermo.de. Wir löschen den Suchauftrag, wenn Sie ihn beenden oder fündig geworden sind.</p>
 <h2>Kontakt per E-Mail oder Telefon</h2>
 <p>Wir verarbeiten Ihre Angaben, um Ihre Anfrage zu beantworten und auf Ihren Wunsch einen Auftrag vorzubereiten oder auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, bei allgemeinen Anfragen Art. 6 Abs. 1 Buchst. f DSGVO.</p>
 <p>Ihre Daten erhalten nur Stellen, die wir für die Bearbeitung brauchen, zum Beispiel unser E-Mail-Anbieter. Im Rahmen eines Auftrags können das mit Ihrer Kenntnis auch Interessenten, Notariate oder Immobilienportale sein.</p>
@@ -503,7 +545,7 @@ footer :focus-visible{outline-color:var(--blau)}
 <footer><div class="innen">
 <div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
 <div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li></ul></div>
-<div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
+<div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
 <div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
 <div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li></ul></div>
 </div></footer>
@@ -524,7 +566,7 @@ const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" st
 $('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
 // Wechsel zwischen den Seiten. Den Kontakt gibt es auf der Startseite, bei „Immobilie verkaufen“ und bei „Über uns“.
-const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo' };
+const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo' };
 function seite(sprung) {
   const id = location.hash.slice(1), ziel = document.getElementById(id), alt = wurzel.dataset.seite || '', nun = id === 'kontakt' ? (['verkaufen', 'ueber-uns'].includes(alt) ? alt : '') : ziel?.dataset.s || '';
   if (nun) wurzel.dataset.seite = nun; else delete wurzel.dataset.seite;
@@ -607,6 +649,32 @@ const kopie = async (b, was, ok) => { const t = b.textContent; try { await navig
 let warte = 0; const einmal = f => { if (Date.now() - warte > 2300) { warte = Date.now(); f(); } };
 $('kopie').onclick = () => einmal(() => kopie($('kopie'), () => text, 'Kopiert'));
 $('adresse').onclick = () => einmal(() => kopie($('adresse'), () => 'kontakt@immolermo.de', 'Kopiert'));
+
+// Suchauftrag: gleiche Technik wie die Bewertungsanfrage, nur auf einer Seite.
+{
+  const S = $('suche'), k = i => $('s-' + i).value.trim(), was = () => [...S.querySelectorAll('[name=was]:checked')].map(e => e.value), ziel = () => S.querySelector('[name=ziel]:checked').value;
+  let brief = '';
+  const zeige = fertig => { $('suchfelder').hidden = fertig; $('suchdank').hidden = !fertig; $('suchvor').hidden = fertig; $('suchzurueck').hidden = !fertig; if (fertig) $('suchdank').querySelector('h3').focus({ preventScroll: true }); if (S.getBoundingClientRect().top < 72) S.scrollIntoView({ block: 'start' }); };
+  const fehlt = () => !was().length ? [$('s-wohnung'), 'Bitte wählen Sie, was Sie suchen.'] : !k('wo') ? [$('s-wo'), 'Bitte schreiben Sie, wo Sie suchen.'] : !k('name') ? [$('s-name'), 'Bitte geben Sie Ihren Namen ein.'] : !k('email') && !k('telefon') ? [$('s-email'), 'Bitte geben Sie eine E-Mail-Adresse oder Telefonnummer an.'] : !$('s-email').checkValidity() ? [$('s-email'), 'Bitte prüfen Sie die E-Mail-Adresse.'] : !$('s-ja').checked ? [$('s-ja'), 'Bitte stimmen Sie zu, damit wir Ihren Suchauftrag speichern dürfen.'] : null;
+  S.addEventListener('input', () => { $('suchfehler').textContent = ''; $('s-preistext').textContent = ziel() === 'Mieten' ? 'Kaltmiete im Monat bis' : 'Kaufpreis bis'; });
+  S.addEventListener('submit', async e => {
+    e.preventDefault(); if ($('suchfelder').hidden) return;
+    const f = fehlt(), v = $('suchvor'); if (f) { $('suchfehler').textContent = f[1]; f[0].focus(); return; }
+    const betreff = `Suchauftrag: ${was().join(', ')} ${ziel().toLowerCase()} in ${k('wo')}`;
+    brief = [['Guten Tag,', '', 'ich möchte einen Suchauftrag aufgeben.'], ['Ich möchte: ' + ziel(), 'Gesucht: ' + was().join(', '), 'Ort: ' + k('wo'), k('preis') && $('s-preistext').textContent + ': ' + k('preis') + ' Euro', k('zimmer') && 'Zimmer ab: ' + k('zimmer'), k('flaeche') && 'Fläche ab: ' + k('flaeche') + ' m²', k('wunsch') && 'Wichtig: ' + k('wunsch')], ['Name: ' + k('name'), k('email') && 'E-Mail: ' + k('email'), k('telefon') && 'Telefon: ' + k('telefon')], ['Immolermo darf meine Angaben für diesen Suchauftrag speichern und mir passende Immobilien über diese Kontaktdaten vorschlagen. Das kann ich jederzeit widerrufen.']].map(b => b.filter(z => z || z === '').join('\r\n')).join('\r\n\r\n');
+    if (!SCHLUESSEL) { $('suchmail').href = 'mailto:kontakt@immolermo.de?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(brief); $('suchmail').click(); zeige(true); return; }
+    v.disabled = true;
+    try {
+      const a = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: SCHLUESSEL, subject: betreff, from_name: 'Immolermo Webseite', name: k('name'), ...(k('email') && { email: k('email') }), message: brief }) });
+      if (!a.ok) throw 0;
+      $('suchdank').querySelector('h3').textContent = 'Vielen Dank'; $('suchdankt').textContent = 'Ihr Suchauftrag ist bei uns angekommen. Wir melden uns, wenn wir etwas Passendes haben.'; $('suchhilfe').hidden = true; zeige(true); $('suchzurueck').hidden = true;
+    } catch { $('suchfehler').textContent = 'Das Senden hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an kontakt@immolermo.de.'; }
+    v.disabled = false;
+  });
+  if (SCHLUESSEL) $('suchhinweis').hidden = true;
+  $('suchzurueck').onclick = () => zeige(false);
+  $('suchkopie').onclick = () => einmal(() => kopie($('suchkopie'), () => brief, 'Kopiert'));
+}
 
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) for (const a of document.querySelectorAll('.objekte article')) {
   a.onpointermove = e => { const r = a.getBoundingClientRect(); a.style.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg'); a.style.setProperty('--x', -((e.clientY - r.top) / r.height - .5) * 10 + 'deg'); };
