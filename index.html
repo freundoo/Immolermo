@@ -510,37 +510,44 @@ summary:focus-visible{outline-color:var(--blau)}
 <!-- SEITE: ÜBER UNS -->
 
 <style>
-#ueber-uns{padding:0;background:#fff}
-#ueber-uns>div{padding:var(--luft) var(--rand)}
-#ueber-uns .oben{background:var(--blau);color:#fff;padding-bottom:clamp(36px,4vw,60px)}
-.oben .innen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(32px,6vw,90px);align-items:end}
-.oben h1{font-size:clamp(38px,5.6vw,80px)}.oben p{font-size:clamp(18px,1.5vw,21px)}
-#ueber-uns figure{margin:0}#ueber-uns figure img{display:block;width:100%;height:auto;aspect-ratio:1680/945;max-height:78vh;object-fit:cover;object-position:50% 0}
-#team{display:grid;gap:clamp(40px,5vw,72px);margin-top:clamp(28px,4vw,52px)}
-.person{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
-.person .bild{aspect-ratio:4/4.4;max-height:560px;width:100%;background:var(--blau);display:grid;place-items:center;overflow:hidden;color:#fff}
-.person .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.person .bild svg{width:72%}
-.person h3{font-size:clamp(30px,3.8vw,54px)}.person .rolle{font-size:20px;font-weight:600;color:var(--blau);margin:10px 0 24px}
-dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid #c9c7de}dt{font-weight:600}dd{margin:0}
-#ueber-uns .vorteile{background:var(--blau);color:#fff}.vorteile .innen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px)}.vorteile h2{color:#fff}.vorteile p{margin-top:20px;font-size:clamp(18px,1.5vw,21px)}
-#ueber-uns .werte{background:var(--grau);padding-bottom:calc(var(--luft) + 7vw)}
-.werte ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
-.werte li{border-top:3px solid var(--schwarz);padding-top:20px}.werte h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:12px}
-@media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild:has(img){aspect-ratio:895/1034;max-height:none}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
+#ueber-uns{padding:0;background:#fff}#ueber-uns>div{padding:var(--luft) var(--rand)}
+#ueber-uns .person{background:var(--blau);color:#fff;padding-block:0;overflow:clip}.person .innen{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,6vw,90px)}
+.person .wort{padding-block:clamp(48px,6.5vw,100px);align-self:center}.person h1{font-size:clamp(38px,5.2vw,74px)}.person .wort>p{margin:22px 0 32px;font-size:clamp(18px,1.5vw,21px)}
+#ueber-uns figure{margin:0}.person figure{position:relative;min-height:clamp(480px,48vw,680px)}.person img{position:absolute;inset:0;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;object-fit:cover;object-position:50% 22%}
+.person figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--schwarz);padding:16px 26px 14px 22px;font-size:17px;line-height:1.35}.person figcaption b{display:block;font-size:clamp(22px,2vw,28px);font-weight:640;font-stretch:112%;color:var(--blau)}
+#ueber-uns .brief .innen{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px clamp(32px,6vw,90px);align-items:start}.brief blockquote{margin:0}.brief blockquote p{font-size:clamp(19px,1.7vw,24px);line-height:1.5;max-width:31em}.brief blockquote p:first-child{font-size:clamp(27px,3.1vw,44px);line-height:1.16;font-weight:640;font-stretch:112%;color:var(--blau);max-width:none}.brief blockquote p+p{margin-top:20px}.brief blockquote .name{margin-top:28px;font-weight:640;font-size:19px;color:var(--blau)}
+#ueber-uns dl{margin:0;border-top:3px solid var(--schwarz)}#ueber-uns dl div{display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:4px 18px;padding:14px 0;border-bottom:1px solid #c9c7de}#ueber-uns dt{font-weight:600}#ueber-uns dd{margin:0}
+#ueber-uns .tun{background:var(--schwarz);color:#fff}.tun h2{color:#fff}.tun ul{list-style:none;margin:clamp(26px,3.6vw,48px) 0 0;padding:0;border-top:3px solid #fff}.tun a{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) 16px;gap:4px clamp(24px,4vw,64px);align-items:center;padding:clamp(18px,2vw,26px) 4px clamp(18px,2vw,26px) 0;border-bottom:1px solid #ffffff59;text-decoration:none}.tun h3{color:inherit;font-size:clamp(25px,2.9vw,40px)}.tun p{font-size:18px}.tun a::after{content:'';width:13px;height:13px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}.tun a:hover{color:var(--licht)}.tun a:hover::after{transform:translateX(4px) rotate(45deg)}
+.wort2 ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.6vw,52px) clamp(28px,5vw,80px)}.wort2 li{border-top:3px solid var(--schwarz);padding-top:18px}.wort2 h3{color:var(--blau);font-size:clamp(24px,2.4vw,34px);margin-bottom:10px}.wort2 li p{font-size:18px;max-width:34em}
+#ueber-uns .ort img{display:block;width:100%;height:auto;aspect-ratio:2.1;object-fit:cover;object-position:50% 12%}
+#ueber-uns .mit{background:var(--grau);padding-bottom:calc(var(--luft) + 7vw)}.mit .innen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,6vw,90px)}.mit h2{font-size:clamp(28px,3.2vw,44px)}.mit p{margin:14px 0 24px;font-size:18px}
+@media(max-width:860px){.person .innen,#ueber-uns .brief .innen,.mit .innen{grid-template-columns:none}.person .innen{gap:0}.person .wort{padding-bottom:40px}#ueber-uns .person figure{margin-inline:calc(-1*var(--rand));min-height:0}.person img{position:static;display:block;width:100%;height:auto;aspect-ratio:1/1.05;max-height:760px}#ueber-uns .ort img{aspect-ratio:1.3}}
+@media(max-width:600px){.wort2 ul{grid-template-columns:none}.tun a{grid-template-columns:minmax(0,1fr) 16px}.tun p{grid-row:2}#ueber-uns dl div{grid-template-columns:minmax(0,6.4em) minmax(0,1fr)}}
 </style>
 <section id="ueber-uns" data-s="ueber-uns">
-<div class="oben"><div class="innen"><a class="heim" href="#start">Zur Startseite</a><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg und die Region</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
-<figure><img src="bilder/altstadt.webp" width="1680" height="945" alt="3D-Ansicht einer fränkischen Altstadt am Abend mit Fachwerkhäusern und Burg"></figure>
-<div><div class="innen"><h2>Wer hinter Immolermo steht</h2><div id="team"></div></div></div>
-<div class="vorteile"><div class="innen">
-<div><h2>Sie zahlen nur bei Erfolg</h2><p>Unsere Provision wird erst fällig, wenn ein Vertrag zustande kommt. Wie hoch sie ist, hängt vom Auftrag ab. Das besprechen wir mit Ihnen, bevor es losgeht.</p></div>
-<div><h2>Eigener Kundenstamm</h2><p>Wir inserieren nicht nur. Wir haben auch einen eigenen Kundenstamm mit Menschen, die eine Immobilie suchen.</p></div>
-</div></div>
-<div class="werte"><div class="innen"><h2>Was uns wichtig ist</h2><ul>
-<li><h3>Persönlich</h3><p>Am Anfang steht ein unverbindliches Gespräch. Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen.</p></li>
-<li><h3>Klar</h3><p>Preis, Vorgehen und Konditionen besprechen wir offen mit Ihnen, bevor Sie uns beauftragen.</p></li>
-<li><h3>Mit Blick fürs Detail</h3><p>Vom Exposé über die Besichtigungen bis zur Schlüsselübergabe begleiten wir Sie bei jedem Schritt.</p></li>
+<div class="person"><div class="innen"><div class="wort"><a class="heim" href="#start">Zur Startseite</a><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg und die Region</h1><p>Immolermo ist ein inhabergeführtes Maklerbüro. Wir verkaufen und vermieten Häuser und Wohnungen und übernehmen den Vertrieb für Bauträger.</p><a class="knopf" href="#kontakt">Persönlich sprechen</a></div>
+<figure><img src="bilder/ali-abdullayev.webp" width="895" height="1034" alt="Ali Abdullayev, Inhaber von Immolermo"><figcaption><b>Ali Abdullayev</b>Inhaber und Immobilienmakler</figcaption></figure></div></div>
+
+<div class="brief"><div class="innen"><blockquote><p>Eine Immobilie verkauft man nicht jeden Tag.</p><p>Für die meisten Menschen geht es um viel Geld und oft um ein Zuhause mit Erinnerungen. Deshalb höre ich zuerst zu. Danach sage ich Ihnen offen, was Ihre Immobilie wert ist und welcher Weg zu Ihnen passt.</p><p>Sie sollen jeden Schritt verstehen und in Ruhe entscheiden können. Das ist mir wichtiger als ein schneller Abschluss.</p><p class="name">Ali Abdullayev</p></blockquote>
+<dl><div><dt>Unternehmen</dt><dd>Immolermo, Einzelunternehmen</dd></div><div><dt>Inhaber</dt><dd>Ali Abdullayev</dd></div><div><dt>Region</dt><dd>Nürnberg, Fürth, Erlangen, Schwabach, Neumarkt, Hersbruck, Neustadt an der Aisch und Bad Windsheim</dd></div><div><dt>Zulassung</dt><dd>Erlaubnis nach § 34c Gewerbeordnung, IHK für München und Oberbayern</dd></div><div><dt>E-Mail</dt><dd><a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a></dd></div></dl></div></div>
+
+<div class="tun"><div class="innen"><h2>Das machen wir</h2><ul>
+<li><a href="#bewertung"><h3>Verkauf</h3><p>Von der kostenlosen Bewertung bis zur Schlüsselübergabe.</p></a></li>
+<li><a href="immobilie-vermieten.html"><h3>Vermietung</h3><p>Passende Mieter finden und den Einzug begleiten.</p></a></li>
+<li><a href="neubau-vertrieb.html"><h3>Neubauvertrieb</h3><p>Neue Wohnungen und Häuser für Bauträger verkaufen.</p></a></li>
+<li><a href="#suchauftrag"><h3>Suche</h3><p>Das passende Zuhause finden, zum Kaufen oder Mieten.</p></a></li>
 </ul></div></div>
+
+<div class="wort2"><div class="innen"><h2>Darauf können Sie sich verlassen</h2><ul>
+<li><h3>Offene Worte</h3><p>Preis, Vorgehen und Provision besprechen wir, bevor Sie etwas unterschreiben. Auch dann, wenn die Antwort nicht die schönste ist.</p></li>
+<li><h3>Provision nur bei Erfolg</h3><p>Sie zahlen erst, wenn ein Vertrag zustande kommt. Vorher entstehen Ihnen durch uns keine Kosten, die wir nicht vereinbart haben.</p></li>
+<li><h3>Eigener Kundenstamm</h3><p>Wir inserieren nicht nur, sondern sprechen auch Menschen an, die schon bei uns eine Immobilie suchen.</p></li>
+<li><h3>Vertraulich</h3><p>Warum Sie verkaufen, geht niemanden etwas an. Wir sagen es nur weiter, wenn Sie das möchten.</p></li>
+</ul></div></div>
+
+<figure class="ort"><img src="bilder/altstadt.webp" width="1680" height="945" loading="lazy" alt="3D-Ansicht einer fränkischen Altstadt am Abend mit Fachwerkhäusern und Burg"></figure>
+
+<div class="mit"><div class="innen"><div><h2>Kennen Sie jemanden, der verkauft?</h2><p>Empfehlen Sie uns weiter. Bei Erfolg bekommen Sie eine Prämie.</p><a class="knopf blau" href="#empfehlen">So funktioniert es</a></div><div><h2>Möchten Sie bei uns arbeiten?</h2><p>Wir suchen Verstärkung für Verkauf, Vertrieb und Büro.</p><a class="knopf blau" href="karriere.html">Offene Stellen ansehen</a></div></div></div>
 </section>
 
 <style>
@@ -688,13 +695,6 @@ const menue = an => { nav.classList.toggle('auf', an); knopf.setAttribute('aria-
 knopf.onclick = () => menue(!nav.classList.contains('auf'));
 $('links').onclick = e => e.target.closest('a') && menue(false);
 
-// Team auf der Seite „Über uns“. Weitere Personen einfach als neue Zeile ergänzen.
-// foto: Dateiname im Ordner bilder, zum Beispiel 'ali-abdullayev.webp'. Ohne Foto erscheint das Logo-Zeichen.
-const TEAM = [
-  { name: 'Ali Abdullayev', rolle: 'Inhaber und Immobilienmakler', foto: 'ali-abdullayev.webp', angaben: [['Schwerpunkt', 'Nürnberg und Umgebung'], ['Leistungen', 'Verkauf, Vermietung, Kaufbegleitung, Vertrieb für Bauträger und Bewertung'], ['Zulassung', 'Erlaubnis nach § 34c Gewerbeordnung, IHK für München und Oberbayern'], ['E-Mail', '<a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a>']] }
-];
-const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"><path d="M8 66 66 24l58 42M76 114l58 42 58-42"/></g></svg>';
-$('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}, ${p.rolle}" width="895" height="1034">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
 // Wechsel zwischen den Seiten. Den Kontakt gibt es auf der Startseite, bei „Immobilie verkaufen“ und bei „Über uns“.
 const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo', suchauftrag: 'Suchauftrag | Immolermo', impressum: 'Impressum | Immolermo', datenschutz: 'Datenschutz | Immolermo', agb: 'AGB | Immolermo', widerruf: 'Widerruf | Immolermo', empfehlen: 'Empfehlen | Immolermo' };
