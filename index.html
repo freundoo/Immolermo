@@ -115,15 +115,17 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 #verkauf{background:var(--schwarz);color:#fff;padding-block:0;overflow:clip}
 #verkauf .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
 #verkauf .text{padding-block:var(--luft)}#verkauf h2{color:#fff}#verkauf p{margin:18px 0 28px;font-size:clamp(17px,1.4vw,20px)}
-#verkauf img{display:block;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;min-height:560px;object-fit:cover}#verkauf .bild{align-self:stretch}
+#verkauf img{display:block;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;min-height:560px;object-fit:cover}#verkauf .bild{align-self:stretch;position:relative}
+#drehbild canvas{position:absolute;left:0;top:0;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));height:100%;opacity:0;pointer-events:none;transition:opacity .7s;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#drehbild.da canvas{opacity:1;pointer-events:auto}#drehbild canvas:active{cursor:grabbing}#drehbild canvas:focus-visible{outline-offset:-4px}
+.zieh{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:14px;padding:11px 18px;background:#0b0b10d9;font-size:16px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .4s}.zieh::before,.zieh::after{content:'';width:9px;height:9px;border:solid;border-width:3px 0 0 3px;transform:rotate(-45deg)}.zieh::after{transform:rotate(135deg)}.da .zieh{opacity:1}.bewegt .zieh{opacity:0}
 #verkauf ul{list-style:none;margin:0 0 32px;padding:0;border-top:3px solid #fff}#verkauf li a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #ffffff59;font-size:clamp(20px,1.9vw,26px);font-weight:600;text-decoration:none}#verkauf li a::after{content:'';flex:none;width:12px;height:12px;margin:8px 6px 0 0;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#verkauf li a:hover{color:var(--licht)}#verkauf li a:hover::after{transform:translateX(5px) rotate(45deg)}
-@media(max-width:800px){#verkauf .innen{grid-template-columns:none;gap:0}#verkauf .bild{order:-1;margin-inline:calc(-1*var(--rand))}#verkauf img{width:100%;min-height:0;height:auto;aspect-ratio:1.35}#verkauf .text{padding-top:44px}}
+@media(max-width:800px){#verkauf .innen{grid-template-columns:none;gap:0}#verkauf .bild{order:-1;margin-inline:calc(-1*var(--rand))}#verkauf img{width:100%;min-height:0;height:auto;aspect-ratio:1.15}#drehbild canvas{width:100%}#verkauf .text{padding-top:44px}}
 </style>
 <section id="verkauf"><div class="innen">
 <div class="text"><h2>Sie möchten verkaufen?</h2><p>Sehen Sie, wie wir arbeiten und wie wir Ihre Immobilie präsentieren. Auf unserer Verkaufsseite finden Sie:</p>
 <ul><li><a href="#paket">Räume virtuell einrichten</a></li><li><a href="#rundgang">360-Grad-Rundgang ansehen</a></li><li><a href="#portale">Hier wird Ihre Immobilie gezeigt</a></li><li><a href="#unterlagen">Unterlagen besorgen wir</a></li></ul>
 <a class="knopf" href="#bewertung">Zur Verkaufsseite</a></div>
-<div class="bild"><img src="bilder/innen.webp" width="1500" height="1000" loading="lazy" alt="Heller Wohn- und Essbereich mit offener Küche, 3D-Ansicht"></div>
+<div class="bild" id="drehbild"><img src="bilder/innen.webp" width="1500" height="1000" loading="lazy" alt="Heller Wohn- und Essbereich mit offener Küche, 3D-Ansicht"><canvas tabindex="0" role="img" aria-label="Wohn- und Essbereich zum Umschauen. Mit den Pfeiltasten bewegen."></canvas><span class="zieh" aria-hidden="true">Ziehen zum Umschauen</span></div>
 </div></section>
 
 <style>
@@ -808,6 +810,7 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
 }
 </script>
 <script src="buehne.js"></script>
+<script src="drehbild.js"></script>
 <script src="rundgang.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
