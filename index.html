@@ -42,6 +42,7 @@ nav div a[aria-current]:not(.haupt){background-size:100% 2px;color:var(--blau)}
 nav div a:hover{background-size:100% 2px;color:var(--blau)}
 nav button{display:none}
 nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radius:3px;font-weight:640;white-space:nowrap;transition:background .2s}nav div a.haupt:hover,nav div a.haupt[aria-current]{background:var(--schwarz);color:#fff}
+@media(max-width:1180px){nav div{gap:14px}nav div a{font-size:15px}nav div a.haupt{padding:10px 14px}}
 @media(max-width:1010px){
  nav button{display:block;min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--blau);color:#fff;font:inherit;font-weight:600}
  nav div{display:none;position:absolute;inset:72px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px var(--rand) 24px;box-shadow:0 30px 40px #0d065755}
@@ -50,7 +51,7 @@ nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radiu
 <nav id="nav">
 <a href="#start" aria-label="Immolermo, zum Seitenanfang"><img src="logo.png" alt="Immolermo" width="103" height="46"></a>
 <button id="menue" aria-expanded="false" aria-controls="links">Menü</button>
-<div id="links"><a href="#leistungen">Leistungen</a><a href="immobilie-vermieten.html">Vermietung</a><a href="neubau-vertrieb.html">Neubauvertrieb</a><a href="#angebote">Angebote</a><a href="#ueber-uns">Über uns</a><a href="#kontakt">Kontakt</a><a class="haupt" href="#bewertung">Immobilie verkaufen</a></div>
+<div id="links"><a href="#leistungen">Leistungen</a><a href="immobilie-vermieten.html">Vermietung</a><a href="neubau-vertrieb.html">Neubauvertrieb</a><a href="#angebote">Angebote</a><a href="#ueber-uns">Über uns</a><a href="karriere.html">Karriere</a><a href="#kontakt">Kontakt</a><a class="haupt" href="#bewertung">Immobilie verkaufen</a></div>
 </nav>
 
 <style>
@@ -578,6 +579,8 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <p>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 Buchst. a DSGVO. Sie können sie jederzeit für die Zukunft widerrufen, zum Beispiel per E-Mail an kontakt@immolermo.de. Wir löschen den Suchauftrag, wenn Sie ihn beenden oder fündig geworden sind.</p>
 <h2>Empfehlungen</h2>
 <p>Wenn Sie uns jemanden empfehlen, verarbeiten wir Ihre Kontaktdaten, um die Empfehlung zu prüfen und die Prämie auszuzahlen (Art. 6 Abs. 1 Buchst. b DSGVO). Hat uns jemand Sie empfohlen, haben wir Ihren Namen und Ihre Kontaktdaten von dieser Person erhalten. Wir nutzen sie nur mit Ihrer Einwilligung, um uns bei Ihnen zu melden (Art. 6 Abs. 1 Buchst. a DSGVO). Sie können diese jederzeit widerrufen.</p>
+<h2>Bewerbungen</h2>
+<p>Wenn Sie sich bei uns bewerben, verarbeiten wir Ihre Unterlagen und Kontaktdaten nur, um über die Bewerbung zu entscheiden (Art. 6 Abs. 1 Buchst. b DSGVO). Kommt es nicht zu einer Zusammenarbeit, löschen wir alles spätestens sechs Monate nach der Absage. Länger speichern wir Ihre Daten nur, wenn Sie das ausdrücklich möchten.</p>
 <h2>Kontakt per E-Mail oder Telefon</h2>
 <p>Wir verarbeiten Ihre Angaben, um Ihre Anfrage zu beantworten und auf Ihren Wunsch einen Auftrag vorzubereiten oder auszuführen. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. b DSGVO, bei allgemeinen Anfragen Art. 6 Abs. 1 Buchst. f DSGVO.</p>
 <p>Ihre Daten erhalten nur Stellen, die wir für die Bearbeitung brauchen, zum Beispiel unser E-Mail-Anbieter. Im Rahmen eines Auftrags können das mit Ihrer Kenntnis auch Interessenten, Notariate oder Immobilienportale sein.</p>
@@ -673,7 +676,7 @@ footer :focus-visible{outline-color:var(--blau)}
 <div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
 <div><h2>Verkaufen und vermieten</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="immobilie-vermieten.html">Für Vermieter</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="neubau-vertrieb.html">Neubauvertrieb</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise der Region</a></li><li><a href="#situationen">Erbe, Scheidung, Alter</a></li><li><a href="ratgeber.html">Ratgeber</a></li></ul></div>
 <div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
-<div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#empfehlen">Empfehlen und Prämie erhalten</a></li></ul></div>
+<div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="karriere.html">Karriere</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#empfehlen">Empfehlen und Prämie erhalten</a></li></ul></div>
 <div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li><li><a href="#widerruf">Widerruf</a></li></ul></div>
 </div></footer>
 
