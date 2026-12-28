@@ -27,7 +27,7 @@ function gedreht(art, alpha) {
 }
 function bild(ms) {
   requestAnimationFrame(bild);
-  if (document.documentElement.classList.contains('ueber')) { letzte = 0; neu = true; return; }
+  if (document.documentElement.dataset.seite) { letzte = 0; neu = true; return; }
   const s = start.getBoundingClientRect(), n = neubau.getBoundingClientRect(), oben = s.bottom > 72, unten = n.top < H + 72 && n.bottom > 72;
   if (!bauGeladen && n.top < H * 2.5) { bauGeladen = true; for (let i = 0; i < BAU; i++) lade('bau' + nr(i)); }
   if (!oben && !unten) { letzte = 0; return; }

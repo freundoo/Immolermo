@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Immolermo | Immobilienmakler</title>
-<meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, wechseln von Tag zu Abend, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eine eigene Seite stellt den Inhaber und den Schwerpunkt Nürnberg vor.">
+<meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, wechseln von Tag zu Abend, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eigene Seiten zeigen den Verkauf mit 360-Grad-Rundgang und stellen den Inhaber mit Schwerpunkt Nürnberg vor.">
 <meta name="description" content="Immolermo: Ihr Immobilienmakler für Kauf, Verkauf und Vermietung. Persönlich, klar und mit Blick fürs Detail.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -23,7 +23,11 @@ section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 .knopf.leer{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.knopf.leer:hover{background:#fff;color:var(--blau)}
 :focus-visible{outline:3px solid var(--licht);outline-offset:3px}#ueber-titel:focus{outline:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Drei Seiten in einer Datei: Startseite, „Immobilie verkaufen“ und „Über uns“. Abschnitte mit data-s gehören zu einer Unterseite. */
+html:not([data-seite]) section[data-s],[data-seite] body>section:not([data-s]):not(#kontakt),[data-seite] #buehne,[data-seite=verkaufen] [data-s=ueber-uns],[data-seite=ueber-uns] [data-s=verkaufen]{display:none}
 </style>
+<noscript><style>section[data-s]{display:block!important}</style></noscript>
 </head>
 <body>
 
@@ -32,11 +36,11 @@ nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-cont
 nav img{display:block;height:46px;width:auto}
 nav div{display:flex;gap:clamp(14px,2.2vw,30px);align-items:center}
 nav div a{font-weight:560;text-decoration:none;padding:12px 0;background:linear-gradient(var(--blau),var(--blau)) 0 80%/0 2px no-repeat;transition:background-size .3s}
-nav div a[aria-current]{background-size:100% 2px;color:var(--blau)}
+nav div a[aria-current]:not(.haupt){background-size:100% 2px;color:var(--blau)}
 nav div a:hover{background-size:100% 2px;color:var(--blau)}
 nav button{display:none}
-nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radius:3px;font-weight:640;white-space:nowrap;transition:background .2s}nav div a.haupt:hover{background:var(--schwarz);color:#fff}
-@media(max-width:1120px){
+nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radius:3px;font-weight:640;white-space:nowrap;transition:background .2s}nav div a.haupt:hover,nav div a.haupt[aria-current]{background:var(--schwarz);color:#fff}
+@media(max-width:940px){
  nav button{display:block;min-height:44px;padding:0 18px;border:0;border-radius:3px;background:var(--blau);color:#fff;font:inherit;font-weight:600}
  nav div{display:none;position:absolute;inset:72px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px var(--rand) 24px;box-shadow:0 30px 40px #0d065755}
  nav.auf div{display:flex}nav div a{font-size:22px;padding:12px 0;border-bottom:1px solid var(--grau)} nav div a.haupt{text-align:center;margin-top:18px;padding:14px 18px;border:0}}
@@ -44,7 +48,7 @@ nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radiu
 <nav id="nav">
 <a href="#start" aria-label="Immolermo, zum Seitenanfang"><img src="logo.png" alt="Immolermo" width="103" height="46"></a>
 <button id="menue" aria-expanded="false" aria-controls="links">Menü</button>
-<div id="links"><a href="#leistungen">Leistungen</a><a href="#neubau">Neubau</a><a href="#angebote">Angebote</a><a href="#ablauf">Ablauf</a><a href="#faq">FAQ</a><a href="#ueber-uns">Über uns</a><a href="#kontakt">Kontakt</a><a class="haupt" href="#bewertung">Immobilie verkaufen</a></div>
+<div id="links"><a href="#leistungen">Leistungen</a><a href="#neubau">Neubau</a><a href="#angebote">Angebote</a><a href="#ueber-uns">Über uns</a><a href="#kontakt">Kontakt</a><a class="haupt" href="#bewertung">Immobilie verkaufen</a></div>
 </nav>
 
 <style>
@@ -76,6 +80,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 </div>
 <div class="zeit"><span class="tipp">Haus zum Drehen ziehen</span><label for="tageszeit">Tag</label><input id="tageszeit" type="range" min="0" max="100" value="100" aria-label="Tageszeit der Hausansicht"><span>Abend</span></div>
 </section>
+
+<!-- STARTSEITE -->
 
 <style>
 #leistungen{background:#fff}
@@ -143,78 +149,21 @@ html:not(.d3) #neubau{height:auto;background:var(--blau)}
 </div></section>
 
 <style>
-#rundgang{background:var(--schwarz);color:#fff}
-#rundgang h2{color:#fff}
-.einl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px clamp(32px,6vw,90px);align-items:end;margin-bottom:clamp(28px,3.6vw,48px)}.einl p{font-size:clamp(17px,1.4vw,20px)}
-#rundblick{position:relative;height:min(74vh,680px);min-height:440px;background:#24232c url(bilder/pano_wohnen.webp) 62% 50%/auto 190%;overflow:hidden;user-select:none;-webkit-user-select:none}
-#rundblick:fullscreen{height:100vh}
-#rundbild{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y}.da #rundbild{opacity:1}#rundbild:active{cursor:grabbing}#rundblick:fullscreen #rundbild{touch-action:none}
-#rundbild:focus-visible{outline-offset:-4px}
-#rundpunkte button{position:absolute;left:0;top:0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--blau);font:640 16px Archivo,Arial,sans-serif;cursor:pointer;visibility:hidden;box-shadow:0 0 0 7px #ffffff4d}
-#rundpunkte button:hover{background:var(--licht);color:var(--schwarz)}
-#rundblick .plan{position:absolute;right:16px;bottom:16px;width:clamp(210px,25vw,310px);background:#fffffff2;padding:12px}
-#grundriss{display:block;width:100%;height:auto}#grundriss circle{fill:#fff;stroke:var(--blau);stroke-width:.16;cursor:pointer}#grundriss circle.an{fill:var(--blau)}
-#raeume{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-#raeume button,.werk button{min-height:46px;padding:0 20px;border:0;border-radius:3px;background:#2c2b36;color:#fff;font:600 16px Archivo,Arial,sans-serif;cursor:pointer}#raeume button:hover,.werk button:hover{background:#45435a}#raeume button[aria-pressed=true]{background:#fff;color:var(--blau)}
-.werk{position:absolute;left:16px;top:16px;display:flex;gap:6px}.werk button{background:#0b0b10cc;padding:0 16px}
-#rundtext:empty{display:none}#rundtext{margin-top:12px}
-.laedt::after{content:'Lädt';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 20px;background:#0b0b10cc}
-.ohne .werk,.ohne #rundpunkte{display:none}
-.bsp{margin-top:14px;font-size:15px;color:#cfcddc}
-#technik{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}#technik li{border-top:3px solid #fff;padding-top:18px}#technik h3{margin-bottom:10px}
-@media(max-width:760px){.einl,#technik{grid-template-columns:none}#rundblick{height:78vh;max-height:620px;margin-inline:calc(-1*var(--rand))}#rundblick .plan{right:10px;bottom:10px;width:186px;padding:8px}#raeume button{flex:1 1 40%}}
+#verkauf{background:var(--schwarz);color:#fff;padding-block:0;overflow:clip}
+#verkauf .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+#verkauf .text{padding-block:var(--luft) calc(var(--luft) + 7vw)}#verkauf h2{color:#fff}#verkauf p{margin:18px 0 28px;font-size:clamp(17px,1.4vw,20px)}
+#verkauf img{display:block;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;min-height:560px;object-fit:cover}#verkauf .bild{align-self:stretch}
+#verkauf ul{list-style:none;margin:0 0 32px;padding:0;border-top:3px solid #fff}#verkauf li a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #ffffff59;font-size:clamp(20px,1.9vw,26px);font-weight:600;text-decoration:none}#verkauf li a::after{content:'';flex:none;width:12px;height:12px;margin:8px 6px 0 0;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#verkauf li a:hover{color:var(--licht)}#verkauf li a:hover::after{transform:translateX(5px) rotate(45deg)}
+@media(max-width:800px){#verkauf .innen{grid-template-columns:none;gap:0}#verkauf .bild{order:-1;margin-inline:calc(-1*var(--rand))}#verkauf img{width:100%;min-height:0;height:auto;aspect-ratio:1.35}#verkauf .text{padding-top:44px}}
 </style>
-<section id="rundgang"><div class="innen">
-<div class="einl"><h2>Besichtigen, ohne hinzufahren</h2><p>So können Interessenten Ihre Immobilie schon vor dem ersten Termin erleben. Schauen Sie sich um und gehen Sie von Raum zu Raum.</p></div>
-<div id="rundblick"><canvas id="rundbild" tabindex="0" role="img" aria-label="360-Grad-Ansicht eines Hauses. Mit den Pfeiltasten umschauen, mit den Knöpfen den Raum wechseln."></canvas><div id="rundpunkte"></div>
-<div class="werk"><button id="naeher" type="button" aria-label="Näher heran">+</button><button id="weiter" type="button" aria-label="Weiter weg">−</button><button id="vollbild" type="button">Vollbild</button></div>
-<div class="plan"><svg id="grundriss" viewBox="-5.8 -3.6 18.6 13" role="img" aria-label="Grundriss mit Standort und Blickrichtung"></svg></div></div>
-<div id="raeume" role="group" aria-label="Raum wählen"></div><p id="rundtext" role="status"></p>
-<p class="bsp">Beispielrundgang durch ein 3D-Modell, kein echtes Angebot. Zum Umschauen ziehen.</p>
-<ul id="technik"><li><h3>360-Grad-Rundgang</h3><p>Interessenten bewegen sich online frei durch die Räume, wann immer sie möchten.</p></li><li><h3>Klarer Grundriss</h3><p>Auf einen Blick ist zu sehen, wie die Räume zusammenhängen und wo man gerade steht.</p></li><li><h3>Live-Besichtigung</h3><p>Wer weit weg wohnt, geht per Videoanruf mit uns durch die Immobilie und stellt seine Fragen direkt.</p></li></ul>
+<section id="verkauf"><div class="innen">
+<div class="text"><h2>Sie möchten verkaufen?</h2><p>Sehen Sie, wie wir arbeiten und wie wir Ihre Immobilie präsentieren.</p>
+<ul><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang ansehen</a></li><li><a href="#portale">Hier wird Ihre Immobilie gezeigt</a></li><li><a href="#faq">Häufige Fragen</a></li></ul>
+<a class="knopf" href="#bewertung">Immobilie bewerten lassen</a></div>
+<div class="bild"><img src="bilder/innen.webp" width="1500" height="1000" loading="lazy" alt="Heller Wohn- und Essbereich mit offener Küche, 3D-Ansicht"></div>
 </div></section>
 
-<style>
-#portale{background:var(--blau);color:#fff;padding-block:0;overflow:clip}
-#portale .innen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,90px);align-items:end}
-#portale .text{padding-block:var(--luft);align-self:center}
-#portale h2{color:#fff}#portale .text>p{margin-top:18px;font-size:clamp(17px,1.4vw,20px)}
-#portale ul{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0;border-top:3px solid #fff}
-#portale li{padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(28px,3.6vw,50px);font-weight:640;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
-.telefon{width:min(100%,340px);margin:clamp(40px,6vw,90px) auto 0;height:clamp(450px,38vw,490px);background:var(--schwarz);border-radius:44px 44px 0 0;padding:12px 12px 0;color:var(--schwarz)}
-.telefon>div{height:100%;background:#fff;border-radius:33px 33px 0 0;overflow:hidden;font-size:15px}
-.telefon b{display:block;font-size:26px;font-weight:660;color:var(--blau);line-height:1.1}.telefon .such{margin:18px 16px 14px;padding:10px 16px;border-radius:22px;background:var(--grau);font-weight:560}
-.telefon img{display:block;width:100%;height:auto}.telefon .daten{padding:16px;display:grid;gap:5px}.telefon .daten strong{font-size:19px;line-height:1.2}
-.telefon small{font-size:13px;color:#4a485e}
-@media(max-width:760px){#portale .innen{grid-template-columns:none;gap:0}#portale .text{padding-bottom:0}.telefon{height:480px}}
-</style>
-<section id="portale"><div class="innen">
-<div class="text"><h2>Hier finden Käufer und Mieter Ihre Immobilie</h2>
-<p>Wir zeigen Ihre Immobilie dort, wo Interessenten suchen. Je nach Objekt wählen wir mit Ihnen die passenden Portale aus. Dazu kommt unser eigener Kundenstamm.</p>
-<!-- Weitere Portale einfach als neue Zeile ergänzen -->
-<ul><li>ImmoScout24</li><li>immowelt</li><li>Kleinanzeigen</li></ul></div>
-<div class="telefon" role="img" aria-label="Beispiel: So kann eine Anzeige auf dem Handy aussehen"><div aria-hidden="true"><p class="such">Haus kaufen in Nürnberg</p><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""><div class="daten"><b>495.000 €</b><strong>Familienhaus mit Garten</strong><span>5 Zimmer, 140 m², Garage</span><small>Beispielanzeige, kein echtes Angebot</small></div></div></div>
-</div></section>
-
-<style>
-#ablauf{background:var(--grau);overflow:clip}
-#ablauf svg{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);overflow:visible}
-#ablauf ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-#ablauf h3{margin-bottom:12px;color:var(--blau)}
-#linie{stroke-dasharray:1}
-@supports(animation-timeline:view()){#linie{animation:zeichnen linear both;animation-timeline:view();animation-range:entry 20% cover 48%}}
-@media(max-width:760px){#ablauf svg{display:none}#ablauf ol{grid-template-columns:none;gap:0;margin-left:9px;border-left:4px solid var(--blau)}#ablauf li{padding:0 0 34px 28px;position:relative}#ablauf li:last-child{padding-bottom:0}#ablauf li::before{content:'';position:absolute;left:-12px;top:2px;width:20px;height:20px;background:var(--schwarz);transform:rotate(45deg)}}
-</style>
-<section id="ablauf"><div class="innen">
-<h2>So arbeiten wir</h2>
-<svg viewBox="0 0 1240 190" aria-hidden="true"><path id="linie" pathLength="1" d="M0 170 140 40 310 150 450 40 620 150 760 40 930 150 1070 40 1240 170" fill="none" stroke="#1b0f9b" stroke-width="9" stroke-linejoin="miter"/><g fill="#0b0b10"><path d="m140 14 26 26-26 26-26-26zM450 14l26 26-26 26-26-26zM760 14l26 26-26 26-26-26zM1070 14l26 26-26 26-26-26z"/></g></svg>
-<ol>
-<li><h3>Erstgespräch</h3><p>Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen. Unverbindlich.</p></li>
-<li><h3>Bewertung und Strategie</h3><p>Wir schätzen den Marktwert ein und legen mit Ihnen Preis und Vorgehen fest.</p></li>
-<li><h3>Vermarktung und Besichtigung</h3><p>Wir erstellen das Exposé, sprechen Interessenten an und begleiten die Besichtigungen.</p></li>
-<li><h3>Vertrag und Übergabe</h3><p>Wir bereiten den Abschluss mit Ihnen vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
-</ol>
-</div></section>
+<!-- SEITE: IMMOBILIE VERKAUFEN -->
 
 <style>
 #bewertung{background:var(--schwarz);color:#fff}
@@ -242,7 +191,7 @@ form p{font-size:15px}[hidden]{display:none!important}
 .feld textarea{display:block;width:100%;margin-top:8px;padding:12px 14px;border:2px solid #8b89a6;border-radius:3px;background:#fff;color:inherit;font:400 17px/1.4 Archivo,Arial,sans-serif;resize:vertical}
 @media(max-width:900px){#bewertung .innen{grid-template-columns:none}#artbild{aspect-ratio:16/9}form{min-height:0}}
 </style>
-<section id="bewertung"><div class="innen">
+<section id="bewertung" data-s="verkaufen"><div class="innen">
 <div><h2>Was ist Ihre Immobilie wert?</h2>
 <p>Beantworten Sie ein paar Fragen zu Ihrer Immobilie. Wir ermitteln den Wert anhand von Lage, Zustand und Vergleichsobjekten und melden uns persönlich bei Ihnen. Das Erstgespräch ist unverbindlich.</p>
 <img id="artbild" src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""></div>
@@ -292,6 +241,80 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
+#ablauf{background:var(--grau);overflow:clip}
+#ablauf svg{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);overflow:visible}
+#ablauf ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#ablauf h3{margin-bottom:12px;color:var(--blau)}
+#linie{stroke-dasharray:1}
+@supports(animation-timeline:view()){#linie{animation:zeichnen linear both;animation-timeline:view();animation-range:entry 20% cover 48%}}
+@media(max-width:760px){#ablauf svg{display:none}#ablauf ol{grid-template-columns:none;gap:0;margin-left:9px;border-left:4px solid var(--blau)}#ablauf li{padding:0 0 34px 28px;position:relative}#ablauf li:last-child{padding-bottom:0}#ablauf li::before{content:'';position:absolute;left:-12px;top:2px;width:20px;height:20px;background:var(--schwarz);transform:rotate(45deg)}}
+</style>
+<section id="ablauf" data-s="verkaufen"><div class="innen">
+<h2>So arbeiten wir</h2>
+<svg viewBox="0 0 1240 190" aria-hidden="true"><path id="linie" pathLength="1" d="M0 170 140 40 310 150 450 40 620 150 760 40 930 150 1070 40 1240 170" fill="none" stroke="#1b0f9b" stroke-width="9" stroke-linejoin="miter"/><g fill="#0b0b10"><path d="m140 14 26 26-26 26-26-26zM450 14l26 26-26 26-26-26zM760 14l26 26-26 26-26-26zM1070 14l26 26-26 26-26-26z"/></g></svg>
+<ol>
+<li><h3>Erstgespräch</h3><p>Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen. Unverbindlich.</p></li>
+<li><h3>Bewertung und Strategie</h3><p>Wir schätzen den Marktwert ein und legen mit Ihnen Preis und Vorgehen fest.</p></li>
+<li><h3>Vermarktung und Besichtigung</h3><p>Wir erstellen das Exposé, sprechen Interessenten an und begleiten die Besichtigungen.</p></li>
+<li><h3>Vertrag und Übergabe</h3><p>Wir bereiten den Abschluss mit Ihnen vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
+</ol>
+</div></section>
+
+<style>
+#rundgang{background:var(--schwarz);color:#fff}
+#rundgang h2{color:#fff}
+.einl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px clamp(32px,6vw,90px);align-items:end;margin-bottom:clamp(28px,3.6vw,48px)}.einl p{font-size:clamp(17px,1.4vw,20px)}
+#rundblick{position:relative;height:min(74vh,680px);min-height:440px;background:#24232c url(bilder/pano_wohnen.webp) 62% 50%/auto 190%;overflow:hidden;user-select:none;-webkit-user-select:none}
+#rundblick:fullscreen{height:100vh}
+#rundbild{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y}.da #rundbild{opacity:1}#rundbild:active{cursor:grabbing}#rundblick:fullscreen #rundbild{touch-action:none}
+#rundbild:focus-visible{outline-offset:-4px}
+#rundpunkte button{position:absolute;left:0;top:0;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--blau);font:640 16px Archivo,Arial,sans-serif;cursor:pointer;visibility:hidden;box-shadow:0 0 0 7px #ffffff4d}
+#rundpunkte button:hover{background:var(--licht);color:var(--schwarz)}
+#rundblick .plan{position:absolute;right:16px;bottom:16px;width:clamp(210px,25vw,310px);background:#fffffff2;padding:12px}
+#grundriss{display:block;width:100%;height:auto}#grundriss circle{fill:#fff;stroke:var(--blau);stroke-width:.16;cursor:pointer}#grundriss circle.an{fill:var(--blau)}
+#raeume{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#raeume button,.werk button{min-height:46px;padding:0 20px;border:0;border-radius:3px;background:#2c2b36;color:#fff;font:600 16px Archivo,Arial,sans-serif;cursor:pointer}#raeume button:hover,.werk button:hover{background:#45435a}#raeume button[aria-pressed=true]{background:#fff;color:var(--blau)}
+.werk{position:absolute;left:16px;top:16px;display:flex;gap:6px}.werk button{background:#0b0b10cc;padding:0 16px}
+#rundtext:empty{display:none}#rundtext{margin-top:12px}
+.laedt::after{content:'Lädt';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 20px;background:#0b0b10cc}
+.ohne .werk,.ohne #rundpunkte{display:none}
+.bsp{margin-top:14px;font-size:15px;color:#cfcddc}
+#technik{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}#technik li{border-top:3px solid #fff;padding-top:18px}#technik h3{margin-bottom:10px}
+@media(max-width:760px){.einl,#technik{grid-template-columns:none}#rundblick{height:78vh;max-height:620px;margin-inline:calc(-1*var(--rand))}#rundblick .plan{right:10px;bottom:10px;width:186px;padding:8px}#raeume button{flex:1 1 40%}}
+</style>
+<section id="rundgang" data-s="verkaufen"><div class="innen">
+<div class="einl"><h2>Besichtigen, ohne hinzufahren</h2><p>So können Interessenten Ihre Immobilie schon vor dem ersten Termin erleben. Schauen Sie sich um und gehen Sie von Raum zu Raum.</p></div>
+<div id="rundblick"><canvas id="rundbild" tabindex="0" role="img" aria-label="360-Grad-Ansicht eines Hauses. Mit den Pfeiltasten umschauen, mit den Knöpfen den Raum wechseln."></canvas><div id="rundpunkte"></div>
+<div class="werk"><button id="naeher" type="button" aria-label="Näher heran">+</button><button id="weiter" type="button" aria-label="Weiter weg">−</button><button id="vollbild" type="button">Vollbild</button></div>
+<div class="plan"><svg id="grundriss" viewBox="-5.8 -3.6 18.6 13" role="img" aria-label="Grundriss mit Standort und Blickrichtung"></svg></div></div>
+<div id="raeume" role="group" aria-label="Raum wählen"></div><p id="rundtext" role="status"></p>
+<p class="bsp">Beispielrundgang durch ein 3D-Modell, kein echtes Angebot. Zum Umschauen ziehen.</p>
+<ul id="technik"><li><h3>360-Grad-Rundgang</h3><p>Interessenten bewegen sich online frei durch die Räume, wann immer sie möchten.</p></li><li><h3>Klarer Grundriss</h3><p>Auf einen Blick ist zu sehen, wie die Räume zusammenhängen und wo man gerade steht.</p></li><li><h3>Live-Besichtigung</h3><p>Wer weit weg wohnt, geht per Videoanruf mit uns durch die Immobilie und stellt seine Fragen direkt.</p></li></ul>
+</div></section>
+
+<style>
+#portale{background:var(--blau);color:#fff;padding-block:0;overflow:clip}
+#portale .innen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,6vw,90px);align-items:end}
+#portale .text{padding-block:var(--luft);align-self:center}
+#portale h2{color:#fff}#portale .text>p{margin-top:18px;font-size:clamp(17px,1.4vw,20px)}
+#portale ul{list-style:none;margin:clamp(26px,3vw,44px) 0 0;padding:0;border-top:3px solid #fff}
+#portale li{padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(28px,3.6vw,50px);font-weight:640;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
+.telefon{width:min(100%,340px);margin:clamp(40px,6vw,90px) auto 0;height:clamp(450px,38vw,490px);background:var(--schwarz);border-radius:44px 44px 0 0;padding:12px 12px 0;color:var(--schwarz)}
+.telefon>div{height:100%;background:#fff;border-radius:33px 33px 0 0;overflow:hidden;font-size:15px}
+.telefon b{display:block;font-size:26px;font-weight:660;color:var(--blau);line-height:1.1}.telefon .such{margin:18px 16px 14px;padding:10px 16px;border-radius:22px;background:var(--grau);font-weight:560}
+.telefon img{display:block;width:100%;height:auto}.telefon .daten{padding:16px;display:grid;gap:5px}.telefon .daten strong{font-size:19px;line-height:1.2}
+.telefon small{font-size:13px;color:#4a485e}
+@media(max-width:760px){#portale .innen{grid-template-columns:none;gap:0}#portale .text{padding-bottom:0}.telefon{height:480px}}
+</style>
+<section id="portale" data-s="verkaufen"><div class="innen">
+<div class="text"><h2>Hier finden Käufer und Mieter Ihre Immobilie</h2>
+<p>Wir zeigen Ihre Immobilie dort, wo Interessenten suchen. Je nach Objekt wählen wir mit Ihnen die passenden Portale aus. Dazu kommt unser eigener Kundenstamm.</p>
+<!-- Weitere Portale einfach als neue Zeile ergänzen -->
+<ul><li>ImmoScout24</li><li>immowelt</li><li>Kleinanzeigen</li></ul></div>
+<div class="telefon" role="img" aria-label="Beispiel: So kann eine Anzeige auf dem Handy aussehen"><div aria-hidden="true"><p class="such">Haus kaufen in Nürnberg</p><img src="bilder/haus.webp" width="960" height="720" loading="lazy" alt=""><div class="daten"><b>495.000 €</b><strong>Familienhaus mit Garten</strong><span>5 Zimmer, 140 m², Garage</span><small>Beispielanzeige, kein echtes Angebot</small></div></div></div>
+</div></section>
+
+<style>
 #faq{background:#fff}
 #faq .innen{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,90px)}
 #faq .innen>div{border-top:3px solid var(--schwarz)}
@@ -305,7 +328,7 @@ details::details-content{height:0;overflow:clip;transition:height .35s ease,cont
 summary:focus-visible{outline-color:var(--blau)}
 @media(max-width:800px){#faq .innen{grid-template-columns:none}}
 </style>
-<section id="faq"><div class="innen">
+<section id="faq" data-s="verkaufen"><div class="innen">
 <h2>Häufige Fragen</h2>
 <div>
 <details name="faq" open><summary>Ist das Erstgespräch verbindlich?</summary><p>Nein. Das Erstgespräch ist unverbindlich. Sie entscheiden danach in Ruhe, ob Sie mit uns zusammenarbeiten möchten.</p></details>
@@ -316,10 +339,10 @@ summary:focus-visible{outline-color:var(--blau)}
 </div>
 </div></section>
 
+<!-- SEITE: ÜBER UNS -->
+
 <style>
-/* Eigene Seite „Über uns“: wird über #ueber-uns angezeigt, alle anderen Abschnitte sind dann ausgeblendet */
-#ueber-uns{display:none;padding:0;background:#fff}
-.ueber #ueber-uns{display:block}.ueber body>section:not(#ueber-uns),.ueber #buehne{display:none}
+#ueber-uns{padding:0;background:#fff}
 #ueber-uns>div{padding:var(--luft) var(--rand)}
 #ueber-uns .oben{background:var(--blau);color:#fff;padding-bottom:clamp(36px,4vw,60px)}
 .oben .innen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(32px,6vw,90px);align-items:end}
@@ -332,13 +355,12 @@ summary:focus-visible{outline-color:var(--blau)}
 .person h3{font-size:clamp(30px,3.8vw,54px)}.person .rolle{font-size:20px;font-weight:600;color:var(--blau);margin:10px 0 24px}
 dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 18px;padding:13px 0;border-bottom:1px solid #c9c7de}dt{font-weight:600}dd{margin:0}
 #ueber-uns .vorteile{background:var(--blau);color:#fff}.vorteile .innen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,110px)}.vorteile h2{color:#fff}.vorteile p{margin-top:20px;font-size:clamp(18px,1.5vw,21px)}
-#ueber-uns .werte{background:var(--grau)}
+#ueber-uns .werte{background:var(--grau);padding-bottom:calc(var(--luft) + 7vw)}
 .werte ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
 .werte li{border-top:3px solid var(--schwarz);padding-top:20px}.werte h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:12px}
-#ueber-uns .ruf{background:var(--schwarz);color:#fff}.ruf .innen{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px}.ruf h2{color:#fff;max-width:11em}
 @media(max-width:760px){.oben .innen,.person,.werte ul,.vorteile .innen{grid-template-columns:none}.person .bild{aspect-ratio:1.25}.person .bild svg{width:46%}dl div{grid-template-columns:minmax(0,6.2em) minmax(0,1fr)}#ueber-uns figure img{aspect-ratio:1.15}}
 </style>
-<section id="ueber-uns">
+<section id="ueber-uns" data-s="ueber-uns">
 <div class="oben"><div class="innen"><h1 id="ueber-titel" tabindex="-1">Ihr Makler für Nürnberg</h1><p>Immolermo begleitet Kauf, Verkauf und Vermietung in Nürnberg und Umgebung. Persönlich, klar und mit Blick fürs Detail.</p></div></div>
 <figure><img src="bilder/altstadt.webp" width="1680" height="945" alt="3D-Ansicht einer fränkischen Altstadt am Abend mit Fachwerkhäusern und Burg"></figure>
 <div><div class="innen"><h2>Wer hinter Immolermo steht</h2><div id="team"></div></div></div>
@@ -351,8 +373,9 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 <li><h3>Klar</h3><p>Preis, Vorgehen und Konditionen besprechen wir offen mit Ihnen, bevor Sie uns beauftragen.</p></li>
 <li><h3>Mit Blick fürs Detail</h3><p>Vom Exposé über die Besichtigungen bis zur Schlüsselübergabe begleiten wir Sie bei jedem Schritt.</p></li>
 </ul></div></div>
-<div class="ruf"><div class="innen"><h2>Lernen wir uns kennen</h2><div class="reihe"><a class="knopf" href="#kontakt">Kontakt aufnehmen</a><a class="knopf leer" href="#bewertung">Immobilie bewerten lassen</a></div></div></div>
 </section>
+
+<!-- AUF ALLEN SEITEN -->
 
 <style>
 #kontakt{background:var(--blau);color:#fff;padding-top:calc(var(--luft) + 7vw);clip-path:polygon(0 7vw,27% 0,54% 7vw,100% 7vw,100% 100%,0 100%);margin-top:-7vw;z-index:2}
@@ -362,6 +385,7 @@ dl{margin:0;border-top:3px solid var(--schwarz)}dl div{display:grid;grid-templat
 #kontakt .gross:hover{color:var(--licht)}
 footer{background:var(--tief);color:#fff;font-size:15px;padding-block:56px}
 footer .innen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px clamp(32px,6vw,90px)}
+#uebersicht{grid-column:1/-1;list-style:none;margin:0;padding:0 0 26px;display:flex;flex-wrap:wrap;gap:4px 28px;border-bottom:1px solid #ffffff40;font-size:16px;font-weight:560}#uebersicht a{display:inline-block;padding:10px 0;text-decoration:none}#uebersicht a:hover{text-decoration:underline}
 footer h2{color:#fff;font-size:22px;margin-bottom:14px}
 @media(max-width:760px){footer .innen{grid-template-columns:none}}
 </style>
@@ -372,6 +396,7 @@ footer h2{color:#fff;font-size:22px;margin-bottom:14px}
 <button class="knopf" id="adresse" type="button">Adresse kopieren</button>
 </div></section>
 <footer><div class="innen">
+<ul id="uebersicht"><li><a href="#leistungen">Leistungen</a></li><li><a href="#neubau">Neubau</a></li><li><a href="#angebote">Angebote</a></li><li><a href="#bewertung">Immobilie verkaufen</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#ueber-uns">Über uns</a></li></ul>
 <div><h2>Impressum</h2>
 <p>Ali Abdullayev<br>Immolermo, Einzelunternehmen<br>Anschrift: [wird ergänzt]<br>Telefon: [wird ergänzt]<br>E-Mail: <a href="mailto:kontakt@immolermo.de">kontakt@immolermo.de</a></p>
 <p style="margin-top:14px">Erlaubnis als Immobilienmakler nach § 34c Gewerbeordnung (GewO), erteilt in Deutschland.<br>Aufsichtsbehörde: Industrie- und Handelskammer für München und Oberbayern, Max-Joseph-Straße 2, 80333 München, <a href="https://www.ihk-muenchen.de">www.ihk-muenchen.de</a></p></div>
@@ -395,14 +420,14 @@ const TEAM = [
 const zeichen = '<svg viewBox="0 0 200 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="miter"><path d="M8 66 66 24l58 42M76 114l58 42 58-42"/></g></svg>';
 $('team').innerHTML = TEAM.map(p => `<article class="person"><div class="bild">${p.foto ? `<img src="bilder/${p.foto}" alt="${p.name}">` : zeichen}</div><div><h3>${p.name}</h3><p class="rolle">${p.rolle}</p><dl>${p.angaben.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></article>`).join('');
 
-// Wechsel zwischen Startseite und „Über uns“
-const titel = document.title;
+// Wechsel zwischen Startseite, „Immobilie verkaufen“ und „Über uns“. Kontakt und Datenschutz gibt es auf jeder Seite.
+const wurzel = document.documentElement, TITEL = { '': document.title, verkaufen: 'Immobilie verkaufen | Immolermo', 'ueber-uns': 'Über uns | Immolermo' };
 function seite(sprung) {
-  const an = location.hash === '#ueber-uns', war = document.documentElement.classList.contains('ueber');
-  document.documentElement.classList.toggle('ueber', an); document.title = an ? 'Über uns | Immolermo' : titel;
-  if (an) { scrollTo({ top: 0, behavior: 'instant' }); if (sprung) $('ueber-titel').focus({ preventScroll: true }); }
-  else if (war) (document.getElementById(location.hash.slice(1)) ?? $('start')).scrollIntoView({ behavior: 'instant' });
-  $('links').querySelector('[href="#ueber-uns"]').toggleAttribute('aria-current', an);
+  const id = location.hash.slice(1), ziel = document.getElementById(id), alt = wurzel.dataset.seite || '', nun = ['kontakt', 'datenschutz'].includes(id) ? alt : ziel?.dataset.s || '';
+  if (nun) wurzel.dataset.seite = nun; else delete wurzel.dataset.seite;
+  document.title = TITEL[nun];
+  if (nun !== alt) { if (id === 'ueber-uns' || !ziel) scrollTo({ top: 0, behavior: 'instant' }); else ziel.scrollIntoView({ behavior: 'instant' }); if (sprung && id === 'ueber-uns') $('ueber-titel').focus({ preventScroll: true }); }
+  $('links').querySelector('[href="#ueber-uns"]').toggleAttribute('aria-current', nun === 'ueber-uns'); $('links').querySelector('.haupt').toggleAttribute('aria-current', nun === 'verkaufen');
 }
 addEventListener('hashchange', () => seite(true)); seite(false);
 addEventListener('keydown', e => e.key === 'Escape' && menue(false));
