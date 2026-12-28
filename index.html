@@ -98,11 +98,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 @supports(animation-timeline:view()){#leistungen li{animation:klapp linear both;animation-timeline:view();animation-range:entry 0% entry 130%}}
 @keyframes klapp{from{transform:rotateX(-38deg) translateY(30px)}}
 @media(max-width:700px){#leistungen li{grid-template-columns:52px minmax(0,1fr);padding-right:0}#leistungen svg{width:44px;height:44px}#leistungen li p{grid-column:2}}
+.mehrda{color:var(--blau);font-weight:600;text-underline-offset:4px;white-space:nowrap}
 </style>
 <section id="leistungen"><div class="innen">
 <h2>Leistungen</h2>
 <ul>
-<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="14" cy="24" r="8"/><path pathLength="1" d="M22 24h20v8M35 24v6"/></svg><h3>Vermietung</h3><p>Wir vermarkten Ihre Immobilie und finden verlässliche Mieter.</p></li>
+<li><svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="14" cy="24" r="8"/><path pathLength="1" d="M22 24h20v8M35 24v6"/></svg><h3>Vermietung</h3><p>Wir vermarkten Ihre Immobilie und finden verlässliche Mieter. <a class="mehrda" href="immobilie-vermieten.html">Mehr für Vermieter</a></p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="24" cy="24" r="18"/><path pathLength="1" d="M31 17a9 9 0 1 0 0 14"/><path pathLength="1" d="M13 22h13M13 27h13"/></svg><h3>Verkauf</h3><p>Vom Exposé bis zum Notartermin zum bestmöglichen Preis.</p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M5 24 24 8l19 16"/><path pathLength="1" d="M11 20v20h26V20"/><path pathLength="1" d="m18 29 5 5 8-9"/></svg><h3>Kauf</h3><p>Wir suchen mit Ihnen das passende Haus oder die passende Wohnung.</p></li>
 <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect pathLength="1" x="13" y="6" width="22" height="35"/><path pathLength="1" d="M6 41h36"/><circle pathLength="1" cx="30" cy="24" r="1.4"/></svg><h3>Miete</h3><p>Finden Sie Ihr neues Zuhause, mit Besichtigung und Vertragsbegleitung.</p></li>
@@ -670,7 +671,7 @@ footer :focus-visible{outline-color:var(--blau)}
 </style>
 <footer><div class="innen">
 <div class="marke"><a href="#start" aria-label="Zur Startseite"><img src="logo.png" alt="Immolermo" width="172" height="76"></a><p>Ihr Makler für Kauf, Verkauf und Vermietung in Nürnberg und Umgebung.</p></div>
-<div><h2>Verkaufen</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise der Region</a></li><li><a href="#situationen">Erbe, Scheidung, Alter</a></li><li><a href="ratgeber.html">Ratgeber</a></li></ul></div>
+<div><h2>Verkaufen und vermieten</h2><ul><li><a href="#bewertung">Immobilie bewerten</a></li><li><a href="immobilie-vermieten.html">Für Vermieter</a></li><li><a href="#ablauf">So arbeiten wir</a></li><li><a href="#rundgang">360-Grad-Rundgang</a></li><li><a href="#faq">Häufige Fragen</a></li><li><a href="#neubau">Neubau für Bauträger</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise der Region</a></li><li><a href="#situationen">Erbe, Scheidung, Alter</a></li><li><a href="ratgeber.html">Ratgeber</a></li></ul></div>
 <div><h2>Kaufen und mieten</h2><ul><li><a href="#angebote">Angebote</a></li><li><a href="#suchauftrag">Suchauftrag</a></li><li><a href="#leistungen">Leistungen</a></li></ul></div>
 <div><h2>Immolermo</h2><ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#empfehlen">Empfehlen und Prämie erhalten</a></li></ul></div>
 <div class="recht"><p>© 2026 Immolermo</p><ul><li><a href="#impressum">Impressum</a></li><li><a href="#datenschutz">Datenschutz</a></li><li><a href="#agb">AGB</a></li><li><a href="#widerruf">Widerruf</a></li></ul></div>
