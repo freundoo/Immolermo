@@ -43,9 +43,9 @@ function gedreht(art, alpha) {
   mal(bilder[A], alpha, true); mal(bilder[B], alpha * f, true);
 }
 function drehbilder(s) { for (let k = 1; k < 13; k++) { const i = MITTE + (k % 2 ? 1 : -1) * Math.ceil(k / 2); if (!s || i >= VON && i <= BIS) lade(SCHRITT[s][0] + nr(i)); } }
-function geh(s, selbst) {
+function geh(s, selbst) { // jeder Schritt beginnt mit dem schönsten Blick
   if (!selbst) spielt = false; if (s === schritt) return; if (schritt === 0 || s === 1) blitz = 0;
-  schritt = s; if (s) ziel = klemm(ziel, VON, BIS); if (gedrehtWorden) drehbilder(s);
+  schritt = s; ziel = MITTE; griff = null; if (gedrehtWorden) drehbilder(s);
   regler.value = s; regler.setAttribute('aria-valuetext', SCHRITT[s][1]); stationen.forEach((l, i) => l.classList.toggle('an', i === s));
   $('wegtext').innerHTML = `<b>${SCHRITT[s][1]}</b>${SCHRITT[s][2]}`; neu = true;
 }
