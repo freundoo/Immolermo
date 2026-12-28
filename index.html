@@ -286,6 +286,26 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
+#ablauf{background:var(--grau);overflow:clip}
+#ablauf svg{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);overflow:visible}
+#ablauf ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+#ablauf h3{margin-bottom:12px;color:var(--blau)}
+#linie{stroke-dasharray:1}
+@supports(animation-timeline:view()){#linie{animation:zeichnen linear both;animation-timeline:view();animation-range:entry 20% cover 48%}}
+@media(max-width:760px){#ablauf svg{display:none}#ablauf ol{grid-template-columns:none;gap:0;margin-left:9px;border-left:4px solid var(--blau)}#ablauf li{padding:0 0 34px 28px;position:relative}#ablauf li:last-child{padding-bottom:0}#ablauf li::before{content:'';position:absolute;left:-12px;top:2px;width:20px;height:20px;background:var(--schwarz);transform:rotate(45deg)}}
+</style>
+<section id="ablauf" data-s="verkaufen"><div class="innen">
+<h2>So arbeiten wir</h2>
+<svg viewBox="0 0 1240 190" aria-hidden="true"><path id="linie" pathLength="1" d="M0 170 140 40 310 150 450 40 620 150 760 40 930 150 1070 40 1240 170" fill="none" stroke="#1b0f9b" stroke-width="9" stroke-linejoin="miter"/><g fill="#0b0b10"><path d="m140 14 26 26-26 26-26-26zM450 14l26 26-26 26-26-26zM760 14l26 26-26 26-26-26zM1070 14l26 26-26 26-26-26z"/></g></svg>
+<ol>
+<li><h3>Erstgespräch</h3><p>Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen. Unverbindlich.</p></li>
+<li><h3>Bewertung und Strategie</h3><p>Wir schätzen den Marktwert ein und legen mit Ihnen Preis und Vorgehen fest.</p></li>
+<li><h3>Vermarktung und Besichtigung</h3><p>Wir erstellen das Exposé, sprechen Interessenten an und begleiten die Besichtigungen.</p></li>
+<li><h3>Vertrag und Übergabe</h3><p>Wir bereiten den Abschluss mit Ihnen vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
+</ol>
+</div></section>
+
+<style>
 #paket{background:#fff}
 #paket .stufe{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(28px,4vw,52px)}
 #paket .stufe h3{color:var(--blau);font-size:clamp(26px,2.7vw,38px);margin-bottom:14px}#paket .stufe p+p{margin-top:14px;font-size:15px}
@@ -315,26 +335,6 @@ form p{font-size:15px}[hidden]{display:none!important}
 <li><h3>Preisverhandlung</h3><p>Wir sprechen mit den Interessenten und stimmen jedes Angebot mit Ihnen ab.</p></li>
 <li><h3>Notartermin</h3><p>Wir stellen die Unterlagen zusammen, bereiten den Termin vor und sind dabei.</p></li>
 </ul>
-</div></section>
-
-<style>
-#ablauf{background:var(--grau);overflow:clip}
-#ablauf svg{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);overflow:visible}
-#ablauf ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-#ablauf h3{margin-bottom:12px;color:var(--blau)}
-#linie{stroke-dasharray:1}
-@supports(animation-timeline:view()){#linie{animation:zeichnen linear both;animation-timeline:view();animation-range:entry 20% cover 48%}}
-@media(max-width:760px){#ablauf svg{display:none}#ablauf ol{grid-template-columns:none;gap:0;margin-left:9px;border-left:4px solid var(--blau)}#ablauf li{padding:0 0 34px 28px;position:relative}#ablauf li:last-child{padding-bottom:0}#ablauf li::before{content:'';position:absolute;left:-12px;top:2px;width:20px;height:20px;background:var(--schwarz);transform:rotate(45deg)}}
-</style>
-<section id="ablauf" data-s="verkaufen"><div class="innen">
-<h2>So arbeiten wir</h2>
-<svg viewBox="0 0 1240 190" aria-hidden="true"><path id="linie" pathLength="1" d="M0 170 140 40 310 150 450 40 620 150 760 40 930 150 1070 40 1240 170" fill="none" stroke="#1b0f9b" stroke-width="9" stroke-linejoin="miter"/><g fill="#0b0b10"><path d="m140 14 26 26-26 26-26-26zM450 14l26 26-26 26-26-26zM760 14l26 26-26 26-26-26zM1070 14l26 26-26 26-26-26z"/></g></svg>
-<ol>
-<li><h3>Erstgespräch</h3><p>Wir lernen Sie und Ihre Immobilie kennen und klären Ihre Ziele und Fragen. Unverbindlich.</p></li>
-<li><h3>Bewertung und Strategie</h3><p>Wir schätzen den Marktwert ein und legen mit Ihnen Preis und Vorgehen fest.</p></li>
-<li><h3>Vermarktung und Besichtigung</h3><p>Wir erstellen das Exposé, sprechen Interessenten an und begleiten die Besichtigungen.</p></li>
-<li><h3>Vertrag und Übergabe</h3><p>Wir bereiten den Abschluss mit Ihnen vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
-</ol>
 </div></section>
 
 <style>
@@ -392,17 +392,6 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
-#situationen{background:var(--schwarz);color:#fff}#situationen h2{color:#fff}
-#situationen ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
-#situationen a{display:flex;flex-direction:column;height:100%;border-top:3px solid #fff;padding:20px 0 6px;text-decoration:none}#situationen h3{margin-bottom:10px;font-size:clamp(24px,2.3vw,32px)}#situationen a::after{content:'';width:13px;height:13px;margin:20px 0 6px 2px;border:solid var(--licht);border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#situationen a:hover h3{color:var(--licht)}#situationen a:hover::after{transform:translateX(6px) rotate(45deg)}
-@media(max-width:800px){#situationen ul{grid-template-columns:none}}
-</style>
-<section id="situationen" data-s="verkaufen"><div class="innen">
-<h2>Verkaufen in besonderen Situationen</h2>
-<ul><li><a href="haus-geerbt.html"><h3>Immobilie geerbt</h3><p>Was zuerst zu tun ist, allein oder mit mehreren Erben.</p></a></li><li><a href="scheidung-immobilie.html"><h3>Trennung und Scheidung</h3><p>Eine faire Lösung für beide Seiten finden.</p></a></li><li><a href="immobilie-verkaufen-im-alter.html"><h3>Verkauf im Alter</h3><p>In Ruhe planen, auch wenn der Umzug noch offen ist.</p></a></li></ul>
-</div></section>
-
-<style>
 #unterlagen{background:var(--grau)}#unterlagen .innen>p{margin-top:16px;font-size:clamp(17px,1.4vw,20px)}
 #unterlagen .listen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,56px);margin:clamp(28px,4vw,52px) 0}
 #unterlagen fieldset{display:block;border-top:3px solid var(--schwarz);padding-top:0}#unterlagen legend{float:left;width:100%;margin:0;padding:16px 0 10px;font-size:clamp(21px,1.9vw,26px);line-height:1.15;font-weight:640;color:var(--blau)}
@@ -416,6 +405,17 @@ form p{font-size:15px}[hidden]{display:none!important}
 <p>Haken Sie ab, was Sie schon haben. Für das erste Gespräch brauchen Sie noch nichts davon.</p>
 <div class="listen"><fieldset><legend>Für jede Immobilie</legend><label for="u1"><input type="checkbox" id="u1"><span>Aktueller Grundbuchauszug</span></label><label for="u2"><input type="checkbox" id="u2"><span>Flurkarte</span></label><label for="u3"><input type="checkbox" id="u3"><span>Grundrisse</span></label><label for="u4"><input type="checkbox" id="u4"><span>Wohnflächenberechnung</span></label><label for="u5"><input type="checkbox" id="u5"><span>Energieausweis</span></label><label for="u6"><input type="checkbox" id="u6"><span>Nachweise über Modernisierungen</span></label><label for="u7"><input type="checkbox" id="u7"><span>Mietvertrag, falls vermietet</span></label></fieldset><fieldset><legend>Zusätzlich bei Häusern</legend><label for="u8"><input type="checkbox" id="u8"><span>Baugenehmigung und Baupläne</span></label><label for="u9"><input type="checkbox" id="u9"><span>Nachweis der Gebäudeversicherung</span></label><label for="u10"><input type="checkbox" id="u10"><span>Grundsteuerbescheid</span></label></fieldset><fieldset><legend>Zusätzlich bei Wohnungen</legend><label for="u11"><input type="checkbox" id="u11"><span>Teilungserklärung</span></label><label for="u12"><input type="checkbox" id="u12"><span>Protokolle der letzten Eigentümerversammlungen</span></label><label for="u13"><input type="checkbox" id="u13"><span>Aktueller Wirtschaftsplan</span></label><label for="u14"><input type="checkbox" id="u14"><span>Letzte Hausgeldabrechnung</span></label><label for="u15"><input type="checkbox" id="u15"><span>Stand der Erhaltungsrücklage</span></label></fieldset></div>
 <div class="fehlt"><div><h3>Fehlt etwas? Das besorgen wir.</h3><p>Dafür brauchen wir nur Ihre Vollmacht. Welche Gebühren anfallen, sagen wir Ihnen vorher.</p></div><a class="knopf" href="mailto:kontakt@immolermo.de?subject=Unterlagen%20f%C3%BCr%20den%20Verkauf">Hilfe anfragen</a></div>
+</div></section>
+
+<style>
+#situationen{background:var(--schwarz);color:#fff}#situationen h2{color:#fff}
+#situationen ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
+#situationen a{display:flex;flex-direction:column;height:100%;border-top:3px solid #fff;padding:20px 0 6px;text-decoration:none}#situationen h3{margin-bottom:10px;font-size:clamp(24px,2.3vw,32px)}#situationen a::after{content:'';width:13px;height:13px;margin:20px 0 6px 2px;border:solid var(--licht);border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#situationen a:hover h3{color:var(--licht)}#situationen a:hover::after{transform:translateX(6px) rotate(45deg)}
+@media(max-width:800px){#situationen ul{grid-template-columns:none}}
+</style>
+<section id="situationen" data-s="verkaufen"><div class="innen">
+<h2>Verkaufen in besonderen Situationen</h2>
+<ul><li><a href="haus-geerbt.html"><h3>Immobilie geerbt</h3><p>Was zuerst zu tun ist, allein oder mit mehreren Erben.</p></a></li><li><a href="scheidung-immobilie.html"><h3>Trennung und Scheidung</h3><p>Eine faire Lösung für beide Seiten finden.</p></a></li><li><a href="immobilie-verkaufen-im-alter.html"><h3>Verkauf im Alter</h3><p>In Ruhe planen, auch wenn der Umzug noch offen ist.</p></a></li></ul>
 </div></section>
 
 <style>
