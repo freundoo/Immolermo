@@ -314,7 +314,7 @@ form p{font-size:15px}[hidden]{display:none!important}
 .vergleich i::before{transform:translate(-5px,5px)}.vergleich i::after{transform:translate(5px,-5px)}
 .vergleich input{position:absolute;inset:0;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.vergleich:has(:focus-visible){outline:3px solid var(--schwarz);outline-offset:3px}
 .vergleich b{position:absolute;bottom:14px;background:#fff;color:var(--blau);padding:6px 14px;font-weight:640;font-size:16px;pointer-events:none}.vergleich b:first-of-type{left:14px}.vergleich b:last-of-type{right:14px}
-#paket ul{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(22px,3vw,44px)}#paket li{border-top:3px solid var(--schwarz);padding-top:18px}#paket li h3{margin-bottom:8px;color:var(--blau)}#paket .ganz{grid-column:1/-1}
+#paket ul{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(22px,3vw,44px)}#paket li{border-top:3px solid var(--schwarz);padding-top:18px}#paket li h3{margin-bottom:8px;color:var(--blau)}#paket li:last-child{grid-column:1/-1}
 @media(max-width:860px){#paket .stufe{grid-template-columns:none}#paket ul{grid-template-columns:repeat(2,minmax(0,1fr))}.vergleich{margin-inline:calc(-1*var(--rand))}}
 @media(max-width:560px){#paket ul{grid-template-columns:none}}
 </style>
@@ -326,12 +326,12 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div>
 <ul>
 <li><h3>Fotos</h3><p>Wir zeigen Ihre Immobilie in gutem Licht und mit den richtigen Blickwinkeln.</p></li>
+<li><h3>Grundriss-Scan</h3><p>Kein Grundriss vorhanden? Wir scannen die Räume vor Ort und erstellen ihn für Sie.</p></li>
 <li><h3>Exposé</h3><p>Alle wichtigen Daten, Bilder und Grundrisse, übersichtlich in einem Dokument.</p></li>
 <li><h3>Anzeigen</h3><p>Wir veröffentlichen Ihre Immobilie auf passenden Portalen und beantworten Anfragen.</p></li>
 <li><h3>Besichtigungen</h3><p>Wir vereinbaren die Termine, führen durch die Räume und beantworten Fragen.</p></li>
 <li><h3>Preisverhandlung</h3><p>Wir sprechen mit den Interessenten und stimmen jedes Angebot mit Ihnen ab.</p></li>
 <li><h3>Notartermin</h3><p>Wir stellen die Unterlagen zusammen, bereiten den Termin vor und sind dabei.</p></li>
-<li class="ganz"><h3>Grundriss-Scan</h3><p>Kein Grundriss vorhanden? Wir scannen die Räume vor Ort und erstellen ihn für Sie.</p></li>
 </ul>
 </div></section>
 
@@ -390,6 +390,17 @@ form p{font-size:15px}[hidden]{display:none!important}
 </div></section>
 
 <style>
+#situationen{background:var(--schwarz);color:#fff}#situationen h2{color:#fff}
+#situationen ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
+#situationen a{display:flex;flex-direction:column;height:100%;border-top:3px solid #fff;padding:20px 0 6px;text-decoration:none}#situationen h3{margin-bottom:10px;font-size:clamp(24px,2.3vw,32px)}#situationen a::after{content:'';width:13px;height:13px;margin:20px 0 6px 2px;border:solid var(--licht);border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#situationen a:hover h3{color:var(--licht)}#situationen a:hover::after{transform:translateX(6px) rotate(45deg)}
+@media(max-width:800px){#situationen ul{grid-template-columns:none}}
+</style>
+<section id="situationen" data-s="verkaufen"><div class="innen">
+<h2>Verkaufen in besonderen Situationen</h2>
+<ul><li><a href="haus-geerbt.html"><h3>Immobilie geerbt</h3><p>Was zuerst zu tun ist, allein oder mit mehreren Erben.</p></a></li><li><a href="scheidung-immobilie.html"><h3>Trennung und Scheidung</h3><p>Eine faire Lösung für beide Seiten finden.</p></a></li><li><a href="immobilie-verkaufen-im-alter.html"><h3>Verkauf im Alter</h3><p>In Ruhe planen, auch wenn der Umzug noch offen ist.</p></a></li></ul>
+</div></section>
+
+<style>
 #unterlagen{background:var(--grau)}#unterlagen .innen>p{margin-top:16px;font-size:clamp(17px,1.4vw,20px)}
 #unterlagen .listen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,56px);margin:clamp(28px,4vw,52px) 0}
 #unterlagen fieldset{display:block;border-top:3px solid var(--schwarz);padding-top:0}#unterlagen legend{float:left;width:100%;margin:0;padding:16px 0 10px;font-size:clamp(21px,1.9vw,26px);line-height:1.15;font-weight:640;color:var(--blau)}
@@ -403,17 +414,6 @@ form p{font-size:15px}[hidden]{display:none!important}
 <p>Haken Sie ab, was Sie schon haben. Für das erste Gespräch brauchen Sie noch nichts davon. Fehlt der Grundriss, scannen wir die Räume vor Ort und erstellen ihn für Sie.</p>
 <div class="listen"><fieldset><legend>Für jede Immobilie</legend><label for="u1"><input type="checkbox" id="u1"><span>Aktueller Grundbuchauszug</span></label><label for="u2"><input type="checkbox" id="u2"><span>Flurkarte</span></label><label for="u3"><input type="checkbox" id="u3"><span>Grundrisse</span></label><label for="u4"><input type="checkbox" id="u4"><span>Wohnflächenberechnung</span></label><label for="u5"><input type="checkbox" id="u5"><span>Energieausweis</span></label><label for="u6"><input type="checkbox" id="u6"><span>Nachweise über Modernisierungen</span></label><label for="u7"><input type="checkbox" id="u7"><span>Mietvertrag, falls vermietet</span></label></fieldset><fieldset><legend>Zusätzlich bei Häusern</legend><label for="u8"><input type="checkbox" id="u8"><span>Baugenehmigung und Baupläne</span></label><label for="u9"><input type="checkbox" id="u9"><span>Nachweis der Gebäudeversicherung</span></label><label for="u10"><input type="checkbox" id="u10"><span>Grundsteuerbescheid</span></label></fieldset><fieldset><legend>Zusätzlich bei Wohnungen</legend><label for="u11"><input type="checkbox" id="u11"><span>Teilungserklärung</span></label><label for="u12"><input type="checkbox" id="u12"><span>Protokolle der letzten Eigentümerversammlungen</span></label><label for="u13"><input type="checkbox" id="u13"><span>Aktueller Wirtschaftsplan</span></label><label for="u14"><input type="checkbox" id="u14"><span>Letzte Hausgeldabrechnung</span></label><label for="u15"><input type="checkbox" id="u15"><span>Stand der Erhaltungsrücklage</span></label></fieldset></div>
 <div class="fehlt"><div><h3>Fehlt etwas? Das besorgen wir.</h3><p>Dafür brauchen wir nur Ihre Vollmacht. Welche Gebühren anfallen, sagen wir Ihnen vorher.</p></div><a class="knopf" href="mailto:kontakt@immolermo.de?subject=Unterlagen%20f%C3%BCr%20den%20Verkauf">Hilfe anfragen</a></div>
-</div></section>
-
-<style>
-#situationen{background:var(--schwarz);color:#fff}#situationen h2{color:#fff}
-#situationen ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}
-#situationen a{display:flex;flex-direction:column;height:100%;border-top:3px solid #fff;padding:20px 0 6px;text-decoration:none}#situationen h3{margin-bottom:10px;font-size:clamp(24px,2.3vw,32px)}#situationen a::after{content:'';width:13px;height:13px;margin:20px 0 6px 2px;border:solid var(--licht);border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#situationen a:hover h3{color:var(--licht)}#situationen a:hover::after{transform:translateX(6px) rotate(45deg)}
-@media(max-width:800px){#situationen ul{grid-template-columns:none}}
-</style>
-<section id="situationen" data-s="verkaufen"><div class="innen">
-<h2>Verkaufen in besonderen Situationen</h2>
-<ul><li><a href="haus-geerbt.html"><h3>Immobilie geerbt</h3><p>Was zuerst zu tun ist, allein oder mit mehreren Erben.</p></a></li><li><a href="scheidung-immobilie.html"><h3>Trennung und Scheidung</h3><p>Eine faire Lösung für beide Seiten finden.</p></a></li><li><a href="immobilie-verkaufen-im-alter.html"><h3>Verkauf im Alter</h3><p>In Ruhe planen, auch wenn der Umzug noch offen ist.</p></a></li></ul>
 </div></section>
 
 <style>
