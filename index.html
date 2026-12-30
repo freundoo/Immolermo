@@ -89,22 +89,17 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
 <style>
 #leistungen{background:#fff}
-#leistungen ul{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;border-top:3px solid var(--schwarz);perspective:1400px}
-#leistungen li{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr);gap:8px 28px;align-items:center;padding:24px 20px 24px 0;border-bottom:1px solid #c9c7de;background:linear-gradient(var(--blau),var(--blau)) 0 0/0 100% no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1),color .25s,padding .45s;transform-origin:50% 0}
-#leistungen h3{font-size:clamp(26px,3.6vw,46px);color:var(--blau);transition:color .25s}
-#leistungen svg{width:60px;height:60px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* Sechs Kacheln: drei Spalten, auf dem Handy zwei. Die ganze Kachel ist antippbar. */
+#leistungen ul{list-style:none;margin:clamp(24px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+#leistungen li{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(18px,2.4vw,34px);background:var(--grau);transition:background .25s,color .25s}#leistungen li:active{background:#dedbf0}
+#leistungen h3{font-size:clamp(20px,2.5vw,34px);margin:clamp(14px,1.8vw,24px) 0 8px;color:var(--blau);transition:color .25s}
+#leistungen li p{display:flex;flex-direction:column;flex:1}#leistungen .lang{margin-bottom:18px}#leistungen .kurz{display:none}
+#leistungen svg{width:clamp(44px,4.6vw,60px);height:auto;color:var(--blau);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}
 #leistungen path,#leistungen circle,#leistungen rect{stroke-dasharray:1;stroke-dashoffset:0}
-@media(hover:hover){#leistungen li:hover{background-size:100% 100%;color:#fff;padding-left:24px;padding-right:0}#leistungen li:hover h3{color:#fff}#leistungen li:hover .mehrda{color:#fff}
- #leistungen li:hover svg *{animation:zeichnen .9s ease-out}}
+@media(hover:hover){#leistungen li:hover{background:var(--blau);color:#fff}#leistungen li:hover :is(h3,svg,.mehrda){color:#fff}#leistungen li:hover svg *{animation:zeichnen .9s ease-out}}
 @keyframes zeichnen{from{stroke-dashoffset:1}}
-@supports(animation-timeline:view()){#leistungen li{animation:klapp linear both;animation-timeline:view();animation-range:entry 0% entry 130%}}
-@keyframes klapp{from{transform:rotateX(-38deg) translateY(30px)}}
-#leistungen .kurz{display:none}
-/* Handy: sechs Kacheln in zwei Spalten, die ganze Kachel ist antippbar */
-@media(max-width:700px){#leistungen ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;margin-top:24px}#leistungen li{animation:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:16px 14px;border:0;background:var(--grau)}#leistungen li:active{background:#dedbf0}
- #leistungen svg{width:40px;height:40px;color:var(--blau)}#leistungen h3{font-size:clamp(13px,4.35vw,26px);margin:14px 0 6px}#leistungen li p{display:flex;flex-direction:column;flex:1;font-size:15px;line-height:1.4}#leistungen .lang{display:none}#leistungen .kurz{display:block;margin-bottom:12px}
- #leistungen .mehrda{margin-top:auto;font-size:14px;white-space:normal}#leistungen .mehrda::after{content:'';position:absolute;inset:0}}
-.mehrda{color:var(--blau);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+.mehrda{color:var(--blau);font-weight:600;text-underline-offset:4px;white-space:nowrap}#leistungen .mehrda{margin-top:auto;white-space:normal}#leistungen .mehrda::after{content:'';position:absolute;inset:0}
+@media(max-width:700px){#leistungen ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}#leistungen li{padding:16px 14px}#leistungen svg{width:40px}#leistungen h3{font-size:clamp(13px,4.35vw,26px);margin:14px 0 6px}#leistungen li p{font-size:15px;line-height:1.4}#leistungen .lang{display:none}#leistungen .kurz{display:block;margin-bottom:12px}#leistungen .mehrda{font-size:14px}}
 </style>
 <section id="leistungen"><div class="innen">
 <h2>Leistungen</h2>
