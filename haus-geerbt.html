@@ -8,12 +8,13 @@
 <meta name="description" content="Haus oder Wohnung geerbt? Fristen, Erbschein, Erbengemeinschaft und Verkauf einfach erklärt. Persönliche Hilfe in Nürnberg und Umgebung.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--blau:#1b0f9b;--tief:#0d0657;--schwarz:#0b0b10;--grau:#eeedf6;--licht:#ffcf94;--rand:max(5vw,18px);--luft:clamp(64px,9vw,128px)}
+:root{color-scheme:light;--blau:#1b0f9b;--tief:#0d0657;--schwarz:#0b0b10;--grau:#eeedf6;--licht:#ffcf94;--rand:max(5vw,18px,(100vw - 1240px)/2);--t1:clamp(36px,4.9vw,68px);--t2:clamp(28px,3.2vw,44px);--t3:clamp(25px,2.7vw,38px);--vor:clamp(18px,1.5vw,21px);--luft:clamp(64px,9vw,128px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;interpolate-size:allow-keywords;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--tief);color:var(--schwarz);font:17px/1.55 Archivo,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.05;font-weight:640;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(34px,4.6vw,60px);color:var(--blau)}h3{font-size:clamp(21px,2vw,27px)}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
 p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}
 section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 .innen{max-width:1240px;margin:auto}
@@ -52,10 +53,10 @@ nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radiu
 
 <style>
 #auftakt{background:var(--blau);color:#fff;padding-block:0;overflow:clip}#auftakt .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:stretch}
-#auftakt .wort{padding-block:var(--luft)}#auftakt h1{font-size:clamp(34px,4.9vw,66px)}#auftakt .wort p{margin:22px 0 32px;font-size:clamp(18px,1.5vw,21px)}
+#auftakt .wort{padding-block:var(--luft)}#auftakt h1{font-size:var(--t1)}#auftakt .wort p{margin:22px 0 32px;font-size:var(--vor)}
 #auftakt img{display:block;width:calc(100% + max(5vw,18px) + max(0px,(100vw - 1240px - 10vw)/2));max-width:none;height:100%;object-fit:cover}#auftakt figure{margin:0;min-height:0}
-#wichtig{background:#fff}.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);margin-top:clamp(28px,4vw,52px)}.drei div{border-top:3px solid var(--schwarz);padding-top:18px}.drei h3{color:var(--blau);font-size:clamp(26px,2.7vw,38px);margin-bottom:12px}.drei p{font-size:18px}
-#fragen{background:var(--grau)}#fragen .innen{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,90px)}#fragen .innen>div{border-top:3px solid var(--schwarz)}#fragen h2{font-size:clamp(32px,3.8vw,50px)}
+#wichtig{background:#fff}.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);margin-top:clamp(28px,4vw,52px)}.drei div{border-top:3px solid var(--schwarz);padding-top:18px}.drei h3{color:var(--blau);font-size:var(--t3);margin-bottom:12px}.drei p{font-size:18px}
+#fragen{background:var(--grau)}#fragen .innen{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,90px)}#fragen .innen>div{border-top:3px solid var(--schwarz)}#fragen h2{font-size:var(--t2)}
 details{border-bottom:1px solid #c9c7de}
 summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(19px,1.7vw,23px);font-weight:600;line-height:1.25;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}summary:hover{color:var(--blau)}
@@ -66,8 +67,8 @@ details::details-content{height:0;overflow:clip;transition:height .35s ease,cont
 summary:focus-visible{outline-color:var(--blau)}
 #fragen .klein{padding-top:22px;font-size:15px}
 #weg{background:#fff}#weg ol{list-style:none;counter-reset:w;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.6vw,36px)}#weg li{counter-increment:w}#weg li::before{content:counter(w);display:block;font-size:clamp(40px,4vw,58px);line-height:1;font-weight:640;font-stretch:112%;color:var(--blau);margin-bottom:14px}#weg h3{margin-bottom:8px}
-#mehr{background:var(--schwarz);color:#fff}#mehr .innen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px clamp(32px,6vw,90px);align-items:center}#mehr h2{color:#fff}#mehr p{margin:16px 0 28px;font-size:clamp(17px,1.4vw,20px)}#mehr ul{list-style:none;margin:0;padding:0;border-top:3px solid #fff}#mehr li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(19px,1.7vw,24px);font-weight:600;text-decoration:none}#mehr li a::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}#mehr li a:hover{color:var(--licht)}
-@media(max-width:900px){#auftakt .innen,.drei,#fragen .innen,#mehr .innen{grid-template-columns:none}#auftakt .innen{gap:0}#auftakt .wort{padding-bottom:40px}#auftakt figure{margin-inline:calc(-1*var(--rand))}#auftakt img{width:100%;height:auto;aspect-ratio:1.6}#weg ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#mehr{background:var(--schwarz);color:#fff}#mehr .innen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px clamp(32px,6vw,90px);align-items:center}#mehr h2{color:#fff}#mehr p{margin:16px 0 28px;font-size:var(--vor)}#mehr ul{list-style:none;margin:0;padding:0;border-top:3px solid #fff}#mehr li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(19px,1.7vw,24px);font-weight:600;text-decoration:none}#mehr li a::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}#mehr li a:hover{color:var(--licht)}
+@media(max-width:900px){#auftakt .innen,.drei,#fragen .innen,#mehr .innen{grid-template-columns:none}#auftakt .innen{gap:0}#auftakt .wort{padding-bottom:40px}#auftakt figure{margin-inline:calc(-1*var(--rand))}#auftakt img{width:100%;height:auto;aspect-ratio:3/2}#weg ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#weg ol{grid-template-columns:none}}
 </style>
 <section id="auftakt"><div class="innen"><div class="wort"><a class="heim" href="index.html#bewertung">Zur Verkaufsseite</a><h1>Immobilie geerbt. Und jetzt?</h1><p>Zu einem Abschied kommt oft viel Papierkram. Sie müssen nicht alles sofort entscheiden. Wir zeigen Ihnen, was Zeit hat und was nicht.</p><a class="knopf" href="index.html#kontakt">Persönlich sprechen</a></div><figure><img src="bilder/haus.webp" alt="3D-Ansicht eines Einfamilienhauses mit Garten"></figure></div></section>

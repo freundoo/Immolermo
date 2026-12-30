@@ -8,12 +8,13 @@
 <meta name="description" content="Kosten, Unterlagen, Ablauf: Antworten auf die wichtigsten Fragen rund um den Verkauf von Haus und Wohnung, einfach erklärt.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--blau:#1b0f9b;--tief:#0d0657;--schwarz:#0b0b10;--grau:#eeedf6;--licht:#ffcf94;--rand:max(5vw,18px);--luft:clamp(64px,9vw,128px)}
+:root{color-scheme:light;--blau:#1b0f9b;--tief:#0d0657;--schwarz:#0b0b10;--grau:#eeedf6;--licht:#ffcf94;--rand:max(5vw,18px,(100vw - 1240px)/2);--t1:clamp(36px,4.9vw,68px);--t2:clamp(28px,3.2vw,44px);--t3:clamp(25px,2.7vw,38px);--vor:clamp(18px,1.5vw,21px);--luft:clamp(64px,9vw,128px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;interpolate-size:allow-keywords;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--tief);color:var(--schwarz);font:17px/1.55 Archivo,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.05;font-weight:640;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(34px,4.6vw,60px);color:var(--blau)}h3{font-size:clamp(21px,2vw,27px)}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}}
 p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}
 section,footer{position:relative;z-index:1;padding:var(--luft) var(--rand)}
 .innen{max-width:1240px;margin:auto}
@@ -51,14 +52,14 @@ nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radiu
 </nav>
 
 <style>
-#uebersicht{background:var(--blau);color:#fff}#uebersicht h1{font-size:clamp(38px,6vw,84px)}#uebersicht .innen>p{margin-top:20px;font-size:clamp(18px,1.6vw,22px)}
-#uebersicht ul{list-style:none;margin:clamp(34px,5vw,64px) 0 0;padding:0;border-top:3px solid #fff}#uebersicht li a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 20px;gap:8px 36px;align-items:center;padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid #ffffff59;text-decoration:none}#uebersicht h2{color:inherit;font-size:clamp(26px,3.3vw,46px)}#uebersicht li p{font-size:18px}#uebersicht li a::after{content:'';width:14px;height:14px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#uebersicht li a:hover{color:var(--licht)}#uebersicht li a:hover::after{transform:translateX(5px) rotate(45deg)}
+#uebersicht{background:var(--blau);color:#fff}#uebersicht h1{font-size:var(--t1)}#uebersicht .innen>p{margin-top:20px;font-size:var(--vor)}
+#uebersicht ul{list-style:none;margin:clamp(34px,5vw,64px) 0 0;padding:0;border-top:3px solid #fff}#uebersicht li a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 20px;gap:8px 36px;align-items:center;padding:clamp(20px,2.4vw,32px) 0;border-bottom:1px solid #ffffff59;text-decoration:none}#uebersicht h2{color:inherit;font-size:var(--t2)}#uebersicht li p{font-size:18px}#uebersicht li a::after{content:'';width:14px;height:14px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg);transition:transform .2s}#uebersicht li a:hover{color:var(--licht)}#uebersicht li a:hover::after{transform:translateX(5px) rotate(45deg)}
 @media(max-width:700px){#uebersicht li a{grid-template-columns:minmax(0,1fr) 20px}#uebersicht li p{grid-row:2}}
 </style>
 <section id="uebersicht"><div class="innen"><a class="heim" href="index.html#bewertung">Zur Verkaufsseite</a><h1>Ratgeber</h1><p>Die wichtigsten Fragen rund um den Verkauf, einfach erklärt.</p><ul><li><a href="was-kostet-ein-hausverkauf.html"><h2>Was kostet ein Hausverkauf?</h2><p>Welche Kosten auf Verkäufer zukommen, mit Beispielrechnung.</p></a></li><li><a href="unterlagen-hausverkauf.html"><h2>Welche Unterlagen brauche ich?</h2><p>Was Sie brauchen, wo Sie es bekommen und was es kostet.</p></a></li><li><a href="makler-oder-privat-verkaufen.html"><h2>Mit Makler oder privat verkaufen?</h2><p>Ein ehrlicher Vergleich, auch wenn wir selbst Makler sind.</p></a></li><li><a href="ablauf-hausverkauf.html"><h2>Wie läuft ein Hausverkauf ab?</h2><p>Von der Bewertung bis zur Schlüsselübergabe, mit ungefähren Zeiten.</p></a></li></ul></div></section>
 
 <style>
-#ende{background:var(--schwarz);color:#fff}#ende .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,90px);align-items:center}#ende h2{color:#fff}#ende p{margin:16px 0 28px;font-size:clamp(17px,1.4vw,20px)}#ende ul{list-style:none;margin:0;padding:0;border-top:3px solid #fff}#ende li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.25;text-decoration:none}#ende li a::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}#ende li a:hover{color:var(--licht)}
+#ende{background:var(--schwarz);color:#fff}#ende .innen{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,90px);align-items:center}#ende h2{color:#fff}#ende p{margin:16px 0 28px;font-size:var(--vor)}#ende ul{list-style:none;margin:0;padding:0;border-top:3px solid #fff}#ende li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff59;font-size:clamp(19px,1.7vw,24px);font-weight:600;line-height:1.25;text-decoration:none}#ende li a::after{content:'';flex:none;width:12px;height:12px;margin-right:6px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}#ende li a:hover{color:var(--licht)}
 @media(max-width:800px){#ende .innen{grid-template-columns:none}}
 </style>
 <section id="ende"><div class="innen"><div><h2>Was ist Ihre Immobilie wert?</h2><p>Wir schätzen den Wert kostenlos und unverbindlich ein, in Nürnberg und der ganzen Region.</p><a class="knopf" href="index.html#bewertung">Immobilie bewerten lassen</a></div><ul><li><a href="haus-geerbt.html">Immobilie geerbt</a></li><li><a href="scheidung-immobilie.html">Trennung und Scheidung</a></li><li><a href="immobilie-verkaufen-im-alter.html">Verkauf im Alter</a></li><li><a href="immobilienpreise-nuernberg.html">Immobilienpreise der Region</a></li></ul></div></section>
