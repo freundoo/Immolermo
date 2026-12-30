@@ -1,4 +1,4 @@
-// Bühne: Das Startbild zeigt den Weg zum Verkauf in fünf Schritten (tag, foto, besuch, verkauft, key), überall als Film in Dauerschleife: weg-handy.mp4 im Hochformat, weg-breit.mp4 im Querformat. Im Neubau-Abschnitt baut sich ein Mehrfamilienhaus (mfh*.webp) von selbst auf, sobald er im Bild ist. Es läuft nie rückwärts: Ist der Abschnitt aus dem Bild, beginnt es beim nächsten Mal wieder beim Grundstück.
+// Bühne: Das Startbild zeigt den Weg zum Verkauf in fünf Schritten (tag, foto, besuch, verkauft, key), überall als Film in Dauerschleife: weg-handy.mp4 im Hochformat, weg-quer.mp4 im Querformat. Im Neubau-Abschnitt baut sich ein Mehrfamilienhaus (mfh*.webp) von selbst auf, sobald er im Bild ist. Es läuft nie rückwärts: Ist der Abschnitt aus dem Bild, beginnt es beim nächsten Mal wieder beim Grundstück.
 {
 const $ = i => document.getElementById(i), start = $('start'), neubau = $('neubau'), c = $('buehne'), x = c.getContext('2d', { alpha: false }), film = $('wegfilm'), wurzel = document.documentElement;
 const SCHRITT = [['tag', 'Wert einschätzen', 'Wir lernen Ihr Haus kennen und sagen Ihnen, was es wert ist.'], ['foto', 'Fotos machen', 'Gute Bilder zeigen Ihr Haus von seiner besten Seite.'], ['besuch', 'Besichtigungen führen', 'Wir wählen Interessenten aus und zeigen ihnen Ihr Haus.'], ['verkauft', 'Verkauft', 'Wir verhandeln den Preis und bereiten den Notartermin vor.'], ['key', 'Schlüssel übergeben', 'Der Kaufpreis ist bezahlt, die neuen Eigentümer ziehen ein.']];
@@ -49,7 +49,7 @@ function ohneFilm() { if (!filmgeht) return; filmgeht = false; film.pause(); anf
 function filmlauf() {
   clearTimeout(uhr); if (!kino) return;
   if (!sichtbar || document.hidden || wurzel.dataset.seite) { film.pause(); return; }
-  const datei = `bilder/weg-${hochkant.matches ? 'handy' : 'breit'}.mp4`; if (film.getAttribute('src') !== datei) { film.classList.remove('an'); film.src = datei; }
+  const datei = `bilder/weg-${hochkant.matches ? 'handy' : 'quer'}.mp4`; if (film.getAttribute('src') !== datei) { film.classList.remove('an'); film.src = datei; }
   if (!film.classList.contains('an')) uhr = setTimeout(ohneFilm, 9000);
   film.play().catch(e => { if (e.name !== 'AbortError') ohneFilm(); });
 }
