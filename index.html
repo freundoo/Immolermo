@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Immolermo | Immobilienmakler in Nürnberg und Umgebung</title>
-<meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, schieben einen Regler durch den Weg zum Verkauf, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eigene Seiten zeigen den Verkauf mit 360-Grad-Rundgang und stellen den Inhaber mit Schwerpunkt Nürnberg vor.">
+<meta name="claude:search" content="Website des Immobilienmaklers Immolermo mit fotorealistischer 3D-Villa in Blau, Schwarz und Weiß. Besucher drehen das Haus, sehen den Weg zum Verkauf als laufende Animation, sehen beim Scrollen einen Neubau entstehen und fragen über ein Formular die Bewertung ihrer Immobilie an. Eigene Seiten zeigen den Verkauf mit 360-Grad-Rundgang und stellen den Inhaber mit Schwerpunkt Nürnberg vor.">
 <meta name="description" content="Immolermo: Ihr Immobilienmakler für Kauf, Verkauf und Vermietung in Nürnberg, Fürth, Erlangen, Neumarkt, Hersbruck, Neustadt an der Aisch, Bad Windsheim und Umgebung.">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -64,24 +64,25 @@ nav div a.haupt{background:var(--blau);color:#fff;padding:10px 18px;border-radiu
 #start p{font-size:clamp(17px,1.5vw,21px);margin:20px 0 28px;max-width:26em}
 .reihe{display:flex;flex-wrap:wrap;gap:12px}
 #start .zeit{align-self:flex-end;width:min(560px,100%);background:#0d0657e6;padding:16px 22px 12px;border-radius:3px;cursor:default}#start .zeit p{margin:0;font-size:16px;line-height:1.4;max-width:none}#start .kopfzeile{display:flex;justify-content:space-between;gap:16px;color:#d6d2f5}#start #wegtext{margin-top:4px;min-height:3em}#start #wegtext b{display:block;font-size:22px;font-weight:640;font-stretch:112%;line-height:1.25;color:var(--licht)}
-#weg{display:block;width:100%}#stationen{list-style:none;margin:-4px 0 0;padding:0;display:flex;justify-content:space-between}#stationen li{position:relative;width:26px;height:34px}#stationen li:first-child button{left:0;transform:none}#stationen li:last-child button{left:auto;right:0;transform:none}#stationen button{position:absolute;left:50%;transform:translateX(-50%);min-height:34px;padding:0;border:0;background:none;color:#d6d2f5;font:600 15px Archivo,Arial,sans-serif;white-space:nowrap;cursor:pointer}#stationen button:hover,#stationen .an button{color:#fff}
+#wegfilm{display:none}#stationen{list-style:none;margin:8px 0 0;padding:0;display:flex;justify-content:space-between}#stationen li{position:relative;width:26px;height:34px}#stationen li:first-child button{left:0;transform:none}#stationen li:last-child button{left:auto;right:0;transform:none}#stationen button{position:absolute;left:50%;transform:translateX(-50%);min-height:34px;padding:0;border:0;background:none;color:#d6d2f5;font:600 15px Archivo,Arial,sans-serif;white-space:nowrap;cursor:pointer}#stationen button:hover,#stationen .an button{color:#fff}
 input[type=range]{appearance:none;-webkit-appearance:none;height:44px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--licht),#8f84ff)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--licht),#8f84ff)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;border:0}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0}
 .tipp{display:none}.d3 .tipp{display:inline}html:not(.d3) .zeit{visibility:hidden}
-@media (max-width:760px),(max-aspect-ratio:9/10){#start{padding-top:28px}#start::before{background:linear-gradient(#120878f2,#120878b3 38%,#12087800 60%)}
- #start p{margin:14px 0 18px}#start .knopf{min-height:48px;padding:10px 18px}#start .zeit{align-self:stretch;width:auto;padding:12px 16px 4px}#start #wegtext{min-height:4.1em}#start #wegtext b{font-size:20px}.d3 .tipp,#stationen{display:none}}
+@media (max-width:760px),(max-aspect-ratio:9/10){#start{padding-top:28px;cursor:auto;touch-action:auto}.kino #start{background:url(bilder/weg-handy.webp) 50% 0/cover}.kino #wegfilm{display:block;position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;pointer-events:none}.kino #wegfilm.an{opacity:1}#buehne{height:calc(100lvh - 72px);bottom:auto}#start::before{background:linear-gradient(#120878f2,#120878b3 38%,#12087800 60%)}
+ #start p{margin:14px 0 18px}#start .knopf{min-height:48px;padding:10px 18px}#start .zeit{align-self:stretch;width:auto;padding:12px 16px 10px}#start #wegtext{min-height:4.1em}#start #wegtext b{font-size:20px}.d3 .tipp,#stationen{display:none}}
 </style>
 <canvas id="buehne" aria-hidden="true"></canvas>
 <section id="start">
+<video id="wegfilm" muted loop playsinline preload="none" width="656" height="1000" aria-hidden="true" tabindex="-1"></video>
 <div>
 <h1>Ihr Makler für Kauf, Verkauf und Vermietung</h1>
 <p>In Nürnberg, Fürth, Erlangen und der ganzen Umgebung.</p>
 <div class="reihe"><a class="knopf" href="#bewertung">Immobilie bewerten lassen</a><a class="knopf leer" href="#leistungen">Unsere Leistungen</a></div>
 </div>
-<div class="zeit"><p class="kopfzeile"><strong>Der Weg zum Verkauf</strong><span class="tipp">Haus zum Drehen ziehen</span></p><p id="wegtext" aria-live="polite"><b>Wert einschätzen</b>Wir lernen Ihr Haus kennen und sagen Ihnen, was es wert ist.</p><input id="weg" type="range" min="0" max="4" step="1" value="0" aria-label="Der Weg zum Verkauf" aria-valuetext="Wert einschätzen"><ol id="stationen"><li><button type="button" tabindex="-1">Wert</button></li><li><button type="button" tabindex="-1">Fotos</button></li><li><button type="button" tabindex="-1">Besichtigung</button></li><li><button type="button" tabindex="-1">Verkauft</button></li><li><button type="button" tabindex="-1">Schlüssel</button></li></ol></div>
+<div class="zeit"><p class="kopfzeile"><strong>Der Weg zum Verkauf</strong><span class="tipp">Haus zum Drehen ziehen</span></p><p id="wegtext"><b>Wert einschätzen</b>Wir lernen Ihr Haus kennen und sagen Ihnen, was es wert ist.</p><ol id="stationen"><li><button type="button">Wert</button></li><li><button type="button">Fotos</button></li><li><button type="button">Besichtigung</button></li><li><button type="button">Verkauft</button></li><li><button type="button">Schlüssel</button></li></ol></div>
 </section>
 
 <!-- STARTSEITE -->
@@ -816,7 +817,7 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
 }
 }
 </script>
-<script src="buehne.js"></script>
+<script src="buehne.js?v=3"></script>
 <script src="drehbild.js"></script>
 <script src="rundgang.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
