@@ -191,8 +191,9 @@ html:not(.d3) #neubau{background:var(--blau)}
 
 <style>
 #angebote{background:#fff}
-.gesucht{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:clamp(32px,4vw,56px);border-top:3px solid var(--schwarz);padding-top:26px}.gesucht h3{color:var(--blau);font-size:clamp(25px,2.6vw,36px);margin-bottom:8px}
-.hinweis{margin-top:16px;font-size:clamp(19px,1.7vw,24px)}
+.gesucht{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px clamp(32px,6vw,90px);align-items:center}.gesucht p{margin:18px 0 28px;font-size:clamp(17px,1.4vw,20px)}
+.gesucht figure{margin:0;position:relative}.gesucht img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}.gesucht figcaption{position:absolute;left:0;bottom:0;background:#fff;color:#3d3b52;padding:7px 14px 0 0;font-size:14px}
+@media(max-width:760px){.gesucht{grid-template-columns:none}.gesucht p{margin:14px 0 22px}}
 .objekte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,4vw,52px);perspective:1500px}
 .objekte article{background:var(--grau);transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .35s ease-out;transform-style:preserve-3d;display:flex;flex-direction:column}
 .objekte img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -202,9 +203,14 @@ html:not(.d3) #neubau{background:var(--blau)}
 @media(max-width:900px){.objekte{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82%,400px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--rand));padding-inline:var(--rand);scroll-padding-inline:var(--rand)}.objekte article{scroll-snap-align:start}}
 </style>
 <section id="angebote"><div class="innen">
+<!-- Sobald es Objekte gibt: diesen Block hier einfügen, direkt über „gesucht“. Je Objekt ein <article>.
 <h2>Angebote</h2>
-<p class="hinweis">Aktuell haben wir keine aktiven Angebote.</p>
-<div class="gesucht"><div><h3>Sie suchen eine Immobilie?</h3><p>Sagen Sie uns, was Sie suchen. Wir melden uns, sobald wir etwas Passendes haben.</p></div><a class="knopf blau" href="#suchauftrag">Suchauftrag aufgeben</a></div>
+<div class="objekte">
+<article><img src="bilder/DATEI.webp" width="960" height="720" loading="lazy" alt="BESCHREIBUNG"><div><h3>TITEL</h3><p>ZIMMER, FLÄCHE, ORT</p><strong><small>Kaufpreis</small>PREIS €</strong></div></article>
+</div>
+-->
+<div class="gesucht"><div><h2>Sie suchen eine Immobilie?</h2><p>Haus, Wohnung oder Grundstück: Sagen Sie uns, was Sie suchen. Sobald wir ein passendes Angebot haben, melden wir uns bei Ihnen.</p><a class="knopf blau" href="#suchauftrag">Suchauftrag aufgeben</a></div>
+<figure><img src="bilder/loft.webp" width="960" height="720" loading="lazy" alt="Backsteinhaus mit Dachterrasse, 3D-Ansicht"><figcaption>3D-Beispiel, kein echtes Angebot</figcaption></figure></div>
 </div></section>
 
 <!-- SEITE: IMMOBILIE VERKAUFEN -->
